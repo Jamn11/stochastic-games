@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{144663}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Quitting games and a single safe action profile}]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ri}{r_{\rm stage}}
+\title{\vspace{-1.8em}\color{navy}Uniform equilibria in quitting games\\[2pt]\large A short argument for absorbing games with a single safe action profile}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.4em}
+
+\begin{abstract}
+\noindent In an absorbing game suppose that exactly one action profile has zero probability of absorption. We give a proposed proof of the existence of a uniform equilibrium payoff for any finite number of players, with arbitrary rewards. This includes ordinary quitting games. The argument uses an index for one-stage equilibria whose \emph{payoffs} lie in a given connected component. The key step transfers an index of one to a strictly lower sublevel. No smoothing, differential equation or public lottery is needed.
+\end{abstract}
+
+\section{Statement and notation}
+
+There is one live state and a finite set of absorbing states. At the live state each player $i$ in $N=\{1,\ldots,n\}$ chooses an action in a finite nonempty set $A_i$. The joint action $a\in A=\prod_i A_i$ gives a stage reward vector $\ri(a)$. Play then moves to an absorbing state with probability $p(a)$, and otherwise stays live. Each absorbing state has its own permanent reward vector. Write $g(a)$ for the expected vector of permanent rewards multiplied by the indicator of absorption on that move, so it includes the probability of absorption. Use the same functions for their multilinear extensions to mixed profiles. States and actions are publicly observed. Behavior strategies choose independently given each observed history.
+
+Assume that there is exactly one $c\in A$ with $p(c)=0$. An ordinary quitting game has $A_i=\{c_i,\mathrm{quit}\}$ and $p(a)=1$ at every $a\ne c$. Paying the terminal reward also in the period in which the game stops changes the expected average through stage $k$ by at most a constant divided by $k$, under every profile.
+
+\begin{theorem}\label{thm:main}
+There is a vector $G\in\R^n$ such that for every $\eps>0$ some profile $\sigma$ and integer $K$ satisfy, for every $k\ge K$, player $i$ and unilateral behavior deviation $\sigma_i'$ from the live state,
+\[
+       |\gamma_k^i(\sigma)-G_i|\le\eps,\qquad
+       \gamma_k^i(\sigma_i',\sigma_{-i})\le G_i+\eps .
+\]
+Here $\gamma_k$ denotes the expected average of the first $k$ rewards. At each absorbing starting state take its permanent reward as target.
+\end{theorem}
+
+This proof is independent of the proposed general proof for multiple live states. For context on the problem see Solan and Vieille \cite{SV,SVnew}. Section~\ref{sec:ftv} checks the cyclic example of Flesch, Thuijsman and Vrieze \cite{FTV}.
+
+\subsection{Punishment levels}
+
+Normalize all rewards by a common increasing affine transformation into $[1/4,3/4]$. This merely rescales tolerances. If $A=\{c\}$ the assertion is immediate. Otherwise let $\kappa=\min_{a\ne c}p(a)>0$. Define
+\[
+ \rho_i=\max_{b\ne c_i}\frac{g_i(b,c_{-i})}{p(b,c_{-i})},
+\]
+taking $-1$ for an empty maximum. If $\ri^i(c)\ge\rho_i$ for all $i$, play $c$ forever while live. Against these rivals the expected reward after any absorption is at most $\ri^i(c)$ for $i$ by the definition of $\rho_i$. The expected number of stages on which a deviator uses an action other than $c_i$ is at most $1/\kappa$, since the sum of the expected stage absorption probabilities while live is at most one. Thus the expected average gain is at most $1/(k\kappa)$. From now on take $j$ with $\ri^j(c)<\rho_j$.
+
+For a fixed product $x_{-i}$ of stationary rival mixtures put
+\[
+ J_i(x_{-i})=\begin{cases}
+ \max\{\ri^i(c),\rho_i\},& x_{-i}=c_{-i},\\
+ \displaystyle\max_{b\in A_i}\frac{g_i(b,x_{-i})}{p(b,x_{-i})},&
+                       x_{-i}\ne c_{-i},
+ \end{cases}
+ \qquad
+ m_i=\inf_{x_{-i}}J_i(x_{-i}).
+\]
+We identify pure actions with point masses. In the second case all denominators are bounded below by $\kappa(1-x_{-i}(c_{-i}))>0$. Fixed rivals cap every behavior response's expected average by $J_i(x_{-i})+O_{x_{-i}}(1/k)$. In the second case this follows by bounding the expected number of live stages by the reciprocal of that lower bound and using the conditional absorption comparisons at each history. In the first case use the same exceptional-stage estimate as for playing $c$ forever. Thus for each accuracy one can punish player $i$ at $m_i$ plus that accuracy, uniformly for all sufficiently long horizons. Also $m_j\le\rho_j$ for the player $j$ fixed above.
+
+We use two consequences. First, for any rivals
+\begin{equation}\label{eq:compare}
+      \max_b\big[g_i(b,x_{-i})+(1-p(b,x_{-i}))m_i\big]\ge m_i .
+\end{equation}
+Use $c_i$ if all rivals play $c_{-i}$, and a maximizing action in the ratio otherwise. Second, if $\rho_i<m_i$, every unilateral move $b_l\ne c_l$ of another player $l$ satisfies
+\begin{equation}\label{eq:rival}
+            g_i(b_l,c_{-l})/p(b_l,c_{-l})\ge m_i .
+\end{equation}
+Indeed let $l$ make that move with a sufficiently small positive probability, other choices being as in $c$. For $i$ every $b\ne c_i$ still has conditional reward strictly below $m_i$ by continuity and finiteness. The response $c_i$ must therefore attain at least $m_i$, giving \eqref{eq:rival}.
+
+\section{The cost of a finite plan}
+
+Fix $0<d<1/8$. Set $C=\prod_i[m_i-d,1]$. Define the minimum slack
+\[
+                 s(y)=\min_i(y_i-\rho_i),\qquad y\in C .
+\]
+Choose $0<\tau\le d$ so small that
+\[
+           \tau<m_i-d-\rho_i\quad\text{whenever }\rho_i<m_i-d .
+\]
+A finite plan starts at a promise in $C$. It is a finite chain ending with a leaf, with two permitted operations. A leaf at any promise costs one.
+\begin{enumerate}
+\item A gap from $v$ to a plan at $y$ adds $\norm{v-y}$ to its cost, where $\norm\cdot$ is the largest absolute coordinate.
+\item A stage with a product of mixtures $x$ and a continuation plan at $y$ on survival has starting promise
+\[
+              v=H(x,y),\qquad H(a,y)=g(a)+(1-p(a))y.
+\]
+It costs $1-p(x)$ times the continuation cost. To permit this step require $v\in C$ and, for every $i$ and $b\in A_i$,
+\begin{equation}\label{eq:allow}
+       H_i(b,x_{-i},y)\le v_i+\tau\big(p(x)+p(b,x_{-i})\big).
+\end{equation}
+\end{enumerate}
+Notation such as $H_i(b,x_{-i},y)$ uses the action profile $(b,x_{-i})$ as the first argument. All promises, including intermediate ones, must be in $C$.
+
+Write $U(v)$ for the infimum of all such costs at $v$. Thus $0\le U\le1$, and the gap rule in both directions gives $|U(v)-U(y)|\le\norm{v-y}$. The stage rule gives
+\begin{equation}\label{eq:drop}
+                      U(v)\le(1-p(x))U(y).
+\end{equation}
+Two applications will be used.
+
+\begin{lemma}\label{lm:step}
+For every $y\in C$ and every Nash equilibrium $x$ in the one-stage game with vector payoffs $H(\cdot,y)$, the stage is permitted and \eqref{eq:drop} holds. An equilibrium has $p(x)=0$ exactly when it is $c$, which is an equilibrium precisely for $s(y)\ge0$.
+\end{lemma}
+\begin{proof}
+The lower bound for $v_i$ is $m_i-d$ by \eqref{eq:compare}, since replacing $m_i$ by $y_i$ reduces the comparison by at most $d$. The upper bound follows by taking means. Nash optimality implies \eqref{eq:allow}. Only $c$ has zero absorption probability, and the best-response inequalities there are exactly $y_i\ge\rho_i$.
+\end{proof}
+
+\begin{lemma}\label{lm:pulse}
+If $0\le s(y)\le\tau$, choose $i$ realizing this minimum and $b_i$ attaining $\rho_i$. Put $p^*=p(b_i,c_{-i})$ and $R=g(b_i,c_{-i})/p^*$. For $0\le h\le h_0=\kappa\tau/2$ the segment
+\[
+                       y(h)=(1-hp^*)y+hp^*R
+\]
+lies in $C$ and satisfies $U(y(h))\le (1-hp^*)U(y)$.
+\end{lemma}
+\begin{proof}
+The choice of $\tau$ ensures that $\rho_i\ge m_i-d$, so $b_i$ exists and the $i$th coordinate stays in its interval. For $l\ne i$ with $\rho_l<m_l$, use \eqref{eq:rival}. Otherwise $y_l\ge\rho_l\ge m_l$ and the movement costs at most $h_0\le d$. This proves the box assertion.
+
+In the stage rule use $c$, with player $i$ choosing $b_i$ instead with probability $h$. Its output is $y(h)$. The best response of player $i$ yields $y_i$, with gain $hp^*(y_i-\rho_i)\le \tau hp^*$. For player $l\ne i$ the action $c_l$ has zero gain. An action different from $c_l$ gains at most $h$, because conditional on $i$ using $c_i$ its gain is nonpositive and all comparisons are in $[0,1]$. Its absorption probability is at least $\kappa$, so \eqref{eq:allow} holds. Now use \eqref{eq:drop}.
+\end{proof}
+
+
+\section{The index used in the proof}\label{sec:descent}
+We use the following facts about the finite-dimensional fixed point index. Given a continuous self-map of a compact convex subset $K$ of Euclidean space, count the fixed points in a relatively open and closed part of its fixed point set by their \emph{total index}. Such a part is compact and isolated from the rest. We use only these rules.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The empty part has index zero. Indices of disjoint isolated parts add.
+\item Along a continuous path of maps the index of a part is constant if that part is relatively open and closed in the full set of parameter--fixed point pairs.
+\item A constant map to a point has index one at that point.
+\end{enumerate}
+These are the excision, homotopy and normalization properties of Brouwer degree applied to $u-T(\Pi_Ku)$, where $\Pi_K$ denotes nearest-point projection and $T$ the self-map. Projection exists, is unique by strict convexity of squared distance, and is continuous by compactness. For clarity, Appendix~\ref{app:index} gives an integral proof of the rules.
+
+
+For a one-stage game take the product of the mixed action simplices. In each coordinate project the current mixture plus its vector of pure-action comparisons onto the simplex in Euclidean distance. This continuous self-map has precisely the Nash equilibria as fixed points. Indeed projection of $w$ onto a simplex is $((w_j-\theta)_+)_j$, where $\theta$ makes the entries sum to one. This candidate $v$ satisfies $(w-v)\cdot(z-v)\le0$ for every simplex point $z$, proving the formula by expanding squared distances. Thus at a fixed point all supported actions maximize the comparison vector, and conversely. The formula applies also to continuous comparison vectors depending on the entire candidate. Adding an action-independent constant does not affect projection.
+
+
+\section{Transferring the index down one level}\label{sec:transfer}
+
+\begin{proposition}\label{prop:zero}
+The minimum of $U$ on $C$ is zero.
+\end{proposition}
+\begin{proof}
+Suppose instead that its minimum is $\delta>0$. For real $a$ put $O_a=\{y\in C:U(y)<a\}$. Every connected component of $O_a$ is relatively open and path connected, by local path connectivity of open subsets of a box in its relative topology. A component is closed relative to $O_a$, so $U$ has a minimum there. Indeed any limiting point in its closure of cost less than $a$ still belongs to it, and the closure is compact.
+
+For any component $V$ of $O_a$, and any input $y\in V$, count by index the one-stage equilibria at $y$ whose outputs $H(x,y)$ belong to $V$. Call the count $I(V)$. It is independent of the chosen input in $V$. In fact on a path of inputs all equilibrium outputs are in $O_a$ by Lemma~\ref{lm:step}, so membership in $V$ separates a relatively open and closed part of the parameter--fixed point set. This is exactly the situation of the index homotopy rule. At an input with $s(y)>0$, the fixed point $c$ is isolated and has index one. Near $c$ the projection map is constant at $c$, by strictness and the projection formula. This local statement holds uniformly on compact sets of inputs with positive slack.
+
+There is a number $\upsilon>0$ such that at any $y\in C$ with $s(y)\ge\tau/2$, every one-stage equilibrium other than $c$ satisfies $p(x)\ge\upsilon$. Otherwise a sequence of such equilibria converges along a subsequence to $c$ at a limiting input with strict slack, impossible by the local statement. If there are no such equilibria other than $c$, take $\upsilon=1$. Fix
+\[
+                 \Delta=\tfrac{\delta}{2}\min\{\upsilon,h_0\kappa\}>0 .
+\]
+
+We claim that $I(V)\ne0$ implies $s(y)>\tau$ throughout $V$. If this fails for a component at level $a$, we construct another failure at level $a-\Delta$. This can be iterated only finitely often because $O_b$ is empty for $b\le\delta$.
+
+Let $y^0$ minimize $U$ in such a $V$. The only equilibrium that could have output in $V$ at $y^0$ is $c$, since all others give strictly smaller cost by \eqref{eq:drop}. Hence $c$ is an equilibrium there, and $s(y^0)\ge0$. If $s(y^0)\le\tau$, the segment of Lemma~\ref{lm:pulse} lies in $V$ by connectedness and ends at a point of strictly smaller cost. This is impossible. Thus $s(y^0)>\tau$.
+
+Follow a path in $V$ from $y^0$ until the first point $y$ with $s(y)=\tau$. Append the segment $y(h)$ of Lemma~\ref{lm:pulse} up to $h_0$. It stays in $V$ and has slack at least $\tau-h_0\ge\tau/2$. Its endpoint $z=y(h_0)$ satisfies
+\[
+        U(z)\le U(y)-\delta h_0\kappa<a-\Delta,\qquad
+        s(z)\le (1-h_0p^*)\tau<\tau .
+\]
+Let $V'$ be the component of $O_{a-\Delta}$ containing $z$. It lies in $V$ since the two meet and $O_{a-\Delta}\subset O_a$.
+
+Along the whole extended path, every equilibrium \emph{other than} $c$ has output in $O_{a-\Delta}$, by the uniform bound $\upsilon$ and \eqref{eq:drop}. These equilibria are separated from $c$ throughout. Their index contribution into $V'$ is therefore constant along the path, by the homotopy rule. It is zero at $y^0$ since no such output can belong to $V$. At $z$ the equilibrium $c$ contributes one into $V'$, since its output is $z$ itself. Hence $I(V')=1$. As $s(z)<\tau$, this is the claimed failure at the smaller level, proving the claim by descent.
+
+Finally $O_2=C$ has just one component with index one, the total index of a self-map of a compact convex set by straight homotopy to a constant. But $C$ contains points with $y_j=m_j-d<\rho_j$. This contradicts the claim.
+\end{proof}
+
+
+\section{Implementation against all behavior deviations}
+
+The cost of a finite chain is its probability of reaching the leaf plus the sum of its gap sizes weighted by the probabilities of reaching them, under the prescribed stages. This follows directly from the cost rules. Choose a chain of cost below $d^2$ with initial promise $v$, by Proposition~\ref{prop:zero}. Execute its prescribed products until absorption or the first stage after which the \emph{prescribed} survival probability from the start is at most $d$. Such a stage exists since the prescribed probability of reaching the leaf is below $d^2$. Call actual survival through this many stages a failure, with credit $m=(m_i)_i$ on that event. All executed gaps are before this stopping stage and have total size below $d$ because their prescribed weights exceed $d$.
+
+At prescribed stages put $p_l=p(x^l)$ for the profile $x^l$ in stage $l$, and let $T$ be the chosen stage count. Then
+\[
+              \sum_{l=1}^{T}p_l\le 1+\log(1/d).
+\]
+Indeed the product of $1-p_l$ before stage $T$ is greater than $d$ and at most the exponential of minus the preceding sum. For honest play, expected credit (permanent reward at absorption or $m$ at failure) differs from $v$ by at most $2d$ coordinatewise. The stage identities telescope, the gaps cost at most $d$, and the final replacement costs at most one with probability at most $d$.
+
+Against any behavior deviation of $i$, the expected credit is at most
+\[
+                    v_i+2d+\tau(2+\log(1/d)).
+\]
+Indeed at each live stage condition on the observed history and the deviator's current action $b$. Use \eqref{eq:allow} with $y$ the next promise. The bounds telescope in expectation until stopping. The cumulative $p_l$ term costs at most the displayed sum times $\tau$. The conditional absorption probabilities $p(b,x^l_{-i})$ sum in expectation over reached stages to at most one, since the terminations are disjoint. The gaps cost at most $d$, and on survival at the end, replacing the final $y_i$ by $m_i$ costs at most $d$ by $y\in C$. This estimate uses no bound on survival under a deviation.
+
+
+\subsection{Assigning responsibility for rare events}
+We will use the following finite form of deviator identification, following Alon et al.~\cite{AGHSS}. We include a proof to specify precisely what is uniform.
+
+\begin{lemma}\label{lm:identify}
+On a finite public game tree with prescribed independent play, let $E$ be an event of terminal histories of probability at most $\delta$. There is a deterministic assignment of a player to every history in $E$ such that, under any unilateral behavior deviation by $i$, the probability of $E$ with a player other than $i$ assigned is at most $2\binom{|N|}{2}\sqrt\delta$.
+\end{lemma}
+\begin{proof}
+Consider a finite zero-sum game. An adversary chooses a player and a pure deviation. The statistician assigns players to histories, losing one on a misassignment in $E$ and zero otherwise. Against a mixed adversary let $\pi_i$ be the probability of player $i$ and $P_i$ the law given $i$ (arbitrary when $\pi_i=0$). The conditional mixture of deviations can be implemented by behavior, using the conditional proportions of pure plans consistent with one's own past actions. Indeed all other factors in a history probability are common to the consistent plans. Write $P$ for the original law and $P_{ij}$ for the law using both such behavior deviations. For every history $w$ at a leaf, the path products give
+$P_i(w)P_j(w)=P(w)P_{ij}(w)$, including at zeros. The statistician can choose a largest $\pi_iP_i(w)$ at each leaf. The loss is bounded by the sum of all pairwise minima, hence by
+\[
+ \sum_{i<j}\sum_{w\in E}\sqrt{P(w)P_{ij}(w)}
+ \ \le\ \binom{|N|}{2}\sqrt{\delta}
+\]
+by Cauchy--Schwarz. Finite minimax gives one randomized assignment with that bound against every deviation. At each leaf choose a player of largest assignment probability. If this is wrong, the probability of error there under the randomized assignment is at least $1/2$. This proves the bound including mixtures of pure plans and thus all behavior deviations.
+\end{proof}
+
+
+For ordinary quitting games one can also use a direct assignment on the unique surviving path. Let $r_i$ be the product of player $i$'s prescribed probabilities of continuing along this path, so the honest probability of survival to the deadline is $\prod_i r_i$. Assign a player $j$ with smallest $r_j$. A deviation by $i\ne j$ has survival probability at most $\prod_{l\ne i}r_l\le r_j\le(\prod_l r_l)^{1/n}$. This alternative error bound also tends to zero.
+
+\subsection{From credits to long averages}
+
+Apply Lemma~\ref{lm:identify} to failure, with $\delta=d$. At failure, the other players switch to the stationary punishment of the assigned player with accuracy $d$, available from Section~1. Complete prescriptions arbitrarily wherever immaterial. For every sufficiently large $k$, honest expected averages thus differ from $v$ by at most $3d+T/k$, since the first $T$ stages may cost $T/k$ and failure costs at most its probability. For each unilateral behavior deviation of player $i$, the average is at most
+\[
+       v_i+3d+\tau(2+\log(1/d))+2\binom n2\sqrt d+T/k.
+\]
+In fact conditional on failure with correct assignment, the remaining expected average is at most $m_i+d$ provided $k-T$ exceeds the uniform punishment threshold. On a wrong assignment the error is at most one, multiplied in expectation by the identification bound. At absorption the credit is exact for all later stages. This proves the estimates uniformly in the deviation.
+
+Choose a sequence $d\downarrow0$ and a corresponding $\tau\le d$ each time. The errors apart from $T/k$ vanish. Along a subsequence the starting promises converge to some $G\in[0,1]^n$. For a given tolerance choose one sufficiently late element of the subsequence, then let $K$ be large enough for the two estimates, including $T/K$, at that element. Undo the affine change of payoffs. This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+
+\section{A consistency check with no stationary solution}\label{sec:ftv}
+
+Here we work in the original units of the three-player game of Flesch, Thuijsman and Vrieze \cite{FTV}. We include the computations to relate their obstruction to the uniform quantifiers. Use cyclic indices $1,2,3$. Each player can continue or quit. All continuing gives zero and repeats the live state. Otherwise the game absorbs. If only $i$ quits, the rewards in the order $i,i+1,i+2$ are $(1,3,0)$. If exactly $i,i+1$ quit, they are $(1,0,1)$ in that order. If all quit the rewards are zero. Take zero for the stage of the transition, which affects averages by at most $3/k$.
+
+\paragraph{Why a stationary approximation fails.}
+Write $p_i$ for the stationary quit probabilities and $D=1-\prod_i(1-p_i)$. If $D=0$ a player gains one in the limit by quitting. Otherwise put $a=p_{i-1}$, $b=p_{i+1}$ and $h=a+b-ab$. Quitting immediately gives expected permanent reward $Q_i=1-a$. Always continuing gives $C_i=a(3-2b)/h$ if $h>0$. With
+\[
+        B_i=a(3-2b)-hQ_i=2a-b+a^2(1-b),
+\]
+the honest limiting average is
+\[
+       U_i=Q_i+(1-p_i)B_i/D .
+\]
+This follows by conditioning on the first nonempty set of quitters. If $h>0$ then $C_i-U_i=p_i B_i/(hD)$.
+
+Suppose stationary profiles satisfied the uniform inequalities with errors tending to zero. Taking $k\to\infty$ at each profile, the positive gains in the preceding comparisons tend to zero. Pass to a subsequence with $D>0$ and convergent quit probabilities. If $\lim D>0$, put $z_i=\lim p_i$. Whenever $z_i>0$ one must have $\lim B_i\le0$, since a positive limit implies $\lim h>0$ and a strictly positive gain by continuing. Whenever $z_i=0$ one must have $\lim B_i\ge0$ by quitting.
+
+If instead $D\to0$, put $P=\sum_i p_i$. Then $D/P\to1$ by expanding the product. Pass to a limit $z$ of $(p_i/P)_i$. Since $U_i-Q_i\to 2z_{i-1}-z_{i+1}$, this last expression must be nonnegative. If positive then $z_i<1$ and $h/P\to1-z_i>0$, so the continuing comparison forces $z_i=0$.
+
+In either case $z$ is nonnegative and nonzero. A positive $z_i$ forces $z_{i+1}\ge2z_{i-1}$. If two adjacent entries are positive then all are, and summing these inequalities is impossible. Thus exactly one entry $z_i$ is positive. At $i-1$ we then have $\lim B_{i-1}=-z_i<0$ in the first case, and $2z_{i-2}-z_i<0$ in the second. Both are contradictions.
+
+\paragraph{Direct uniform play.}
+Designate players $1,2,3$ in cyclic order while live. Only the designated player may quit, with probability $1/2$. At a phase with designated player $i$, the expected terminal vector in cyclic order starting at $i$ is $(1,2,1)$. Indeed the vector equals half of $(1,3,0)$ plus half of the next phase's vector $(1,1,2)$ in that same order, and the probability of survival through $k$ honest stages is $2^{-k}$. For $i$ both actions give one using the indicated continuation. Each other player gets the indicated value by continuing and at most one by quitting, including simultaneous quits. Iterating these one-step inequalities bounds the expected terminal reward realized up to any cutoff by the phase value under every behavior deviation, since a residual live value is nonnegative. All finite-horizon average rewards are bounded by the same vector in expectation, as the live rewards are zero and the permanent rewards nonnegative. Honest expected averages converge to the indicated value by bounded convergence. This verifies the uniform solution starting at $(1,2,1)$ without using stationary play.
+
+
+\appendix
+\section{Index rules}\label{app:index}
+
+
+Here is one derivation sufficient for Section~\ref{sec:descent}. For $T:K\to K$, take the continuous field $G(u)=u-T(\Pi_Ku)$ in the ambient $\R^d$. Its zeros lie in $K$. Isolate the chosen compact part of the zero set inside a finite union $U$ of closed coordinate boxes with disjoint interiors, with that part in the interior of the union and no other zeros in the union. Such boxes exist by compactness and separation, using a fine grid. In a large box containing $U$, approximate $G$ uniformly by a smooth field $G_1$ using convolution. Fix a smooth function $\psi$ of integral one supported in a sufficiently small ball around zero. The index is
+\[
+                 \int_U \psi(G_1(u))\det DG_1(u)\,du.
+\]
+Take the uniform approximation error and the support radius each below one fourth of the minimum of $|G|$ on $\partial U$. For any two sufficiently close approximations the integrals agree. In fact apply Stokes' theorem to the pullback of the closed form $\psi(v)\,dv_1\wedge\cdots\wedge dv_d$ along the straight homotopy of the approximations on $[0,1]\times U$. There is no contribution on the side boundary because the field stays outside the support. The integrals on the two ends therefore agree. Equivalently this is the usual homotopy identity obtained by the fundamental theorem of calculus and cancellation of interior faces.
+
+One may take $\psi(v)=r^{-d}\psi_0(v/r)$ for a fixed smooth unit-integral function $\psi_0$ supported in the unit ball. The answer is independent of all sufficiently small $r>0$ by the same homotopy argument for the rescaled fields $G_1/r$. Shrinking the approximation error and radius if necessary also proves independence of the isolating boxes, since on the compact region away from a common neighborhood of the chosen zeros the integrand vanishes. This proves additivity and the zero rule. For a constant map to $z$ use $G_1(u)=u-z$ to get one.
+
+For a continuous path of maps and a relatively open and closed part of the parameter--zero set, the same isolating boxes work locally in the parameter, by compactness of that part and of its complement in the parameter--zero set. Uniform continuity gives the same integral throughout a small parameter interval, by straight homotopy of approximations at any two close parameters. Local constancy along the interval proves the stated homotopy rule. This argument uses no assertion about isolated individual fixed points.
+
+
+\section{Finite certificates for rational data}\label{app:cert}
+
+Here is an additional verification method for the result in this paper. For rational data in $[0,1]$ with the unique safe profile $c$, and any rational $\eps>0$, one can find a finite plan followed by stationary play, a rational target $w$, and an integer $K$ satisfying both uniform inequalities at that tolerance. The target found by the search may depend on $\eps$. The proof of Theorem~\ref{thm:main} uses compactness for its common target.
+
+One may first apply the rational normalization $x\mapsto 1/4+x/2$ to the rewards and halve the desired tolerance, then undo it on the target. Use rational prescriptions on a finite tree of depth $T$. At depth $T$ if still live assign one player by a deterministic rule and prescribe a rational stationary profile for each possible assignment. Write $J_i$ for the bound of Section~1 for the rivals used when $i$ is assigned. Write $L_i=1/\kappa$ if these rivals always use $c_{-i}$, and otherwise use $1/\min_b p(b,x_{-i})$ against these rival mixtures. Section~1 bounds a deviator's total in any $k'$ remaining stages under a correct assignment by $k'J_i+L_i$.
+
+Compute $w$ as the honest expected permanent reward with zero credit on survival at $T$, and $D$ as that survival probability. For a deviation by $i$, use the permanent reward at absorption, $J_i$ on a correct assignment and one on an incorrect assignment. Compute the maximal expected credit $B_i$ by backward induction. At each node, for each pure action of $i$ take the expectation of the next credits against the prescribed rivals and transitions, then take the maximum. This is exact for arbitrary history-dependent play since a mixture cannot increase the maximum, and subsequent actions may be chosen separately at each observed history. The bounds for any $k\ge T$ are
+\[
+ |\gamma_k^i(\sigma)-w_i|\le D+\frac{T}{k},\qquad
+ \gamma_k^i(\sigma_i',\sigma_{-i})\le B_i+\frac{T+L_i}{k}.
+\]
+Indeed at most $T$ stages have been replaced by credits, the honest loss on survival is at most $D$ in expectation, and the deviating payoff thereafter is bounded by the indicated credit with total error at most $L_i$.
+
+Search by enumeration for $D<\eps$ and $B_i-w_i<\eps$ for all $i$. If the live payoff at $c$ dominates $\rho$, just use perpetual $c$ with the estimate of Section~1, also covering the trivial case $A=\{c\}$. Otherwise the strict tests are met by a real plan for sufficiently small $d$ in the implementation proof. Indeed $D\le d$, the difference between $w$ and the honest credit with survival valued at $m$ is at most $d$, and the increase in a deviator's credit from $m_i$ to the assignment credits costs at most $d+2\binom n2\sqrt d$ when $J_i\le m_i+d$. Such punishments exist by the definition of $m_i$. For a fixed tree and assignment, $D,w$ and the finitely many maxima are continuous in the prescribed probabilities and the $J_i$'s. Approximate the real prescriptions by rational ones keeping all supports fixed. The $J_i$'s are continuous under this approximation by their explicit formula, including the case of all rivals at $c_{-i}$, which stays unchanged. Therefore the strict tests succeed for some rational plan. Enumerating finite trees and rational probabilities in order of increasing total encoding length terminates. Take $K$ sufficiently large in the two displayed bounds, using their rational coefficients.
+
+
+\begin{thebibliography}{9}
+\bibitem{AGHSS} N. Alon, B. Gunby, X. He, E. Shmaya and E. Solan.
+\href{https://doi.org/10.1214/24-AAP2077}{Identifying the deviator}.
+\emph{Annals of Applied Probability} 34 (2024), 4694--4708.
+\bibitem{FTV} J. Flesch, F. Thuijsman and K. Vrieze.
+\href{https://doi.org/10.1007/BF01263273}{Cyclic Markov equilibria in stochastic games}.
+\emph{International Journal of Game Theory} 26 (1997), 303--314.
+\bibitem{SV} E. Solan and N. Vieille.
+\href{https://doi.org/10.1287/moor.26.2.265.10549}{Quitting games}.
+\emph{Mathematics of Operations Research} 26 (2001), 265--285.
+\bibitem{SVnew} E. Solan and N. Vieille.
+\href{https://arxiv.org/abs/2512.04306}{Undiscounted equilibrium in positive recursive absorbing games with non-rectangular absorption structure}.
+arXiv:2512.04306 (2025), especially Section~5.
+\end{thebibliography}
+
+
+\end{document}
+

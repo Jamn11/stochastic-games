@@ -1,0 +1,116 @@
+\section{The index on nonrectangular selections}\label{sec:perturbation}
+
+We show that at a critical point $y$ below level $8$ the zero-absorption fixed points of the excursion game in any nonrectangular selection have total index zero. The proof perturbs the game \emph{only to compute the index}. The modified comparisons are never used as exact moves.
+
+\subsection{Limits of conditional absorption rewards}
+
+We first give two useful expansions. Let $x^t\to x\in X$ along a sequence, with $P_t=P(x^t)$. We may pass to subsequences throughout. If $P_t>0$, every limit of $F(x^t)/P_t$ is a convex combination of exit rewards at $x$. To verify this, at each state $s$ group the pure profiles under $x_s^t$ according to the set $J$ of players choosing outside the supports of $x_s$ and the particular outside actions $a_J$. Given such a group the remaining players use their mixtures conditioned on the limiting supports, converging to $x_{s,-J}$. If $p_s(a_J,x_{s,-J})=0$, the group has zero rate even before the limit, by the same supports. If $J$ is nonminimal with positive rate, take a proper subset $D$ giving positive rate. The group specifying just the corresponding outside actions on $D$ and inside actions elsewhere has rate bounded away from zero. The first group's probability is $o(1)$ times this latter probability because the extra outside actions have vanishing probabilities. Thus its absorption mass divided by $P_t$ tends to zero, by the visit formula in Section~\ref{sec:round}. Only the finitely many minimal groups can contribute in the limit. Their weights are expected absorption masses divided by $P_t$, and their conditional rewards converge to the claimed ones.
+
+If $x^t$ are fixed points for parameters $y^t\to y$ with comparison scores differing uniformly by $o(1)$ from the excursion comparisons, then $y\ge\rho(x)$ and every unilateral exit in that combination is binding. Indeed a positive limiting weight requires the outside action to be supported along the subsequence. Its comparison equals that of an inside supported action. At the limit this gives equality with $y_i$ for the exiting player's conditional reward, since the rate is positive.
+
+A second expansion concerns forcing just one action $b$ of player $i$ at a state $s$. Suppose
+\begin{equation}\label{eq:forced}
+ a_t=p_s(b,x^t_{s,-i})>0,\qquad a_t\to0,\qquad P_t=o(a_t).
+\end{equation}
+Then every limit of $g_s(b,x^t_{s,-i})/a_t$ is a convex combination of \emph{joint} exit rewards at $x$. Group the rivals by their outside choices as above. A positive-rate group with outside rivals $J$ and their actions $a_J$ is negligible if a proper subset of $J$ already gives positive rate together with $b$, by the same probability comparison. If any subset of $J$ gives positive rate without fixing $i$, its absorption mass in unforced play is at least a fixed positive multiple of the forced group's probability. This uses the positive limiting visit count at $s$ and the positive mass of all limiting supports. Such a group is negligible by $P_t=o(a_t)$. The leading groups therefore specify minimal exits containing $i$ and at least one rival since $p_s(b,x_{s,-i})=0$. This proves the second expansion.
+
+In particular at a critical point $y$ below $8$ no sequence of unmodified positive-absorption fixed points with parameters tending to $y$ can converge to a point of $X$. Otherwise take the first expansion. For each $j$ with $y_j\le\mu_j$ the actual excursion comparison gives
+$F_j(x^t)+(1-P_t)y_j^t\ge y_j^t$ for large indices by Lemma~\ref{lm:low}, since $y_j<m_j(o)$. The limiting combination satisfies \eqref{eq:low}, contradicting \eqref{eq:direction}. It follows that in any particular selection the zero-absorption fixed points at $y$ are isolated as a part and remain separated from positive-absorption ones at nearby parameters. This assertion includes the case of an empty part by compactness.
+
+\subsection{The perturbation at a critical point}
+
+Fix this $y$. For player $i$ put $\ell_i=m_i(o)-\eta/4$, so $\ell_i>\mu_i$. For fixed stationary rivals $z_{-i}$ let $d(s,a_i)$ be expected state-action counts of a stationary response on the excursion from $o$, including the departure and excluding the returning visit. These lie in a compact convex polytope given by nonnegativity and
+\[
+ \sum_{a_i}d(s,a_i)=\one_{\{s=o\}}+
+ \one_{\{s\ne o\}}\sum_{u\in L,a_i}d(u,a_i)q(s\mid u,a_i,z_{u,-i}).
+\]
+Indeed normalize rows to obtain a policy, using an arbitrary action at a zero row. Its expected counts are the unique solution with those row proportions by the geometric hitting bound (the transition matrix killed at $o$ or absorption has summable powers). This also bounds all counts uniformly. The counts are continuous in all stationary policies. For later use, they are uniformly Lipschitz in the transition matrix for fixed row policies, by the inverse matrix formula for the sum of the killed matrix powers and uniform boundedness of that sum. Counts discounted by factors $(1-\lambda)^k$ at time $k$ from departure, starting at $k=0$, differ by $O(\lambda)$, by the uniform second moment bound.
+
+For fixed rivals define linear forms of the count vector. Arguments suppressed inside a sum over $s,a_i$ use $(a_i,z_{s,-i})$. Put
+\begin{align*}
+ B_i^v(d)&=\sum_{s,a_i} d(s,a_i)(g_s^i-vp_s),\\
+ L_{\rm live}(d)&=\sum_{s,a_i}d(s,a_i)(r_{\rm stage}^i-\ell_i),\qquad L_0(d)=0,\\
+ L_{s,j,b}(d)&=\sum_{a_i}d(s,a_i)
+      (g_s^i-\ell_i p_s)(a_i,b,z_{s,-\{i,j\}})
+                       \quad (j\ne i,\ b\in A_j).
+\end{align*}
+The last list includes every possible single rival action, whether safe or not. Write $\mathcal E_i$ for the index set of all the $L$'s. For $0<t<1$ use the modified objective
+\begin{equation}\label{eq:pertobj}
+\begin{split}
+ B_i^{y_i}(d)
+ &+(y_i-\ell_i)_+\sum_{s,a_i}d(s,a_i)\min\{p_s(a_i,z_{s,-i}),\sqrt t\}\\
+ &+t\min_{\alpha\in\Delta(\mathcal E_i)}
+         \left(\sum_e\alpha_e L_e(d)+\tfrac t2|\alpha|^2\right).
+\end{split}
+\end{equation}
+Here $|\alpha|$ is Euclidean norm. The first line changes the coefficient on rates at most $\sqrt t$ to use the smaller of $y_i$ and $\ell_i$. The second line tests whether the response protects live pay and the rewards after any one rival's change. The quadratic term makes the minimizing weights unique.
+
+To obtain a continuous fixed point map, at the candidate profile $z$ compute for each player the minimizing $\alpha$ at the candidate's counts. This depends continuously on $z$ by uniqueness and compactness. Hold these weights fixed and add to each stage of the excursion the two linear modifications in \eqref{eq:pertobj}, using the per-visit coefficient at the state and action. Ignore the constant $t^2|\alpha|^2/2$ for comparing actions. Use the same simplex projection as for $T_y$, computing successor values including the extra stage rewards up to absorption or return. Call the map $\widehat T^t_y$. This map is continuous by the uniform tail bound. Its scores differ uniformly from the original scores by $O(\sqrt t)$ since all extra per-visit terms have this bound and expected excursion lengths are bounded. In particular it converges uniformly to $T_y$.
+
+At a fixed point each player maximizes \eqref{eq:pertobj} over response counts. In fact the comparison argument of Section~\ref{sec:round} proves optimality for the objective with the weights held fixed. At the candidate they are minimizing weights, and at any other response taking a minimum can only decrease the objective. Here $B_i^{y_i}$ is the original credited excursion reward minus $y_i$, so it is exactly the required comparison up to a constant.
+
+\subsection{A quantitative consequence of the punishment level}
+
+\begin{lemma}\label{lm:quantitative}
+Suppose $x^t\to x\in X$, $t\downarrow0$, and $\rho_i(x)\le\mu_i$. Compute all counts and forms against the rivals $x^t_{-i}$. For some constant $C_1$ independent of the index there exists a stationary response, using only actions individually safe against the \emph{limiting} rivals at each state, with counts $d$ satisfying
+\begin{equation}\label{eq:q}
+              B_i^{\ell_i}(d)+t\min_e L_e(d)\ge -C_1 t^2
+\end{equation}
+for all sufficiently large indices.
+\end{lemma}
+\begin{proof}
+The assertion follows by finite-dimensional minimax on the restricted count polytope and $\Delta(\mathcal E_i)$ if, for each $\alpha$, a response gives this bound with $\sum_e\alpha_e L_e$ in place of $\min_e L_e$. We verify this with a uniform constant.
+
+At each state $s$, let rival $j$ use $b$ with extra probability $t\alpha_{s,j,b}$, meaning a substitution for the prescribed draw, and use the original $x^t_{sj}$ in the remaining probability. Take $\lambda=t\alpha_{\rm live}+t^2$. Against these perturbed rivals use a deterministic stationary response whose discounted reward is at least $u_\lambda$ at all states, as in Section~\ref{sec:punishment}. Put $m' =m_i(o)-\eta/8>\ell_i$. For all large indices the discounted reward from $o$ is at least $m'$ uniformly in $\alpha$ since $\lambda\to0$ uniformly.
+
+All such chosen responses must eventually use only actions individually safe at the limit, uniformly in $\alpha$. Otherwise take a subsequence with a fixed deterministic response having a positive-rate action at the limit. That response absorbs almost surely at the limit, with a uniform geometric tail nearby, by the same closed-class argument as before. Its limiting discounted reward would be at most $\rho_i(x)<m'$. Thus we may use a response from the finite list of policies which are safe at the limit. Each gives an irreducible chain there. Consequently the undiscounted excursion counts $d$ of this response against the original $x^t_{-i}$ have row sums bounded below by a common positive constant.
+
+Use hats for quantities against the perturbed rivals. Let $\hat d$ be the \emph{discounted} counts with discount parameter $\lambda$ against these rivals. They differ from $d$ by $O(t)$ uniformly by the count estimates above. The value on an excursion with discounted return credit $m'$ is at least $m'$. Indeed the actual discounted value from $o$ is at least $m'$ and satisfies the return decomposition $w=A_0+A_1 w$ with $0\le A_1\le1-\lambda$, so $A_0+A_1m'\ge m'$. Subtract the constant $m'$ to obtain
+\[
+ 0\le \sum_{s,a_i}\hat d(s,a_i)
+       \left((1-\lambda)(\hat g_s^i-m'\hat p_s)
+                  +\lambda(\hat r^i_{\rm stage}-m')\right).
+\]
+Terminal reward here starts at the next stage, accounting for the factor $1-\lambda$.
+
+We detail the error bound. Let $p_*=\sum d(s,a_i)p_s(a_i,x^t_{s,-i})$. On actions of the chosen deterministic policy every original rate is $O(p_*)$ by the lower bound on row sums. Every perturbed rate is therefore $O(p_*+t)$. Changing $\hat d$ to $d$ and removing the factor $1-\lambda$ from the terminal term costs $O(tp_*+t^2)$. In the live term use $\lambda=t\alpha_{\rm live}+t^2$ and the original stage rewards, with error $O(t^2)$. Expand $\hat g_s^i-m'\hat p_s$ according to no substitution, one substitution and at least two. The no-substitution multiplier can be replaced by one with error $O(tp_*)$, each one-substitution multiplier by $t\alpha_{s,j,b}$ with error $O(t^2)$, and the rest discarded with error $O(t^2)$. All counts are uniformly bounded. Finally replacing $m'$ by $\ell_i$ increases all the retained terms and increases the unperturbed terminal term by exactly $(m'-\ell_i)p_*$. Hence with a uniform constant $C_2$,
+\[
+ B_i^{\ell_i}(d)+t\sum_e\alpha_e L_e(d)
+       \ge (m'-\ell_i)p_*-C_2(tp_*+t^2).
+\]
+For small $t$ the positive margin absorbs the $tp_*$ error. The minimax argument gives \eqref{eq:q}.
+\end{proof}
+
+\subsection{Computing the index}
+
+\begin{lemma}\label{lm:vanish}
+For a critical point $y$ below $8$ and a nonrectangular selection $B$, the fixed points of $T_y$ in $X_B$ have total index zero.
+\end{lemma}
+\begin{proof}
+We show that no fixed points $x^t$ of $\widehat T^t_y$ can tend to $x\in X_B$ as $t\downarrow0$. Suppose otherwise. Then $y\ge\rho(x)$ by uniform convergence. Write $P_t=P(x^t)$ and let $d_i^t$ be the actual excursion counts for player $i$.
+
+If $y_i\le\mu_i$, then $\rho_i(x)\le\mu_i$ and the positive-part coefficient in \eqref{eq:pertobj} vanishes. Lemma~\ref{lm:quantitative} implies that the maximum of \eqref{eq:pertobj} is at least $-C_1t^2$, since $B_i^{y_i}\ge B_i^{\ell_i}$. The regularized minimum differs from the unregularized one by at most $t/2$ before multiplication by $t$. Thus
+\begin{equation}\label{eq:pertlower}
+ F_i(x^t)-y_i P_t+t\min_e L_e(d_i^t)\ \ge\ -C_3t^2
+                 \qquad(y_i\le\mu_i)
+\end{equation}
+for a common constant $C_3$. The minimum is nonpositive by the zero form. If $P_t/t^2$ is unbounded, take a subsequence along which it goes to infinity. By the first expansion of this section a limit of $F(x^t)/P_t$ is a combination of binding and joint exits, and by \eqref{eq:pertlower} it satisfies \eqref{eq:low}. This contradicts \eqref{eq:direction} at $y$.
+
+Hence $P_t=O(t^2)$, including the possibility $P_t=0$. Now \eqref{eq:pertlower} implies $\min_e L_e(d_j^t)\ge-O(t)$ for all $j$ with $y_j\le\mu_j$. Since the state visit counts are bounded below near $x$, the single-rival forms give
+\begin{equation}\label{eq:forceguard}
+ (g_s^j-\ell_jp_s)(b,x^t_{s,-i})\ge-O(t)
+       \quad\text{for every }i\ne j,\ b\in A_i,\ s\in L,\ y_j\le\mu_j .
+\end{equation}
+The notation on the left means that player $i$ uses $b$ and all others keep their mixtures.
+
+We claim that for every $i$ with $y_i>\mu_i$, each action individually safe against the limiting rivals has rate $O(t)$ against the current rivals. If not, use a fixed action and state along a subsequence with $a_t=p_s(b,x^t_{s,-i})$ satisfying $a_t/t\to\infty$. Then \eqref{eq:forced} holds. By the second expansion a limit of $g_s(b,x^t_{s,-i})/a_t$ is a combination of joint exit rewards. By \eqref{eq:forceguard} it pays at least $\ell_j>y_j$ to each player $j$ with $y_j\le\mu_j$, all of whom differ from $i$. This also contradicts \eqref{eq:direction} and proves the claim.
+
+Take now any $i$ with $\rho_i(x)\le\mu_i$ but $y_i>\mu_i$. All actions in the response of Lemma~\ref{lm:quantitative} therefore have rates at most $\sqrt t$ for large indices. On this response the first line of \eqref{eq:pertobj} is at least $B_i^{\ell_i}(d)$, by the very choice of the clipping term. Thus the maximum in \eqref{eq:pertobj} is at least $-C_1t^2$ for this player too. At the actual counts the absolute value of its first line is at most $2P_t=O(t^2)$, since the clipped rate never exceeds the rate. We conclude
+\[
+                  \min_e L_e(d_i^t)\ge-O(t)
+                  \quad\text{whenever }\rho_i(x)\le\mu_i .
+\]
+Taking limits gives exactly \eqref{eq:protected}. Indeed on a safe excursion the state visit counts normalized by their sum form the invariant probability, by counting entrances and departures at every state including the return at $o$. Thus the live inequality gives the average reward bound. Each single-rival inequality at a unilateral exit can be divided by its positive state visit count and positive rate to give the claimed reward bound. The profile $x$ is protected and feasible at $y$, contrary to Lemma~\ref{lm:protected}.
+
+The original part of the fixed point set is isolated as proved at the start of this section. Choose a small isolating neighborhood with no other fixed points in its closure. By compactness and uniform convergence, for small $t$ there is no fixed point of $\widehat T^t_y$ in that closure, and the straight homotopy from $T_y$ to $\widehat T^t_y$ has no boundary fixed point. The index rules give zero, as claimed.
+\end{proof}

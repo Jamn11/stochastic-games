@@ -1,0 +1,77 @@
+\section{Promises and finite plans}\label{sec:trees}
+
+Fix
+\[
+ 0<\eta<\min\{r/4,e_0,1/8\},\qquad
+ d=\eta/8,\qquad \tau=\eta^3,\qquad \chi=\eta^6 .
+\]
+Use two boxes of payoffs for each $s\in L$,
+\[
+ \widehat C_s=\prod_i[m_i(s)-\eta,1],\qquad
+ C_s=\prod_i[m_i(s)-d,1-r].
+\]
+The larger boxes give room for smoothing. The promises in a finite tree have the form $(s,v)$ with $v\in\widehat C_s$.
+
+\subsection{Rules and costs}
+
+A leaf at any promise costs one. A \emph{gap} from $(s,v)$ to a single child $(s,z)$ costs the child's cost plus $\norm{v-z}$. Two further types of nodes are permitted. In both, a true terminal gives no child and the parent cost is the sum of child costs weighted by their unconditional probabilities. The parent promise is the expected value of the terminal rewards and child promises.
+
+\paragraph{Calls to a specified state.}
+Use any limiting pair $G,p$ from \eqref{eq:elim}, computed at a credit $y\ge m(t)-\eta\one$ in $[0,1]^N$. With $\norm{z-y}\le\tau$ take the child $(t,z)$ with probability $1-p$, and the parent $(s,G+(1-p)z)$. As always, the actual promises must belong to their larger boxes. When $p=1$ the formal child has weight zero.
+
+\paragraph{One step.}
+At $s$ prescribe a product $x$. For every live outcome $(a,t)$ of positive honest probability prescribe a child $(t,z_{a,t})$. Use the true probabilities of these outcomes under $x$. The parent promise and a measure of variation are
+\begin{align}
+ v&=g_s(x)+\sum_{a,t}^{*} x(a)Q_s(t\mid a)z_{a,t},\nonumber\\
+ M&=p_s(x)+\sum_{a,t}^{*}x(a)Q_s(t\mid a)|z_{a,t}-v|^2.
+ \label{eq:variance}
+\end{align}
+Here the starred sums run over profiles $a\in A$ and $t\in L$ of positive honest probability as above. For player $i$ and supported action $b$ write $h_i(b)$ for the conditional mean of player $i$'s terminal reward or child promise given this action. Put $p_i(b)=p_s(b,x_{-i})$, $p=p_s(x)$. Require the following.
+\begin{enumerate}
+\item For any unsupported action $b$ of $i$,
+\[
+                  m_i(s)+V_{si}(b,x_{-i})\le v_i+2\eta .
+\]
+\item For supported actions there must exist real scores $D_i(b)$ with mean zero under $x_i$ and
+\begin{align}
+  |D_i(b)|&\le\eta,\qquad
+  \sum_b x_i(b)D_i(b)^2\le\chi M,\nonumber\\
+  h_i(b)-v_i&\le D_i(b)+\tau(p_i(b)+p).
+  \label{eq:score}
+\end{align}
+Here and in such sums only supported actions are needed.
+\end{enumerate}
+
+For either type of node the term \emph{proceed} means to go to a child. The ideal probabilities on the tree use the displayed weights and proceed through gaps with certainty. The cost is the probability of a leaf plus the expected sum of gap sizes, by induction on depth. Define
+\[
+           U_s(v)=\inf\{\text{cost of a finite tree at }(s,v)\}.
+\]
+Then $0\le U_s\le1$ and $U_s$ is 1-Lipschitz in the sup norm by the gap rule in both directions. For either of the two weighted nodes, the parent $U_s$ is at most the weighted sum of the child $U_t$'s. This follows by attaching finite trees arbitrarily close to the infima.
+
+\subsection{Why a small cost suffices}
+
+\begin{lemma}\label{lm:small}
+If for arbitrarily small $\eta$ some $U_s$ has minimum zero, then \ref{alt:exit} holds.
+\end{lemma}
+\begin{proof}
+Take a finite tree of cost less than $\eta^2$ for each such $\eta$, and a subsequence with the same starting state. Assign mass $M=p$ to a call node, $M$ from \eqref{eq:variance} to a one-step node, and zero to a gap. Under the ideal law the expected sum of masses is at most $1+n+2n\eta^2$. Indeed the sum of the $p$'s in expectation is at most one. At a weighted node, the conditional expectation of the squared Euclidean norm of the next promise or terminal reward minus the squared norm of the current promise equals the conditional mean squared change, by the mean identity. This bounds the live part of \eqref{eq:variance}. A gap may lower the squared norm by at most $2n$ times its size. Sum over the tree, using the terminal rewards and leaf promises at the end and the upper bound $n$ on the squared norm.
+
+Stop before a gap that would take cumulative gaps above $\eta$, and stop after proceeding from a weighted node if the cumulative mass has reached $1/\eta$. At these stops and at leaves interrupt, using the current $m$ as credit. Under the ideal law these stops and leaves together have probability $O_n(\eta)$ by Markov's inequality. On any pruned path the gaps traversed total at most $\eta$, and the mass used is at most $1/\eta+1+n$ because each node contributes at most $1+n$.
+
+At a call use the finite plans in \eqref{eq:elim}. Given any precision $\xi>0$, take a plan with honest interruption probability at most $\xi$, honest call probability within $\xi$ of $1-p$, and honest expected credit at $z$ within $\xi$ of $G+(1-p)z$. For any unilateral deviation the credited expectation is at most the corresponding coordinate of this last vector plus
+\begin{equation}\label{eq:callerr}
+        \xi+\eta\,\PP'(\text{interruption})+\tau\big(p+\PP'(\text{no call})\big).
+\end{equation}
+In fact changing $y$ to $z$ on a call changes the deviation expectation by its call probability times $z_i-y_i$. Its difference from the intended shift $(1-p)(z_i-y_i)$ is bounded by the last term. The error in \eqref{eq:elim} can be made arbitrarily small uniformly.
+
+At a one-step node an unsupported action causes interruption on survival. For each player sum the scores over the one-step nodes on the path, starting from zero. If some sum exceeds $\eta$, interrupt on survival of the current step. Under honest play the successive scores, extended by zeros at other nodes and after stopping, have conditional mean zero. The second moment of each sum at the end is at most $\chi(1/\eta+1+n)$ by \eqref{eq:score} and the path bound. Stopping that player's sum on its first crossing gives the same bound by expanding the square with the conditional zero means. Thus honest probability of any crossing is at most $n\chi(1/\eta+1+n)/\eta^2$.
+
+Let $B\ge1$ bound the number of nodes and use $\xi=\eta/B$. Apart from alarms, the difference in honest failure probability from the ideal pruned calculation is at most $2B\xi$ by backward induction, using the errors in call and interruption probabilities. Alarms add at most the preceding crossing bound. So honest failure probability is $O_n(\eta)$. Honest expected credit is within $O_n(\eta)$ of the root promise. Indeed local conditional mean errors charge at most $B\xi$ at calls, the total gaps at most $\eta$, and replacing a promise by the failure credit costs at most one on a failure. These comparisons telescope along the plan.
+
+For a deviation, the realized sum of the deviator's scores on supported actions is at most $2\eta$ on every path, since a crossing permits at most one last increment of size $\eta$ and the plan then stops. At an unsupported action use the first one-step requirement, which includes the credit on interruption. On a supported action apply \eqref{eq:score}. If an alarm causes interruption, replacing the live promise by $m$ raises the credit by at most $\eta$. Use \eqref{eq:callerr} at the call nodes. All these bounds apply conditional on reaching the relevant history, with any continuation deviation. Their sum bounds the deviator's gain over the root promise by
+\[
+ \eta+B\xi+2\eta+2\eta+
+          \tau(1/\eta+1+n+1).
+\]
+The first two terms cover gaps and call precision, the third covers scores, and the fourth covers interruptions, stops and leaves, disjoint terminal events. For the last term the sum of the prescribed $p$'s is bounded by the mass bound. The extra conditional probabilities $p_i(b)$ of true absorption on supported actions and the no-call probabilities under deviations sum in expectation to at most one, since they correspond to disjoint terminations. Thus the gain is $O_n(\eta)$. This is a finite plan since all call implementations are finite and only finitely many histories occur. We have obtained \ref{alt:exit} from one state, which suffices by Section~\ref{sec:alt}.
+\end{proof}

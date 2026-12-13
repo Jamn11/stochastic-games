@@ -1,0 +1,13 @@
+Dated.bijective
+Dated.same_mass
+Dated.same_average
+Dated.same_deviation
+Dated.same_target
+Dated.general
+Dated.quitting
+Conditional.unique
+Conditional.determined
+Conditional.value
+Conditional.same_target
+Conditional.general
+Conditional.quitting

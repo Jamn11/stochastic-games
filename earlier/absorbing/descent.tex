@@ -1,0 +1,54 @@
+\section{A topological lemma about decreasing payoffs}\label{sec:descent}
+
+We give the topological argument separately. Its use in the game will be by contradiction. A bound on the total probability of absorption that can be prescribed along approximate sequences will give a $C^3$ function $W$ on continuation payoffs. The argument shows that $W$ would prevent movement between certain parts of its sublevel sets.
+
+We use the following facts about the finite-dimensional fixed point index. Given a continuous self-map of a compact convex subset $K$ of Euclidean space, count the fixed points in a relatively open and closed part of its fixed point set by their \emph{total index}. Such a part is compact and isolated from the rest. We use only these rules.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The empty part has index zero. Indices of disjoint isolated parts add.
+\item Along a continuous path of maps the index of a part is constant if that part is relatively open and closed in the full set of parameter--fixed point pairs.
+\item A constant map to a point has index one at that point.
+\end{enumerate}
+These are the excision, homotopy and normalization properties of Brouwer degree applied to $u-T(\Pi_Ku)$, where $\Pi_K$ denotes nearest-point projection and $T$ the self-map. Projection exists, is unique by strict convexity of squared distance, and is continuous by compactness. For clarity, Appendix~\ref{app:index} gives an integral proof of the rules.
+
+Let $C$ be a closed box of positive side lengths in $\R^n$. Suppose we are given a $C^3$ function $W$ on a neighborhood of $C$ and a level $A$ with $W>A$ on $\partial C$. Assume the critical points of $W$ at levels at most $A$ are finite and have distinct values. A critical point means a zero of the gradient. Use a finite list of open sets $D_B\subset\R^n$, indexed by $B$ in a finite set $\mathcal B$. Put
+\[
+ \mathcal S(y)=\{B:y\in D_B\},\qquad k(y)=|\mathcal S(y)|.
+\]
+Assume that for $y\in\partial D_B\cap\operatorname{int}C$ with $W(y)<A$, there is a vector $d$ such that
+\begin{equation}\label{eq:tangent}
+ \nabla W(y)\cdot d<0,\qquad y+t d\notin D_B\quad
+ \text{for all sufficiently small }t>0 .
+\end{equation}
+Let $T_y:K\to K$ be continuous jointly in $y\in\operatorname{int}C$ and its argument $x$, with $K$ nonempty compact convex. Suppose also that $p(x)\in[0,1]$ and $V(y,x)\in C$ are continuous. We impose the following conditions on fixed points $x=T_y(x)$ at $W(y)<A$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $p(x)>0$, then $W(V(y,x))<W(y)$. If $p(x)=0$, then $V(y,x)=y$.
+\item At a critical point $s$ of $W$ the fixed points with $p=0$ form an isolated part of total index $k(s)$. More precisely, for all $y$ near $s$ these fixed points are exactly the fixed points in a fixed relatively open neighborhood in $K$, with none on its relative boundary, and have that same index.
+\end{enumerate}
+
+\begin{lemma}[Sublevel components]\label{lm:descent}
+Under these assumptions, if $a<A$ and $U$ is a connected component of $\{y\in C:W(y)<a\}$, its minimum point $u$ exists and is unique. For every $B\in\mathcal S(u)$,
+\[
+             \overline U\subset D_B .
+\]
+\end{lemma}
+\begin{proof}
+Write $O_a=\{W<a\}$ and $K_a=\{W\le a\}$ in $C$. Each component of $O_a$ is open and path connected since $O_a$ is open in $\R^n$. It contains a minimum point by compactness of its closure and the fact that its boundary has value $a$. Such a point is critical, so it is unique by distinctness of critical values, and there are only finitely many components.
+
+First, if $U\subset D_B$, then $\overline U\subset D_B$. Otherwise there is a point $s\in\overline U\cap\partial D_B$ with $W(s)=a$. By \eqref{eq:tangent} this is a regular point, meaning that $\nabla W(s)\ne0$. In local coordinates having $W-a$ as the first coordinate, a sufficiently small coordinate box has a connected intersection with $O_a$. Its intersection therefore lies in $U$. Yet \eqref{eq:tangent} gives points of that intersection outside $D_B$, a contradiction.
+
+We prove the assertion while increasing $a$. Here is the argument at a level $a<A$ where the conclusion already holds for the open sublevel $O_a$. The closed sublevel $K_a$ consists of the finitely many component closures and possibly an isolated local minimum at level $a$. Indeed any point at level $a$ not approached from below is a local minimum and isolated in $K_a$, since nearby points of equal value would themselves be local minima. Two distinct closures can meet only at a critical point by the local coordinate argument. There is at most one such point at this level.
+
+Suppose several component closures meet at $s$. Write $U_0$ for the component among them with the lowest minimum and $U_1$ for any other one. Let $u_0,u_1$ be their minimum points. The conclusion for $O_a$ gives
+\begin{equation}\label{eq:include}
+ \mathcal S(u_0)\cup\mathcal S(u_1)\ \subseteq\ \mathcal S(s).
+\end{equation}
+We prove $k(u_1)=k(s)$.
+
+For $y$ in either $U_0$ or $U_1$, count by index the fixed points at $y$ whose output $V(y,x)$ belongs to $U_1$. This count is constant in each of the two components. Indeed, along a path in that component all fixed point outputs are in $O_a$ by (i). Membership in $U_1$ separates a relatively open and closed part of the fixed point set along the path. At $u_0$ the count is zero since $W(u_0)<W(u_1)$. At $u_1$ it is $k(u_1)$ since no strictly lower output can belong to $U_1$ and (ii) applies.
+
+Near $s$ separate the part with $p=0$ using (ii). The remaining fixed points at $s$ all have outputs in $O_a$ by strict decrease. They form a compact set, so the remaining fixed points for $y$ in a small ball around $s$ also have outputs in $O_a$. To verify this, a contrary sequence would have a limit fixed point outside the separating neighborhood, with output outside $O_a$. Thus the count from this remaining part into $U_1$ is constant throughout that ball. The part with $p=0$ contributes zero on $U_0$ and $k(s)$ on $U_1$, since it has output $y$. Comparing the two counts proves $k(u_1)=k(s)$. By \eqref{eq:include}, $\mathcal S(u_1)=\mathcal S(s)$ and hence $\mathcal S(u_0)\subseteq\mathcal S(u_1)$. This applies to each higher minimum at the meeting point. All joining closures therefore lie in all the open sets indexed by $\mathcal S(u_0)$.
+
+It follows that each component of $K_a$ lies in the open sets indexed by its minimum, including the case of a new isolated minimum. The components of $K_a$ are finitely many disjoint compact sets, so take disjoint open neighborhoods with disjoint closures still lying in the required open sets. For all sufficiently small $\epsilon>0$, $K_{a+\epsilon}$ is in their union by compactness. Take $\epsilon$ small enough that there are no critical values in $(a,a+\epsilon]$. Every component of $O_{a+\epsilon}$ then has a minimum in $K_a$. If it intersects a component of $K_a$ it contains it since that component is connected. It therefore has the corresponding minimum and satisfies the assertion.
+
+For precision, the induction just given cannot stop at a limit of levels. If all levels below $a$ satisfy the assertion, fix a component of $O_a$ with minimum $u$. A path from $u$ to any point in the component is compact and has maximum strictly below $a$. Thus both points lie in the same component at some lower level and $u$ is still its minimum. The assertion at those lower levels gives containment for the entire component at $a$, and the first paragraph on closures gives it also for the closure. Starting below $\min W$ and considering the infimum of any failing levels now proves the lemma.
+\end{proof}

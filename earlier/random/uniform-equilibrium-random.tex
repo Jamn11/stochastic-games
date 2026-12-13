@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{144663}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Uniform equilibria with random transitions}]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\de}{\delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rh}{\rho}
+\newcommand{\al}{\alpha}
+\newcommand{\La}{\Lambda}
+\newcommand{\ri}{r_{\rm stage}}
+\newcommand{\ml}{m_i}
+\newcommand{\ord}{\mathcal O}
+\title{\vspace{-1.8em}\color{navy}Uniform equilibria with random transitions\\[3pt]\large Several recurrent classes, arbitrary rewards and any number of players}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.8em}
+\begin{abstract}
+\noindent\textbf{Outcome (c).} We prove existence of a uniform equilibrium payoff in finite stochastic games in which the deterministic transitions between live states form an acyclic directed graph. This allows arbitrary branching, multiple classes of states, and closed sets of states controlled by the players. In particular, every finite stochastic game has such a payoff if a fresh public fair bit is available after each stage. We work with independent behavior strategies. The proof uses a family of functions on payoff vectors. Communication between states makes these functions locally equal, and a random transition makes the common function locally strictly convex. We also give a criterion for converting a limit of discounted state occupations to a uniform solution, including when the stationary profiles used to obtain the limit have vanishing transition probabilities.
+\end{abstract}
+
+\section{Statement and route of the proof}
+Let $N=\{1,\ldots,n\}$ be a finite set of players, $S$ a finite set of states and $A_i$ a finite nonempty set of actions for each $i$. Let $A=\prod_i A_i$. In state $s$, an action profile $a$ yields rewards $\ri(s,a)\in\R^N$ and the next state has distribution $q(\cdot\mid s,a)$ on $S$. States and actions are observed. A behavior strategy assigns a distribution over actions at every finite history including the present state. Randomizations at a given history are independent between players. Write
+\[
+ \gamma_k(s,\sigma)=\E_{s,\sigma}\left[\frac{1}{k}\sum_{l=1}^k
+          \ri(z_l,a_l)\right]
+\]
+for the expected average from $z_1=s$ under profile $\sigma$. A uniform equilibrium payoff is a vector $(G(s))_{s\in S}$ such that, for every $\eps>0$, one profile $\sigma$ and integer $K$ satisfy
+\[
+ \big|\gamma_k^i(s,\sigma)-G_i(s)\big|\le\eps,\qquad
+ \gamma_k^i(s,\sigma_i',\sigma_{-i})\le G_i(s)+\eps
+\]
+for all $s,i$, every behavior deviation $\sigma_i'$ and every $k\ge K$.
+
+Write $S=L\sqcup F$. States in $F$ are terminal, each repeating forever with fixed payoff $R(b)$ in terminal state $b$. A state in $L$ is called live. Either set may be empty. Draw an arrow $s\to t$ on $L$ if there exists a pure action profile $a$ with $q(t\mid s,a)=1$.
+\begin{theorem}\label{thm:main}
+If this directed graph is acyclic, a uniform equilibrium payoff exists.
+\end{theorem}
+\begin{corollary}\label{cor:bit}
+In every finite stochastic game augmented with an independent public fair bit after each stage, a uniform equilibrium payoff exists.
+\end{corollary}
+\begin{proof}
+Replace every state $s$ by $(s,0),(s,1)$ with the same rewards. From either copy the probability of $(t,b)$ is $q(t\mid s,a)/2$ for each $b$. Take all copies live. No arrow as above exists. Start in copy zero and identify the successive bits with the observed copies. This identifies histories and all deviations for the chosen initial copies.
+\end{proof}
+
+For example the theorem allows the players to decide, at any of several different groups of states, whether to keep play in that group indefinitely. It suffices that, on every possible cycle of live states and actions, at least one of the transition laws is nondegenerate. The public bit in Corollary~\ref{cor:bit} is an extra observation. Its availability cannot be assumed in the original question.
+
+\paragraph{Outline.}
+We prove a stronger alternative by induction. Either there is a uniform solution from some live state with negligible probability of ever reaching a terminal, or every live state admits finite plans leading to a terminal with high probability. In the latter plans a failure is valued at the current punishment levels. A rare failure can later be handled by identifying and punishing a deviator.
+
+The hard case is when neither possibility seems available. We measure the minimum cost of finite trees promising each possible payoff from each live state and smooth these costs. The induction hypothesis for the game up to a visit to a designated state gives all the smoothed costs a common minimizer. At this minimizer we select safe profiles and use them to define groups of communicating states. A random transition gives a convexity property on each such group. This lets us enlarge the set of payoffs at which safe play is possible until some states have to be discarded because their punishment levels are lower. At the end, the selected profiles on a remaining group support indefinitely continued play. To establish the live reward inequalities we use the selection procedure itself, with discounts depending on the candidate profiles.
+
+\paragraph{Notation.}
+Apply a common positive affine transformation of payoffs so that all coordinates lie in $[2r,1-2r]$ for some $0<r<1/4$. The final result is invariant by rescaling the tolerance. A product of mixed actions at a single state is denoted by $x$, with $x_{-i}$ omitting player $i$ and $x_{-J}$ omitting a subset $J$. Extend functions of pure profiles by expectation. Write $\Delta(D)$ for the probability simplex on $D$, $\supp$ for support, $|\cdot|$ for Euclidean norm on vectors, $\norm\cdot$ for the largest absolute coordinate, and $\one$ for the vector of ones. For $s\in L$ put
+\[
+ p_s(a)=\sum_{b\in F}q(b\mid s,a),\qquad
+ g_s(a)=\sum_{b\in F}q(b\mid s,a)R(b),\qquad
+ Q_s(t\mid a)=q(t\mid s,a)\quad (t\in L).
+\]
+We suppress $s$ in these expressions when working at a single state. A profile with $p_s(x)=0$ is called safe. Nonnegative bounds in the proof hold coordinatewise unless a norm or scalar product is specified.
+
+\section{Punishment levels}\label{sec:punishment}
+
+We give the details of uniform punishment that we need. The argument follows the principles of Mertens and Neyman and of Neyman's minmax theorem \cite{MN,Neyman}. Fix a player $i$. For $0<\lambda<1$ let $u_\lambda$ be the unique vector on $S$ satisfying
+\begin{equation}\label{eq:discount}
+ u_\lambda(s)=
+ \min_{z_{-i}\in\prod_{j\ne i}\Delta(A_j)}\ \max_{a_i\in A_i}
+ \left(\lambda r_{\rm stage}^i(s,a_i,z_{-i})+
+ (1-\lambda)\sum_{t\in S}q(t\mid s,a_i,z_{-i})u_\lambda(t)\right).
+\end{equation}
+The minimum exists by compactness. The operator is a contraction of modulus $1-\lambda$ in the sup norm, so the solution exists, is in $[2r,1-2r]^S$ and is continuous in $\lambda$ on $(0,1)$. Against any prescribed stationary rivals, some deterministic stationary response achieves at least $u_\lambda$ in normalized discounted payoff from every state. Indeed use a maximizing action against those rivals in the comparison with $u_\lambda$, and iterate the resulting inequalities with the discounted tail tending to zero.
+
+\begin{lemma}\label{lm:minmax}
+The limit $m_i(s)=\lim_{\lambda\downarrow0}u_\lambda(s)$ exists. For every $\epsilon>0$ the opponents have one behavior profile, choosing actions independently given the history, that caps $i$'s expected average at $m_i(s)+\epsilon$ from every $s$ for all sufficiently long horizons and all behavior responses.
+\end{lemma}
+\begin{proof}
+We give details of the regularity used in the proof. The graph of $u_\lambda$ is semialgebraic by the Tarski--Seidenberg theorem (quantifier elimination over the reals), since \eqref{eq:discount} can be written with polynomial equations, inequalities and quantifiers over the simplices. Thus each coordinate $v(\lambda)$ satisfies a nonzero polynomial equation $P(\lambda,v(\lambda))=0$. Indeed in a finite description of its graph by polynomial signs, some nonzero polynomial must vanish at each point, since the graph has empty interior. Take the product. On a sufficiently small positive interval a single irreducible factor involving $v$ can be used, since the sets where each factor vanishes are semialgebraic subsets of the line, hence finite unions of intervals and points. For this factor $P(0,\cdot)$ is not the zero polynomial. The cluster set of the bounded continuous $v$ at zero is connected and contained in its finite root set, giving a limit $v_0$. If $k$ is the multiplicity of that root, $|v-v_0|^k=O(\lambda)$ by comparing $P(0,v)$ with $P(\lambda,v)$. The polynomial and its derivative in the second variable are relatively prime over $\R(\lambda)$, so for small positive $\lambda$ the derivative does not vanish at the root, by the polynomial Bézout identity after clearing denominators. Implicit differentiation now gives semialgebraic first and second derivatives. Each has constant weak sign on a sufficiently small interval. Thus $|v'|$ is monotone there, and the difference quotients on $[\lambda/2,\lambda]$ and $[\lambda,2\lambda]$ give $|v'(\lambda)|=O(\lambda^{1/k-1})$. Taking a common exponent gives
+\[
+                    \norm{u'_\lambda}=O(\lambda^{\alpha-1})
+                    \quad\text{for some }\alpha>0 .
+\]
+
+For a fixed $0<\epsilon<1$ choose $p>1$ so close to one that $p(1-\alpha)<1$. For a large constant $D$ and $x\le1$ put
+\[
+ \lambda(x)=(D-x)^{-p},\qquad a(x)=\frac{\lambda(x)}{1-\lambda(x)},\qquad
+ B(x)=\int_{-\infty}^x a(w)\,dw .
+\]
+Here $B(0)\to0$ as $D\to\infty$. Start $X_1=0$ and at stage $t$ use a minimizing tuple of \eqref{eq:discount} at the current state $z_t$ for $\lambda_t=\lambda(X_t)$. All players can compute $X_t$ from public history. After the realized reward $r_t$ of player $i$, set
+\[
+ d_t=r_t-u_{\lambda_t}(z_t)-\epsilon,\qquad
+ H_t=\max\{0,X_t+d_t\},\qquad X_{t+1}=X_t+d_t-H_t .
+\]
+Thus $X_t\le0$ and $-2\le d_t\le1$. Write $\E_t$ for conditional expectation given the history before the stage. By \eqref{eq:discount},
+\[
+ \E_t[u_{\lambda_t}(z_{t+1})-u_{\lambda_t}(z_t)]
+       \le -a(X_t)\E_t[r_t-u_{\lambda_t}(z_t)] .
+\]
+For any $x\le0$ and $|x'-x|\le2$, $x'\le1$, the derivative estimate bounds
+$\norm{u_{\lambda(x')}-u_{\lambda(x)}}$ by $O((D-x)^{-p\alpha-1})=o(a(x))$ uniformly as $D\to\infty$. Also $|a'(x')|=O((D-x)^{-p-1})=o(a(x))$. Taylor expansion up to $X_t+d_t$ and then removal of the positive excess give
+\[
+ B(X_{t+1})-B(X_t)\le a(X_t)d_t-a(0)H_t+o(a(X_t)).
+\]
+Consequently for $D$ sufficiently large,
+\[
+ Y_t=u_{\lambda_t}(z_t)+B(X_t)
+ \quad\text{satisfies}\quad
+ \E_t[Y_{t+1}-Y_t]\le -\tfrac{\epsilon}{2}a(X_t)-a(0)\E_t H_t .
+\]
+Since $Y_t\ge0$, $\E\sum_{t\le k}H_t\le Y_1/a(0)$ and $\E u_{\lambda_t}(z_t)\le Y_1$. Sum the recursion for $X_t$ and use $X_{k+1}\le0$ to bound the expected average by
+$Y_1+\epsilon+Y_1/(k a(0))$. Choose $D$ so $Y_1\le m_i(z_1)+\epsilon$ for every starting state. Taking $k$ sufficiently large and starting with one third the desired tolerance proves the assertion.
+\end{proof}
+
+
+\subsection{Assigning responsibility for rare events}
+We will use the following finite form of deviator identification, following Alon et al.~\cite{AGHSS}. We include a proof to specify precisely what is uniform.
+
+\begin{lemma}\label{lm:identify}
+On a finite public game tree with prescribed independent play, let $E$ be an event of terminal histories of probability at most $\delta$. There is a deterministic assignment of a player to every history in $E$ such that, under any unilateral behavior deviation by $i$, the probability of $E$ with a player other than $i$ assigned is at most $2\binom{|N|}{2}\sqrt\delta$.
+\end{lemma}
+\begin{proof}
+Consider a finite zero-sum game. An adversary chooses a player and a pure deviation. The statistician assigns players to histories, losing one on a misassignment in $E$ and zero otherwise. Against a mixed adversary let $\pi_i$ be the probability of player $i$ and $P_i$ the law given $i$ (arbitrary when $\pi_i=0$). The conditional mixture of deviations can be implemented by behavior, using the conditional proportions of pure plans consistent with one's own past actions. Indeed all other factors in a history probability are common to the consistent plans. Write $P$ for the original law and $P_{ij}$ for the law using both such behavior deviations. For every history $w$ at a leaf, the path products give
+$P_i(w)P_j(w)=P(w)P_{ij}(w)$, including at zeros. The statistician can choose a largest $\pi_iP_i(w)$ at each leaf. The loss is bounded by the sum of all pairwise minima, hence by
+\[
+ \sum_{i<j}\sum_{w\in E}\sqrt{P(w)P_{ij}(w)}
+ \ \le\ \binom{|N|}{2}\sqrt{\delta}
+\]
+by Cauchy--Schwarz. Finite minimax gives one randomized assignment with that bound against every deviation. At each leaf choose a player of largest assignment probability. If this is wrong, the probability of error there under the randomized assignment is at least $1/2$. This proves the bound including mixtures of pure plans and thus all behavior deviations.
+\end{proof}
+
+
+
+The identification lemma also holds on a countable tree for a set of stopping histories of total probability at most $\delta$, with no stopping history a proper prefix of another. Apply the finite result up to each finite depth, then pass to a diagonal subsequence with eventually constant assignments at every fixed history. Against any behavior deviation the bound holds up to each fixed depth and hence on the full stopping event by monotone convergence.
+
+\section{An inductive alternative}\label{sec:alt}
+
+Here and below, a solution from a particular state means the uniform inequalities from that initial state. We need two types of approximation. The target may vary with the approximation. Compactness allows passage to a limiting target in the uniform inequalities.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item\label{alt:stay} From some live state there is a sequence of profiles and targets with errors in the two uniform inequalities tending to zero, each valid beyond its own horizon threshold, and with honest probability of \emph{ever} reaching $F$ tending to zero.
+\item\label{alt:exit} From every live state there is a sequence of finite plans with honest probability of failing to reach $F$ tending to zero. Play stops on reaching $F$ or on a declared failure in a live state. The credit is $R(b)$ at $b\in F$ or $m(s)=(m_i(s))_i$ at a failure in $s\in L$. Each plan has a finite depth bound. If $w$ is its expected credit, every unilateral deviation gives expected credit at most $w_i+o(1)$, uniformly over the deviation.
+\end{enumerate}
+We prove that at least one of \ref{alt:stay} and \ref{alt:exit} holds, and that a uniform equilibrium payoff exists. The proof is by induction on $|L|$. With no live states \ref{alt:exit} is vacuous and the assertion follows from the fixed terminal rewards.
+
+Here are some elementary comparisons used in the induction. The discounted vector $u_\lambda$ in \eqref{eq:discount} is a lower bound on what player $i$ can obtain against \emph{any} prescribed behavior strategies of the rivals. At each history take a maximizing action in the discounted formula against their current mixtures and iterate the inequalities. Taking the limit in the one-step comparison gives
+\begin{equation}\label{eq:V}
+ V_{si}(a)=g_s^i(a)+\sum_{t\in L}Q_s(t\mid a)m_i(t)-m_i(s),
+ \qquad \max_{a_i} V_{si}(a_i,x_{-i})\ge0
+\end{equation}
+for every rival profile. In any finite plan with the above credits, by maximizing in \eqref{eq:V} a deviator gets at least $m_i(s)$ from $s$, by iteration. Thus the limiting targets in \ref{alt:exit} dominate $m(s)$.
+
+Treating a set of live states $D$ as additional terminals with fixed rewards $y(t)\ge m(t)-e\one$ changes the punishment levels in the remaining states to $m'(s)\ge m(s)-e\one$ for $e\ge0$. Indeed for every $\xi>0$ and all small $\lambda$, the modified rewards dominate $u_\lambda(t)-e-\xi$ for the player under consideration. On the remaining states, subtracting $e+\xi$ from the original discounted vector gives a subsolution of the modified contraction by monotonicity and the factor $1-\lambda$. Iteration and then the limit give the claim.
+
+\paragraph{Using the induction hypothesis.}
+Fix a game with $|L|>0$. Assume both assertions have been proved with fewer live states. Replacing any nonempty subset of live states with terminals preserves acyclicity among the remaining live states.
+
+If \ref{alt:stay} holds, choose a solution from the specified live state $s$ by compactness. Treat $s$ as a terminal with reward equal to this solution's target and take a uniform equilibrium payoff in the reduced game. The two solutions can be combined. At a first visit to $s$ start its original solution, remembering no previous history. To justify the comparison, fix an accuracy $\xi$ in both solutions. If $l$ stages remain starting with that visit, the honest expected total over those stages differs from $l$ times the specified target by at most $l\xi+K_s$, where $K_s$ is the uniform horizon threshold of the solution from $s$. The analogous upper estimate holds for any continuation deviation after any entering history. Until then an arbitrary deviation induces one in the reduced game. Averaging the bounds and using its uniform inequalities gives errors at most $2\xi+K_s/k$ for large $k$. Taking $\xi$ small proves existence in this case.
+
+If \ref{alt:exit} holds, a finite plan with failure probability at most $\delta$ and deviation error at most $\xi$ gives a uniform approximation. At each failure assign a player by Lemma~\ref{lm:identify} and use Lemma~\ref{lm:minmax} to cap that player with accuracy $\xi$ from the current state. For a plan of depth at most $T$, the honest average differs from its expected credit by at most $\delta+T/k$. For all sufficiently large $k$, every deviation yields at most
+\[
+                  w_i+2\xi+2\binom{n}{2}\sqrt\delta+T/k.
+\]
+Indeed the initial stages cost at most $T/k$, a correctly assigned punishment caps the remaining expected average, and an incorrect assignment costs at most one on the event in the identification bound. Take common convergent subsequences of the targets over the finitely many starting states and condition prescriptions on the observed starting state. This gives a uniform equilibrium payoff.
+
+\paragraph{Consequences if \ref{alt:stay} fails.}
+Assume from now on that \ref{alt:stay} fails in the given game. For some $e_0>0$, whenever a nonempty set $D\subset L$ of states is made terminal with rewards $y(t)\in[0,1]^N$ dominating $m(t)-e_0\one$, alternative \ref{alt:exit} holds in the reduced game. Here and below $\subset$ permits equality.
+
+Suppose otherwise. For a sequence $e\downarrow0$ take reductions with \ref{alt:exit} false, so \ref{alt:stay} holds there by induction. Take approximations with errors and honest hitting probability at most $e$. Pass to a subsequence with a fixed initial live state. In the original game play the prescribed profile up to the first visit to any old or new terminal. On newly terminal histories, assign a deviator by the countable version of Lemma~\ref{lm:identify} and punish from there at accuracy $e$. Honest expected averages change by at most $e$. For any deviation the excess in expected average relative to the reduced play is bounded by
+\[
+            2e+2\binom n2\sqrt e+K_e/k,
+\]
+where $K_e$ bounds the horizon thresholds for the punishments. This follows by conditioning on the first hit as in the preceding comparisons. The result is \ref{alt:stay} in the original game, a contradiction.
+
+It suffices now to obtain the plans of \ref{alt:exit} from \emph{one} state $t$. Indeed take a sequence there with honest failure and deviation errors bounded by $e\downarrow0$, $e<e_0$, and expected credits $y(t)\ge m(t)-e\one$. From each other live state take a plan with errors and failure at most $e$ in the reduction with additional terminal $t$ at $y(t)$. If the reduced plan fails, replacing its credit $m'$ with $m$ raises a deviator's payoff by at most $e$, and changes the honest expectation by at most $e$ since honest failure is rare. At a hit of $t$, appending its chosen plan preserves honest expectation and adds at most $e$ to a deviation bound. These are finite plans with honest failure at most $2e$ and deviation error at most $4e$. This proves the sufficiency claim.
+
+\paragraph{Moving to a specified live state.}
+Here is a further consequence that we use throughout the proof. Fix $s\ne t$ in $L$, and $y\in[0,1]^N$ with $y\ge m(t)-e\one$, $0\le e\le e_0$. Apply \ref{alt:exit} from $s$ in the game with added terminal $t$ at $y$. Take a subsequential limit of the terminal distributions in the finite plans. Call $p$ the limiting probability of an original terminal, and $G$ the limiting expectation of $R$ times its indicator. Put
+\begin{equation}\label{eq:elim}
+                      v=G+(1-p)y\ \ge\ m(s)-e\one .
+\end{equation}
+The inequality follows from the finite-plan lower bound and the comparison with $m'$. Interpret a hit of $t$ as a \emph{call} with credit $y$ and a failure as an interruption with credit $m$ at the current state. Honest expected credits converge to $v$, honest interruption probability tends to zero, and any behavior deviation gets at most
+\[
+                    v_i+o(1)+e\,\PP'(\text{interruption}).
+\]
+Indeed the only change to the reduced plan's deviation payoff occurs at failure, where $m\le m'+e\one$. Here $\PP'$ denotes the probability with the deviation in force. This bound charges $e$ only when the plan terminates without a call.
+
+\section{Promises and finite plans}\label{sec:trees}
+
+Fix
+\[
+ 0<\eta<\min\{r/4,e_0,1/8\},\qquad
+ d=\eta/8,\qquad \tau=\eta^3,\qquad \chi=\eta^6 .
+\]
+Use two boxes of payoffs for each $s\in L$,
+\[
+ \widehat C_s=\prod_i[m_i(s)-\eta,1],\qquad
+ C_s=\prod_i[m_i(s)-d,1-r].
+\]
+The larger boxes give room for smoothing. The promises in a finite tree have the form $(s,v)$ with $v\in\widehat C_s$.
+
+\subsection{Rules and costs}
+
+A leaf at any promise costs one. A \emph{gap} from $(s,v)$ to a single child $(s,z)$ costs the child's cost plus $\norm{v-z}$. Two further types of nodes are permitted. In both, a true terminal gives no child and the parent cost is the sum of child costs weighted by their unconditional probabilities. The parent promise is the expected value of the terminal rewards and child promises.
+
+\paragraph{Calls to a specified state.}
+Use any limiting pair $G,p$ from \eqref{eq:elim}, computed at a credit $y\ge m(t)-\eta\one$ in $[0,1]^N$. With $\norm{z-y}\le\tau$ take the child $(t,z)$ with probability $1-p$, and the parent $(s,G+(1-p)z)$. As always, the actual promises must belong to their larger boxes. When $p=1$ the formal child has weight zero.
+
+\paragraph{One step.}
+At $s$ prescribe a product $x$. For every live outcome $(a,t)$ of positive honest probability prescribe a child $(t,z_{a,t})$. Use the true probabilities of these outcomes under $x$. The parent promise and a measure of variation are
+\begin{align}
+ v&=g_s(x)+\sum_{a,t}^{*} x(a)Q_s(t\mid a)z_{a,t},\nonumber\\
+ M&=p_s(x)+\sum_{a,t}^{*}x(a)Q_s(t\mid a)|z_{a,t}-v|^2.
+ \label{eq:variance}
+\end{align}
+Here the starred sums run over profiles $a\in A$ and $t\in L$ of positive honest probability as above. For player $i$ and supported action $b$ write $h_i(b)$ for the conditional mean of player $i$'s terminal reward or child promise given this action. Put $p_i(b)=p_s(b,x_{-i})$, $p=p_s(x)$. Require the following.
+\begin{enumerate}
+\item For any unsupported action $b$ of $i$,
+\[
+                  m_i(s)+V_{si}(b,x_{-i})\le v_i+2\eta .
+\]
+\item For supported actions there must exist real scores $D_i(b)$ with mean zero under $x_i$ and
+\begin{align}
+  |D_i(b)|&\le\eta,\qquad
+  \sum_b x_i(b)D_i(b)^2\le\chi M,\nonumber\\
+  h_i(b)-v_i&\le D_i(b)+\tau(p_i(b)+p).
+  \label{eq:score}
+\end{align}
+Here and in such sums only supported actions are needed.
+\end{enumerate}
+
+For either type of node the term \emph{proceed} means to go to a child. The ideal probabilities on the tree use the displayed weights and proceed through gaps with certainty. The cost is the probability of a leaf plus the expected sum of gap sizes, by induction on depth. Define
+\[
+           U_s(v)=\inf\{\text{cost of a finite tree at }(s,v)\}.
+\]
+Then $0\le U_s\le1$ and $U_s$ is 1-Lipschitz in the sup norm by the gap rule in both directions. For either of the two weighted nodes, the parent $U_s$ is at most the weighted sum of the child $U_t$'s. This follows by attaching finite trees arbitrarily close to the infima.
+
+\subsection{Why a small cost suffices}
+
+\begin{lemma}\label{lm:small}
+If for arbitrarily small $\eta$ some $U_s$ has minimum zero, then \ref{alt:exit} holds.
+\end{lemma}
+\begin{proof}
+Take a finite tree of cost less than $\eta^2$ for each such $\eta$, and a subsequence with the same starting state. Assign mass $M=p$ to a call node, $M$ from \eqref{eq:variance} to a one-step node, and zero to a gap. Under the ideal law the expected sum of masses is at most $1+n+2n\eta^2$. Indeed the sum of the $p$'s in expectation is at most one. At a weighted node, the conditional expectation of the squared Euclidean norm of the next promise or terminal reward minus the squared norm of the current promise equals the conditional mean squared change, by the mean identity. This bounds the live part of \eqref{eq:variance}. A gap may lower the squared norm by at most $2n$ times its size. Sum over the tree, using the terminal rewards and leaf promises at the end and the upper bound $n$ on the squared norm.
+
+Stop before a gap that would take cumulative gaps above $\eta$, and stop after proceeding from a weighted node if the cumulative mass has reached $1/\eta$. At these stops and at leaves interrupt, using the current $m$ as credit. Under the ideal law these stops and leaves together have probability $O_n(\eta)$ by Markov's inequality. On any pruned path the gaps traversed total at most $\eta$, and the mass used is at most $1/\eta+1+n$ because each node contributes at most $1+n$.
+
+At a call use the finite plans in \eqref{eq:elim}. Given any precision $\xi>0$, take a plan with honest interruption probability at most $\xi$, honest call probability within $\xi$ of $1-p$, and honest expected credit at $z$ within $\xi$ of $G+(1-p)z$. For any unilateral deviation the credited expectation is at most the corresponding coordinate of this last vector plus
+\begin{equation}\label{eq:callerr}
+        \xi+\eta\,\PP'(\text{interruption})+\tau\big(p+\PP'(\text{no call})\big).
+\end{equation}
+In fact changing $y$ to $z$ on a call changes the deviation expectation by its call probability times $z_i-y_i$. Its difference from the intended shift $(1-p)(z_i-y_i)$ is bounded by the last term. The error in \eqref{eq:elim} can be made arbitrarily small uniformly.
+
+At a one-step node an unsupported action causes interruption on survival. For each player sum the scores over the one-step nodes on the path, starting from zero. If some sum exceeds $\eta$, interrupt on survival of the current step. Under honest play the successive scores, extended by zeros at other nodes and after stopping, have conditional mean zero. The second moment of each sum at the end is at most $\chi(1/\eta+1+n)$ by \eqref{eq:score} and the path bound. Stopping that player's sum on its first crossing gives the same bound by expanding the square with the conditional zero means. Thus honest probability of any crossing is at most $n\chi(1/\eta+1+n)/\eta^2$.
+
+Let $B\ge1$ bound the number of nodes and use $\xi=\eta/B$. Apart from alarms, the difference in honest failure probability from the ideal pruned calculation is at most $2B\xi$ by backward induction, using the errors in call and interruption probabilities. Alarms add at most the preceding crossing bound. So honest failure probability is $O_n(\eta)$. Honest expected credit is within $O_n(\eta)$ of the root promise. Indeed local conditional mean errors charge at most $B\xi$ at calls, the total gaps at most $\eta$, and replacing a promise by the failure credit costs at most one on a failure. These comparisons telescope along the plan.
+
+For a deviation, the realized sum of the deviator's scores on supported actions is at most $2\eta$ on every path, since a crossing permits at most one last increment of size $\eta$ and the plan then stops. At an unsupported action use the first one-step requirement, which includes the credit on interruption. On a supported action apply \eqref{eq:score}. If an alarm causes interruption, replacing the live promise by $m$ raises the credit by at most $\eta$. Use \eqref{eq:callerr} at the call nodes. All these bounds apply conditional on reaching the relevant history, with any continuation deviation. Their sum bounds the deviator's gain over the root promise by
+\[
+ \eta+B\xi+2\eta+2\eta+
+          \tau(1/\eta+1+n+1).
+\]
+The first two terms cover gaps and call precision, the third covers scores, and the fourth covers interruptions, stops and leaves, disjoint terminal events. For the last term the sum of the prescribed $p$'s is bounded by the mass bound. The extra conditional probabilities $p_i(b)$ of true absorption on supported actions and the no-call probabilities under deviations sum in expectation to at most one, since they correspond to disjoint terminations. Thus the gain is $O_n(\eta)$. This is a finite plan since all call implementations are finite and only finitely many histories occur. We have obtained \ref{alt:exit} from one state, which suffices by Section~\ref{sec:alt}.
+\end{proof}
+
+\section{Smooth costs and their common minimum}\label{sec:cost}
+
+Suppose now, toward a contradiction, that both alternatives fail. By Lemma~\ref{lm:small} fix a sufficiently small $\eta$ as above with
+\[
+                     \delta=\min_{s\in L,\ v\in\widehat C_s} U_s(v)>0.
+\]
+Extend each $U_s$ by clipping coordinates to $\widehat C_s$. Take a common smooth nonnegative probability density supported on $\norm{h}\le l$ with
+\[
+               0<l<\min\{\delta/8,\tau,\eta/16\}.
+\]
+Define
+\[
+  W_s(y)=\int U_s(y+h)\,d\mu(h)+f(y)-\delta,\qquad
+       f(y)=\tfrac{\beta}{2}|y|^2+b\cdot y
+\]
+with $\mu$ this probability measure. Choose $\beta>0$ and $b$ so small that $|f|\le\delta/8$ on $[0,1]^N$. We impose one genericity convention. Consider all boxes $C_D=\bigcap_{s\in D}C_s$ for nonempty $D\subset L$, including the singletons, and all their faces, including the boxes themselves. For a restriction to a face call a point stationary if derivatives along its free coordinates vanish. At such a point require all partial derivatives along the fixed coordinates to be nonzero. Require also that stationary points of the same $W_s$ on these faces have distinct values whenever the points differ. The common $b$ can be chosen with these properties by Appendix~\ref{app:tilt}.
+
+\begin{lemma}\label{lm:smooth}
+Suppose a weighted node with output $(s,v)$ and live children $(t_j,z_j)$ of probabilities $a_j$ has original terminal probability $p$, and all child promises are in their respective smaller boxes. The output need only lie in its larger box. Suppose for every $\norm h\le l$ it is allowed after shifting each child promise by $h$, with the same terminal law and probabilities, and output shifted by $(1-p)h$. Then
+\begin{equation}\label{eq:smooth}
+ W_s(v)\ \le\ \sum_j a_j W_{t_j}(z_j)-\tfrac{\delta}{2}p
+                     -\tfrac{\beta}{2}\sum_j a_j|z_j-v|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The shifted inequality for the $U$'s has left side $U_s(v+(1-p)h)$. Replacing it by $U_s(v+h)$ costs at most $lp$ by the Lipschitz bound. Integrate. For the quadratic use the identity for the mean of $f$ at children and terminal outcomes, which is $f(v)$ plus $\beta/2$ times the mean squared distance from $v$. The terminal part of the mean of $f$ is bounded above by $p\delta/8$.
+
+The offset $-\delta$ in $W_s$ gives a term $-\delta p$ because the child probabilities sum to $1-p$. This more than covers the two errors and proves \eqref{eq:smooth}.
+\end{proof}
+
+\begin{lemma}\label{lm:global}
+There is a common minimizer $u$ of the $W_s$ on their respective $C_s$, with the same minimum $w$. All $W_s$ coincide in a neighborhood of $u$. If $u_i=\max_{s\in L} m_i(s)-d$, then $m_i$ is constant on $L$.
+\end{lemma}
+\begin{proof}
+Choose $t,u$ minimizing $W_t(u)$ among all states and their smaller boxes. For every $s\ne t$ use the limiting call \eqref{eq:elim} at $u$ with $e=d$. The output $v$ lies in $C_s$, also at the upper end by the reward bound. This call is allowed for every common shift in Lemma~\ref{lm:smooth}. The shifted promises stay in the larger boxes. If $p>0$ then \eqref{eq:smooth} gives a value strictly below the minimum since $W_t(u)\ge-\delta/8$. Therefore $p=0$ and $v=u$, with $W_s(u)=W_t(u)$.
+
+For each ordered pair $s,t$ of distinct states use the limiting call computed at $u$ from $s$ to $t$. It has $p=0$. For all $y$ close enough to $u$, even if $y$ is just outside a smaller box, this call is allowed with child and output both $y+h$, for every shift in the smoothing support. All these promises lie in the larger boxes. Thus $U_s(y+h)\le U_t(y+h)$. Reverse the two states and integrate to get equality on a neighborhood.
+
+Finally if $m_i$ varied on $L$ and $u_i=\max_s m_i(s)-d$, the common gradient in coordinate $i$ would vanish by minimality in the box of a state with lower $m_i$. This contradicts the genericity convention at the minimum in a state with maximal $m_i$, since the partial derivatives in free coordinates vanish there.
+\end{proof}
+
+Put $I=\{i:u_i=\max_{s\in L}m_i(s)-d\}$. The common gradient $\nabla W_s(u)=\omega$ has nonnegative coordinates on $I$, nonpositive coordinates where $u_i=1-r$, and zero elsewhere. For $i\in I$ write $m_i^*$ for the common $m_i(s)$.
+
+\section{One-step tests for the smooth costs}\label{sec:exits}
+
+First, at each state $s$ consider the ordinary finite game with comparison rewards $g_s^i(a)+(1-p_s(a))u_i$. Every Nash equilibrium $x$ in this game has $p_s(x)=0$. Indeed take a one-step node with live credit $u$ for every live outcome. The output $v$ belongs to $C_s$ because a best response gives at least $m_i(s)-d$ by \eqref{eq:V} and $u_i\ge m_i(t)-d$ for all $t$. An unsupported action with interruption credit on survival gives at most $v_i+d$ by the same lower bound on $u$. For supported actions the scores are zero before shifting. Shifting all live credits by $h$ changes their conditional gains by at most $l(p_i(b)+p)$, and moves $v$ by $(1-p)h$. Unsupported actions still satisfy their requirement. Lemma~\ref{lm:smooth} gives
+\[
+                    W_s(v)\le(1-p)w-p\delta/2.
+\]
+Since $w\ge-\delta/8$, minimality precludes $p>0$.
+
+\subsection{Local exits and prices}
+
+Let $\varnothing\ne D\subset L$, $s\in D$. An action profile at $s$ \emph{stays in $D$} if $q(D\mid s,a)=1$. Write $p_D(a)=1-q(D\mid s,a)$, temporarily omitting $s$. A product $x$ stays in $D$ precisely when all pure profiles of its support do. At such an $x$ an exit is a nonempty set $J$ of players with specified replacement actions $b_J$ satisfying
+\[
+ p_D(b_J,x_{-J})>0,\qquad p_D(b_K,x_{-K})=0\quad(K\subsetneq J).
+\]
+Each replacement is outside the corresponding support, by conditioning on a supported action and using minimality. Call the exit unilateral if $|J|=1$ and joint otherwise.
+
+Assign vectors $z_t\in C_t$ to $t\in L\setminus D$. They are called prices. The conditional exit reward is
+\begin{equation}\label{eq:R}
+ R_e=\frac{g_s(b_J,x_{-J})+\sum_{t\in L\setminus D}Q_s(t\mid b_J,x_{-J})z_t}
+             {p_D(b_J,x_{-J})}.
+\end{equation}
+Here $e=(J,b_J)$. Different exits may use different prices. Given $y\in C_D$, call $x$ feasible if $R_e^i\le y_i$ at every unilateral exit by $i$. Call such an exit binding if there is equality. When $D=L$ the prices are absent. For every feasible $x$,
+\begin{equation}\label{eq:cap}
+          m_i(s)+V_{si}(b,x_{-i})\le y_i+d
+                   \qquad(i\in N,\ b\in A_i).
+\end{equation}
+In fact for any replacement the right hand side with $d$ removed is an upper bound on the payoff using $y$ for all returns to $D$ and the exit's prices outside. The credit $m$ in a live state exceeds the relevant valuation by at most $d$.
+
+\begin{lemma}[Exit direction]\label{lm:dir}
+Suppose $x$ is feasible at $y\in C_D$, and $W_t(y)=W_s(y)$ for $t\in D$. For a binding or joint exit $e$ suppose $W_t(z_t)<W_s(y)$ for all its live destinations outside $D$. Then
+\[
+                       \nabla W_s(y)\cdot(R_e-y)<0.
+\]
+For $D=L$ the left hand side is at most $-(\delta/2+W_s(y))$.
+\end{lemma}
+\begin{proof}
+At $s$ have each member of $J$ independently substitute the specified action with probability $\alpha>0$, using the original draw otherwise. Let $k=|J|$ and $p_*=p_D(b_J,x_{-J})$. The probability of leaving $D$ is $h=\alpha^k p_*$, and the conditional reward with the indicated prices is $R_e$. With live credits $y$ inside $D$, the output is $v=y+h(R_e-y)$.
+
+For sufficiently small $\alpha$, the output is interior to the larger box with room for every common shift in Lemma~\ref{lm:smooth}. All unsupported actions satisfy their requirement by \eqref{eq:cap}, continuity and the bounds on $d,l$. Use the unshifted conditional gains as the scores. These have mean zero. For an original supported action, exit requires all $k$ substitutions, so the score is $O(\alpha^k)$. For a substituting action it is $O(\alpha^{k-1})$ since all the other substitutions are necessary. When $k=1$ the substituting player's score is identically zero on every supported action by the binding condition. These statements follow by conditioning a zero-probability exit on any action in the original support. Consequently all scores tend to zero and their second moments are $o(h)$. If some original terminal has positive conditional probability on the exit, $M$ in \eqref{eq:variance} is at least a fixed positive multiple of $h$. The same is true if any live destination of the exit has a price different from $y$, since $v\to y$. In the remaining case every credit is $y$ and all scores vanish. The common shift affects conditional gains by at most $l(p_i(b)+p)$. This verifies the rule for all sufficiently small $\alpha$.
+
+Write $a_F$ and $a_t$ for the conditional probabilities of true absorption and of live destinations outside $D$ given departure, so $a_F+\sum_t a_t=1$. By \eqref{eq:smooth},
+\[
+ \frac{W_s(v)-W_s(y)}h
+ \le -a_F(\delta/2+W_s(y))+
+       \sum_{t\in L\setminus D}a_t\big(W_t(z_t)-W_s(y)\big).
+\]
+Letting $\alpha\downarrow0$ gives the result since $W_s(y)\ge-\delta/8$.
+\end{proof}
+
+\subsection{Expansions for small absorption probabilities}\label{sec:expand}
+Use $D=L$ in this subsection. Suppose products $x^j$ at a fixed state converge to a safe $x$. Along subsequences with $p(x^j)>0$, any limit of $g(x^j)/p(x^j)$ is a convex combination of the exit rewards at $x$. To see this, group the pure profiles according to the set $J$ of players choosing actions outside the limiting supports and the specific outside actions $b_J$. On a group the other players' conditional mixtures converge to $x_{-J}$, with those same supports eventually. If the rate at the limit conditional profile is zero, that group contributes no absorption. If it is positive and $J$ nonminimal, use a proper subset $K$ giving positive rate with those outside actions. The probability of the group $J,b_J$ is $o(1)$ times the probability of the group $K,b_K$, because extra outside actions have probabilities going to zero. The latter group has rate bounded below. Thus only minimal groups can have nonzero limiting conditional absorption weights. Passing to limits of the finitely many weights proves the assertion.
+
+If $x^j$ are equilibria for comparisons converging uniformly to $g_i+(1-p)u_i$ in the sense that all their supported actions maximize the modified comparisons, then $x$ is an equilibrium for the limit. Any unilateral exit in this combination with positive weight is binding at $u$. Its outside action was supported along the sequence, and at the limit its comparison must equal $u_i$ since original supported actions yield $u_i$.
+
+We will also use a forced action $b$ of player $i$ with $p(b,x_{-i})=0$. Suppose $p_j'=p(b,x^j_{-i})>0$ and $p(x^j)=o(p_j')$. Then any limit of $g(b,x^j_{-i})/p_j'$ is a combination of joint exit rewards at $x$. If $b$ were in the limiting support, $p(x^j)\ge x_i^j(b)p_j'$ would be impossible. Group the rivals as before. Any contributing group contains at least one rival outside action. If a proper subset with $b$ has positive limiting rate, the same ratio argument makes the group negligible. If a subset without $b$ gives positive limiting rate, the corresponding unforced group using original support actions for $i$ has probability at least a fixed positive multiple of that of the forced group. Thus its forced contribution divided by $p_j'$ tends to zero by $p(x^j)=o(p_j')$. The remaining contributing groups give joint exits as claimed.
+
+\section{Selecting the safe profiles}\label{sec:choose}
+
+We select one product at each state. For later use, the selection must take account of live rewards and of responses to potential departures by \emph{other} players. The perturbed comparisons in this section are used only to select limits.
+
+\subsection{Classes defined before selection}
+
+For a set $B\subset L$ with constant $m$ write $m(B)$ for that vector. Call such a nonempty set \emph{communicating at $m$} if for every $\xi>0$ we can specify a finite list of products at each state $s\in B$, each staying in $B$ and satisfying
+\begin{equation}\label{eq:mcomm}
+                    V_{si}(b,x_{-i})\le\xi
+                 \quad(i\in N,\ b\in A_i),
+\end{equation}
+such that the directed graph of all positive transitions in the lists is strongly connected on $B$. Strong connectivity means there is a directed path between any two vertices, allowing length zero. Singletons qualify with empty lists. Intersecting sets of this kind have union of the same kind, by taking the union of the lists. Thus maximal such sets partition $L$. Denote this partition by $\mathcal P$. It depends only on the given game.
+
+\subsection{Discounts depending on the candidate play}
+
+Let $x=(x_s)_{s\in L}$ be a candidate profile of products. For $B\in\mathcal P$ and $0<\lambda<1$ define $\pi_B^\lambda(x)$ as the invariant distribution of the following chain on $B$. With probability $1-\lambda$ try the transition at $x_s$, keeping the result if in $B$. In all other cases restart uniformly in $B$. Every entry of the resulting matrix is positive, giving a unique invariant distribution which depends continuously on $x$ by compactness and invariance. Set
+\[
+  a_i^B(x)=\sum_{s\in B}\pi_B^\lambda(x)_s\,\ri^i(s,x_s).
+\]
+Choose $\lambda_i^B(x)\in[\lambda^2,\lambda]$ equal to $\lambda$ for $a_i^B\le m_i(B)-\sqrt\lambda$, equal to $\lambda^2$ for $a_i^B\ge m_i(B)$, and interpolate linearly between. Hence
+\begin{equation}\label{eq:discountchoice}
+         \lambda_i^B(a_i^B-m_i(B))\le\lambda^2 .
+\end{equation}
+This choice prevents a live surplus from offsetting an unfavorable exit in the later estimate. It retains weight $\lambda$ when there is a substantial live shortfall.
+
+At $s\in B$ use $\alpha=\lambda_i^B(x)$ for player $i$ and compute the discounted advantage
+\[
+ D_{si}^{\alpha}(a)=
+      \alpha(\ri^i(s,a)-u_\alpha(s))+
+      (1-\alpha)\left(g_s^i(a)+\sum_{t\in L}Q_s(t\mid a)u_\alpha(t)-u_\alpha(s)\right),
+\]
+where $u_\alpha$ is the vector for $i$ in \eqref{eq:discount}. For fixed $\alpha$ the maximum against any rival product is nonnegative. Choose $\Delta=\Delta(\lambda)>0$ tending to zero that bounds both $\norm{u_\alpha-m_i}$ and $|D_{si}^\alpha(a)-V_{si}(a)|$ for all players, states, profiles and $\alpha\in[\lambda^2,\lambda]$. Put $t=\sqrt{\Delta}$. The parameter $t$ in this selection is a real number, separate from the use of $t$ for a successor state.
+
+\subsection{Protecting against one rival's change}
+
+Fix a state and player, and suppress the state index. In the following comparison keep the current rivals and $\alpha$ fixed. On alternative mixed actions $z_i$ form the list
+\[
+           L_0(z_i)=0,\qquad
+ L_{j,b}(z_i)=V_i(z_i,b,x_{-\{i,j\}})\quad(j\ne i,\ b\in A_j).
+\]
+In $L_{j,b}$ the action $b$ is that of $j$. Let $\mathcal E$ index the list and $h_i=-\min_e L_e(x_i)\ge0$. Define the scale
+\[
+  T_i=\begin{cases}
+       t,& i\in I,\\[2pt]
+       \max\big\{t,\sqrt{\max_b V_i(b,x_{-i})}\big\},&i\notin I .
+       \end{cases}
+\]
+The square root exists by \eqref{eq:V}. The scale for $i\notin I$ accounts for possible small gains in $V_i$ from reaching other live states. Let $c_i$ be zero for $h_i\le\sqrt{T_i}$, equal to $T_i$ for $h_i\ge 2\sqrt{T_i}$, with linear interpolation. Take the unique minimizer $w$ over $\Delta(\mathcal E)$ of
+\[
+                      \sum_e w_e L_e(x_i)+t^2|w|^2.
+\]
+It depends continuously on the candidate by uniqueness, strict convexity and compactness. Define the comparison, linear in the alternative $z_i$, by
+\[
+       J_i(z_i)=D_i^\alpha(z_i,x_{-i})+c_i\sum_e w_e L_e(z_i).
+\]
+The use of a penalty that switches off when the inequalities nearly hold is important for the next bound.
+
+\begin{lemma}\label{lm:guard}
+If $x_i$ maximizes $J_i(z_i)+B(z_i)$, where $B$ is any nonnegative linear function on the simplex, then whenever $T_i$ is sufficiently small, uniformly in the candidate,
+\[
+                  D_i^\alpha(x)+B(x_i)\ge0 .
+\]
+When $h_i\ge 2\sqrt{T_i}$ the left hand side is at least $T_i h_i/2$.
+\end{lemma}
+\begin{proof}
+Against the candidate rivals, make additional independent substitutions. Rival $j$ substitutes $b$ with probability $c_i w_{j,b}$ for each $b$, and otherwise uses the given mixture. Against these rivals some action obtains discounted advantage at least zero. Expand by no substitutions, one substitution and multiple substitutions. The no-substitution probability is $1-c_i\sum_{j,b}w_{j,b}+O(c_i^2)$. The probability of just $(j,b)$ is $c_i w_{j,b}+O(c_i^2)$, and the rest total $O(c_i^2)$. Divide by the no-substitution probability, which tends uniformly to one. Since all advantages are bounded and replacing a substituted $D_i^\alpha$ by $V_i$ costs at most $\Delta$, we obtain
+\[
+             \max_{z_i} J_i(z_i)\ \ge\ -C(c_i^2+c_i\Delta)
+\]
+for a fixed constant $C$. By comparison to a point mass on a minimizing $e$, $\sum_e w_e L_e(x_i)\le-h_i+t^2$. Thus
+\[
+ D_i^\alpha(x)+B(x_i)\ \ge\
+                    c_i\big(h_i-t^2-C(c_i+\Delta)\big).
+\]
+For $c_i>0$ we have $h_i>\sqrt{T_i}$, $c_i\le T_i$ and $\Delta=t^2\le T_i^2$, so the factor in parentheses is at least $h_i/2$ for sufficiently small $T_i$. This proves both assertions.
+\end{proof}
+
+\subsection{The selected limit}
+
+Write $H_i(b)=g^i(b,x_{-i})-u_i p(b,x_{-i})$ at each state, where $u$ is the common minimum point of Lemma~\ref{lm:global}. Define a continuous vector of comparison scores on pure actions $b$ by the following rules.
+\begin{itemize}
+\item If $i\in I$, use $J_i(b)+d\,p(b,x_{-i})$.
+\item Otherwise use $tJ_i(b)$ when $p(b,x_{-i})\le t^{1/4}$ and $H_i(b)$ when $p(b,x_{-i})\ge2t^{1/4}$. On the interval between, take the convex combination with weight on $H_i$ varying linearly from zero to one.
+\end{itemize}
+These comparisons converge uniformly to $H_i$ as $\lambda\downarrow0$. For $i\in I$ we used $V_i+d p=H_i$ since $m_i$ is constant in $L$. In the interpolated region $|H_i|\le2t^{1/4}$. For each $\lambda$ choose a profile $x^\lambda$ where at every state each player's support maximizes that player's comparisons. This is an application of Kakutani's fixed point theorem on the product of all mixed action simplices. At each candidate the product of distributions supported on the maximizing sets has nonempty compact convex values and closed graph by continuity. The comparisons are evaluated at the candidate, including the chosen discounts and weights.
+
+Take a convergent subsequence $x^\lambda\to x$. By uniform convergence, each $x_s$ is an equilibrium of the one-step game with live credit $u$. By Section~\ref{sec:exits} it is safe and feasible there. We prove the following properties of this selection.
+
+\begin{proposition}\label{prop:select}
+All unilateral exits from $L$ at $x_s$ give their exiting player strictly less than $u_i$. At any state $s$, suppose player $i$ satisfies
+\begin{equation}\label{eq:eligible}
+ \max_b V_{si}(b,x_{s,-i})=0,\qquad
+ V_{si}(b,x_{s,-i})<0\ \text{if}\ p_s(b,x_{s,-i})>0 .
+\end{equation}
+Then
+\begin{align}
+ V_{si}(x_s)&=0,\qquad
+ V_{si}(b_j,x_{s,-j})\ge0\quad (j\ne i,\ b_j\in A_j),\label{eq:guard}\\
+ D_{si}^{\lambda_i^B}(x^\lambda_s)&+
+            \one_{\{i\in I\}}\, d\,p_s(x^\lambda_s)\ \ge0
+                \qquad\text{eventually along the subsequence.}\label{eq:Dsel}
+\end{align}
+In \eqref{eq:Dsel} the class $B$ contains $s$ and the parameter uses the candidate $x^\lambda$.
+\end{proposition}
+\begin{proof}
+Fix $s$. Every $i\in I$ satisfies \eqref{eq:eligible}, since any positive-rate action pays conditionally at most $u_i=m_i^*-d$ and all actions of zero rate have $V_i=0$. For such $i$, \eqref{eq:Dsel} follows from Lemma~\ref{lm:guard} with $B(z_i)=d\,p(z_i,x^\lambda_{-i})$ in that lemma.
+
+First $P_\lambda=p(x^\lambda_s)=O(\Delta)$. Otherwise pass to a subsequence with $P_\lambda/\Delta\to\infty$ and convergent conditional absorption rewards. For every $i\in I$ we have $H_i(x^\lambda_s)\ge-\Delta$ by \eqref{eq:Dsel}. Thus the limit $R$ of $g(x^\lambda_s)/P_\lambda$ satisfies $R_i\ge u_i$ on $I$. It is a combination of binding or joint exit rewards by Section~\ref{sec:expand}. By Lemma~\ref{lm:dir} we have $\omega\cdot(R-u)<0$. But the lower coordinates with nonzero gradient are in $I$, and on the upper coordinates with negative gradient $R_i\le 1-2r<u_i$. This gives the opposite weak inequality.
+
+For $i\in I$, $D_i^\alpha(x^\lambda_s)+dP_\lambda=O(\Delta)$, so Lemma~\ref{lm:guard} and $\Delta=o(t)$ imply $h_i\to0$. We need a slightly more precise rate. Here $T_i=t$ and $\Delta=t^2$. The same bound implies $h_i\le2\sqrt t$ for all large indices, because otherwise $t h_i/2> t^{3/2}$ would be too large. This proves \eqref{eq:guard} at the limit for $i\in I$.
+
+There can be no binding exit at $x_s$ from $L$. Its reward $R$ would meet $R_i\ge u_i$ for all $i\in I$, by binding for the exiting player if in $I$, and by \eqref{eq:guard} and constancy of $m_i$ for the others in $I$. This again contradicts the gradient inequality. In particular every action with positive limiting absorption rate is eventually unsupported, by uniform convergence of the comparison vectors and strictness.
+
+Now take $i\notin I$. For any action $b$ of zero limiting rate we claim
+\[
+                       p(b,x^\lambda_{s,-i})=O(\sqrt t).
+\]
+If not, pass to a subsequence with this rate divided by $\sqrt t$ tending to infinity. It then dominates $P_\lambda$. By the forced-action expansion of Section~\ref{sec:expand}, a limit of its conditional reward is a combination of joint exit rewards. For every $j\in I$ we have $V_{sj}(b,x^\lambda_{s,-i})\ge-2\sqrt t$, by the bound on $h_j$ and $j\ne i$. Thus that limit pays at least $m_j^*$ to each $j\in I$, again contradicting Lemma~\ref{lm:dir}.
+
+Consequently for every action of zero limiting rate the comparison is eventually $tJ_i(b)$. Suppose \eqref{eq:eligible} holds. Then $T_i\to0$, so $J_i$ converges to the comparison by $V_i$ at the limit and its maximum is eventually attained only among these zero limiting rate actions. All supported actions also have zero limiting rate. Thus they maximize $J_i$ over \emph{all} actions, and Lemma~\ref{lm:guard} yields \eqref{eq:Dsel}. This alone gives $V_{si}(x_s)=0$ by \eqref{eq:eligible}. Finally,
+\[
+       D_i^\alpha(x^\lambda_s)\le\Delta+\max_b V_i(b,x^\lambda_{s,-i})
+                        \le 2T_i^2.
+\]
+By the second part of Lemma~\ref{lm:guard} we have $h_i\le2\sqrt{T_i}$ eventually. This gives the remaining inequalities in \eqref{eq:guard}.
+\end{proof}
+
+\section{Communication and convexity}\label{sec:comm}
+
+Keep the selected profiles $x_s$. We study nonempty sets $D\subset L$ which are unions of classes of $\mathcal P$ and for which each $x_s$, $s\in D$, stays in $D$.
+
+\paragraph{A graph on $D$.}
+Include all arrows between states of the same class of $\mathcal P$. At each $s\in D$ take any nonempty subsets $A_i'\subset A_i$ containing $\supp x_{si}$, with all profiles in $\prod_i A_i'$ staying in $D$. Include an arrow to every possible successor under any profile in this product. This includes transitions with any one individually admissible change as well as simultaneous changes when the entire product stays in $D$. We call this graph $\mathcal G_D$. In particular an arrow exists for each positive transition of $x_s$.
+
+A bottom component means a strongly connected component with no arrow to another component. Such a component always exists by considering the finite acyclic graph of components. If $D'$ is a bottom component of $\mathcal G_D$, it is a union of classes of $\mathcal P$ and $x_s$ stays in $D'$ for $s\in D'$. Moreover $\mathcal G_{D'}$ retains all arrows from vertices in $D'$, since every product providing an arrow from such a vertex could reach only $D'$. Thus $\mathcal G_{D'}$ is strongly connected.
+
+\begin{lemma}\label{lm:communication}
+Suppose $\mathcal G_D$ is strongly connected. At any $y\in C_D$ satisfying
+\begin{equation}\label{eq:weakcap}
+         m_i(s)+V_{si}(b,x_{s,-i})\le y_i+d
+                   \quad (s\in D,\ i\in N,\ b\in A_i)
+\end{equation}
+the $W_s$ for $s\in D$ are identical on a neighborhood. Their common Hessian at $y$ is bounded below by $\beta$ times the identity. In particular on any convex subset of $C_D$ satisfying \eqref{eq:weakcap} the common function is strictly convex.
+\end{lemma}
+\begin{proof}
+For each product giving arrows in $\mathcal G_D$ use a product with full support on its factors, arbitrarily close to $x_s$. For the within-class arrows use the finite lists of \eqref{eq:mcomm} with $\xi=\eta/8$. The resulting finite lists of products stay in $D$ and their transition graph is strongly connected. Indeed complete within-class arrows can be replaced by paths through the respective lists. By \eqref{eq:weakcap} and $y\in C_D$, we can take the lists so every unsupported action pays at most $y_i+\eta/2$ when credited at $m$ on survival.
+
+With any listed product and a common promise $z$ near $y$ at all successors, a one-step node from $s$ has output $z$ and zero scores. The same rule works for every common shift of size at most $l$, with room in the larger boxes and slack for unsupported actions. Thus directly from the $U$ inequalities, after smoothing and adding the common terms,
+\[
+                   W_s(z)\le\sum_{t\in D}Q_s(t\mid x')W_t(z)
+\]
+for each product $x'$ in the lists at $s$. Every successor of a state maximizing $W_s(z)$ in $D$ must also maximize it. Strong connectivity gives the local equality.
+
+There must be some $s\in D$ and a pure $a$ supported by $x_s$ with two or more possible successors. Otherwise choosing a supported pure profile at every state of $D$ gives a function from $D$ to $D$ and hence a directed cycle of deterministic transitions. Write $\theta=x_s(a)>0$, and take one successor $t_0$ with $0<\alpha=q(t_0\mid s,a)<1$. For a small vector $v$ let
+\[
+              y^+=y+(1-\alpha)v,\qquad y^-=y-\alpha v.
+\]
+Use $x_s$ for one step. On $a$ use credit $y^+$ for $t_0$ and $y^-$ for every other successor. Otherwise use $y$. Conditional on every honest pure action profile the expected credit is $y$, so all scores are zero. The unsupported bound follows from \eqref{eq:weakcap}, also after common shifts. For small $v$ all shifted promises are inside their larger boxes. Integrate the cost inequality, use the quadratic identity as in Lemma~\ref{lm:smooth}, and use local equality of the $W_t$, writing $W$ for this common function. We obtain
+\[
+ W(y)\le (1-\theta)W(y)+\theta\big(\alpha W(y^+)+(1-\alpha)W(y^-)\big)
+                    -\theta\,\tfrac\beta2\alpha(1-\alpha)|v|^2.
+\]
+Here the smaller boxes are unnecessary since the inequality at the shifted points is available directly. Subtract $(1-\theta)W(y)$, divide by $\theta$, and take the second-order expansion along arbitrary lines through $y$. This gives the Hessian bound. Integration on line segments gives strict convexity.
+\end{proof}
+
+\paragraph{Feasibility with prices.}
+For each $s\in D$ and each unilateral exit there, fix its own list of prices in $\operatorname{int} C_t$ for $t\notin D$, $t\in L$. When $D=L$ there are no prices. Write
+\[
+   b_i^D=\max_{s\in D}m_i(s)-d,\qquad
+   \rho_i^D=\max\big(\{R_e^i:e\text{ is a unilateral exit by }i
+                                       \text{ at some }s\in D\}\cup\{0\}\big).
+\]
+All these exits and their rewards use the selected $x_s$. Define the compact convex box
+\[
+        K_D=C_D\cap\{y:y_i\ge\rho_i^D\text{ for all }i\}.
+\]
+On $K_D$, \eqref{eq:weakcap} holds by \eqref{eq:cap}. With strong connectivity we may write $W$ on this box for the common strictly convex function. The functions agree on an open neighborhood of the box.
+
+\begin{lemma}\label{lm:faceguard}
+Suppose $y\in K_D$, $s\in D$ and $y_i=m_i(s)-d$. Then $m_i(s)=\max_{t\in D}m_i(t)$ and \eqref{eq:eligible} holds for $i$ at $s$. If $e$ is a unilateral exit by a rival at $s$, its reward satisfies $R_e^i> y_i$.
+\end{lemma}
+\begin{proof}
+The maximum assertion follows from $y\in C_D$. For any action of $i$ leaving $D$ with positive probability, the one-step expected reward at $y$ and the prices is at most $y_i$. Replacing all live credits by $m_i$ increases this by \emph{strictly less} than $d$, since the increase is at most $d$ on successors in $D$, strictly less outside by interior prices, and zero at true terminals. Thus such an action has $V_{si}<0$. For an action staying in $D$ we have $V_{si}\le0$ by maximality. Now \eqref{eq:V} gives \eqref{eq:eligible}. For a unilateral rival exit \eqref{eq:guard} gives expected reward at least $m_i(s)$ with live credits $m_i$. Switching to the exit's prices and $y$ on returns lowers this by strictly less than $d$ by the same comparison. Hence the conditional exit reward to $i$ exceeds $y_i$.
+\end{proof}
+
+\section{Reducing the communicating set}\label{sec:split}
+
+Call a coordinate $i$ varying on $D$ if $m_i$ is not constant there. We will retain the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $D$ is a nonempty union of classes of $\mathcal P$, $x_s$ stays in $D$ for $s\in D$, and $\mathcal G_D$ is strongly connected.
+\item $u\in K_D$. For some $a>w$ all prices used in the unilateral exit inequalities have cost $W_t(z_t)<a$. Throughout
+\[
+                  \{y\in K_D:W(y)\le a\}
+\]
+every exit inequality is strict, and $y_i>b_i^D$ for every varying coordinate.
+\end{enumerate}
+To start, take a bottom component of $\mathcal G_L$. For states retained no unilateral change that stayed in $L$ can leave the bottom component. Use $u$ at discarded states initially. Any unilateral exit is still strictly deterred at $u$ by Proposition~\ref{prop:select}, because the expected reward including $u$ on all live returns is unchanged. The varying coordinates are above their floors at $u$ by Lemma~\ref{lm:global}. Perturb prices slightly into the interiors to preserve strictness. One can arrange (ii) with these prices. Indeed, with unperturbed prices the compact box $K_D$ has unique minimum $u$ by strict convexity and global minimality. Thus on the compact part of $K_D$ where some indicated equality holds the value is bounded strictly above $w$, if this part is nonempty. Take $a>w$ strictly below that bound. By compactness these equalities remain absent at levels at most $a$ after small price changes, while the prices can have cost below $a$. This initialization also covers $D=L$.
+
+\begin{lemma}\label{lm:shrink}
+Under (i)--(ii), either no exit inequality or varying-coordinate lower bound has an equality anywhere in $K_D$, or we can pass to a proper subset satisfying (i)--(ii).
+\end{lemma}
+\begin{proof}
+Suppose there is an equality. Let $c>a$ be the smallest value of $W$ at such a point and take a minimizing point $p\in K_D$. We use the following observation about a direction $v$ with $p+hv\in C_D$ for small positive $h$ and $\nabla W(p)\cdot v<0$. All exit inequalities and all varying lower bounds must be strict at $p+hv$ for those small $h$. In fact $W$ is strictly convex on $K_D$ and is smooth with positive definite Hessian on a neighborhood by Lemma~\ref{lm:communication} and compactness. Use one retained $W_s$ on that neighborhood. The segment from $u$ to $p+hv$ stays in it for small $h$, because the segment from $u$ to $p$ lies in $K_D$. All its values are below $c$ by convexity. Starting with strict inequalities at $u$, a first equality along this segment would contradict the choice of $c$.
+
+We first prove that some varying lower bound binds at $p$. If none does, take a binding unilateral exit $e$ at a state $s\in D$, and put $v=R_e-p$. At an upper coordinate of $p$ this points weakly inward. At any lower coordinate of $p$, $m_i$ is constant on $D$, so the direction is feasible there by Lemma~\ref{lm:faceguard} or the exiting player's equality. Hence $p+hv\in C_D$ for small $h>0$. Lemma~\ref{lm:dir} gives strict decrease, since the prices have cost below $a<c$. But the exiting player's coordinate stays fixed, contradicting the observation.
+
+Take a varying coordinate $j$ with $p_j=b_j^D$. Every small feasible step at $p$ in $C_D$ leaving $j$ fixed has weakly nonnegative directional derivative, by the same observation. Thus in all coordinates other than $j$ the partials are zero in free coordinates, nonnegative at lower bounds and nonpositive at upper bounds. Since
+\[
+                 \nabla W(p)\cdot(u-p)\le W(u)-W(p)<0
+\]
+and $u_j>p_j$, we must have $\partial_j W(p)<0$. No other varying lower bound binds, since fixing it would have given $\partial_j W(p)\ge0$.
+
+There is also no binding exit at $p$. For such an exit the derivative along $R_e-p$ is negative by Lemma~\ref{lm:dir}, and all contributions except the $j$th are nonnegative by the partial derivative signs and Lemma~\ref{lm:faceguard}. Hence $R_e^j>p_j$. The direction stays in $C_D$ to first order and indeed for small steps, while keeping the exiting player's coordinate fixed. This is the same contradiction as before.
+
+The point $p$ is the unique point at level $c$ with any of the indicated equalities. Any other such point is also a minimizer of the same kind, so the argument gives a varying lower bound there and vanishing partials in all free coordinates of its face of $C_D$. Distinct stationary values for a single retained $W_s$ on those faces, by the genericity convention, give uniqueness.
+
+\paragraph{Choosing the smaller group.}
+Let $H=\{s\in D:m_j(s)=\max_D m_j\}$. It is a proper nonempty subset and a union of classes of $\mathcal P$. By Lemma~\ref{lm:faceguard}, player $j$ satisfies \eqref{eq:eligible} at every $s\in H$. By \eqref{eq:guard}, $x_s$ stays in $H$, since it stays in $D$ and has mean successor level $m_j(s)$ for player $j$. The same reasoning shows that any unilateral change by a player other than $j$ which stays in $D$ also stays in $H$. Take a bottom component $E$ of $\mathcal G_H$. This gives (i) for $E$. For $s\in E$, a unilateral action staying in $H$ must stay in $E$. Thus every new unilateral exit at $s$ which was not already an exit from $D$ is by $j$ and has positive probability of reaching $D\setminus H$.
+
+\paragraph{Choosing prices and a new level.}
+Write $P=\{y\in K_D:W(y)\le c\}$. All old exit inequalities are strict on $P$ and every old varying lower bound other than $j$ is strict on $P$. For each exit from $D$ by $i$ at a retained state, keep its old prices outside $D$. For the newly discarded states $t\in D\setminus E$, provisionally set their prices for this exit equal to a point of $P$ minimizing coordinate $i$ on $P$. Such a point has cost at most $c$ for $W_t$ and belongs to $C_t$. With these prices the inequality for this exit, now counted on leaving $E$, is strict throughout $P$. Indeed it still has positive probability of leaving $D$ with a strictly smaller conditional reward than $y_i$ and any additional departures to $D\setminus E$ have price at most $y_i$ for each $y\in P$.
+
+By compactness, choose $c'>c$ close enough to $c$ that all these strict inequalities persist on
+$P'=\{y\in K_D: W(y)\le c'\}$, even after sufficiently small perturbations of the provisional prices. Choose $c'$ also so that all old exit inequalities and all old varying lower bounds except $j$ are still strict on $P'$. Perturb the provisional prices into $\operatorname{int}C_t$ keeping cost below $c'$.
+
+For each new unilateral exit staying in $D$ use prices close to $p$ on $D\setminus E$. They can be taken interior, of cost below $c'$ and with conditional reward to $j$ strictly below $b_j^D$. Indeed at states of $D\setminus H$ the $j$-coordinate can be decreased strictly below $p_j=b_j^D$ while staying interior in that coordinate. At states of $H\setminus E$ increase it by an arbitrarily small positive amount. The exit has positive probability to the first set, so the decrease in its mean can be made strict. Perturb other coordinates slightly into the interiors as needed. In particular this exit inequality holds strictly for \emph{all} $y\in C_E$ since $b_j^E=b_j^D$. We may set arbitrary prices of cost less than $c'$ near $u$ at destinations of zero probability if needed.
+
+It remains to verify that enlarging the box from $C_D$ to $C_E$ creates no unaccounted points of low cost. We have $u\in K_E$. For any $y\in K_E$ with $W_s(y)\le c'$ at a retained $s\in E$, the segment from $u$ to $y$ lies in $K_E$ at costs at most $c'$ by Lemma~\ref{lm:communication}. If it left $K_D$, a first point of departure would be in $P'$ with equality in an old exit inequality or a lower bound that was decreased in passing to $C_E$. The latter coordinate had to be varying in $D$ and different from $j$. All these equalities have been excluded. The segment therefore stays in $K_D$, so $y\in P'$. There the new exit inequalities are strict. Any coordinate varying in $E$ was varying in $D$ and different from $j$, so its new lower bound is strict too. This proves (ii) with $a=c'$.
+\end{proof}
+
+After finitely many reductions the first alternative of Lemma~\ref{lm:shrink} holds in a nonempty $D$. Thus $K_D=C_D$ and $m$ is constant on $D$. Indeed, on the segment from $u$ to the lower corner of $C_D$ a first binding of an exit inequality would be an equality in $K_D$. Having reached that corner we also exclude all varying coordinates. In particular at every state in $D$, \eqref{eq:eligible}, \eqref{eq:guard} and \eqref{eq:Dsel} hold for every player, by Lemma~\ref{lm:faceguard} at the lower corner. We have
+\begin{equation}\label{eq:lowfinal}
+        V_{si}(b,x_{s,-i})\le0\text{ for all }i,b,\qquad
+                x_s\text{ stays in }D\quad(s\in D).
+\end{equation}
+
+This $D$ is exactly one class $B$ of $\mathcal P$. Indeed, in the lists providing the arrows of $\mathcal G_D$, use products sufficiently close to $x_s$ to satisfy \eqref{eq:mcomm} for an arbitrary prescribed $\xi>0$, by \eqref{eq:lowfinal}. For the within-class arrows take the defining lists with that same bound. They give strong connectivity, so $D$ communicates at $m$. Being a union of maximal classes it must be one of them.
+
+\section{Live rewards from the selected occupations}\label{sec:occup}
+We prove that the group $B$ obtained in Section~\ref{sec:split} supports live payoffs at least $m(B)$ for all players. The possible slow escape of the approximating profiles $x^\lambda$ from $B$ requires a separate estimate.
+
+Write $\pi=\pi_B^\lambda(x^\lambda)$ and $a_i=a_i^B(x^\lambda)$ at the current index in the converging subsequence. Define
+\[
+ P=\sum_{s\in B}\pi_s p_B(x^\lambda_s),\qquad
+ P_F=\sum_{s\in B}\pi_s p_s(x^\lambda_s),
+ \qquad \zeta_t=\sum_{s\in B}\pi_s q(t\mid s,x^\lambda_s)\quad(t\notin B).
+\]
+Thus $P=\sum_{t\notin B}\zeta_t$ includes both true absorption and transfers to live states outside $B$. Use $m_i(t)=R_i(t)$ for $t\in F$.
+
+For every $i$, \eqref{eq:Dsel} gives the following inequality, with $\alpha=\lambda_i^B(x^\lambda)$:
+\begin{equation}\label{eq:balance}
+ \sum_{t\notin B}\zeta_t\big(m_i(t)-m_i(B)\big)
+   +\one_{\{i\in I\}}dP_F+\alpha(a_i-m_i(B))
+                         \ \ge\ -o(P+\lambda).
+\end{equation}
+To verify it, average \eqref{eq:Dsel} with $\pi$. Let $Q_B$ be the live transition matrix restricted to $B$ at $x^\lambda$, and $e$ the uniform row vector on $B$. The restart identity is
+\[
+     \pi=(1-\lambda)\pi Q_B+(\lambda+(1-\lambda)P)e .
+\]
+It gives $\|\pi Q_B-\pi\|_1=O(P+\lambda)$, where $\|\cdot\|_1$ denotes the sum of absolute values. Consequently replacing $u_\alpha$ by the constant $m_i(B)$ in the net internal transition term and the current-state subtraction makes an error $O((P+\lambda)\Delta)$. On outside transitions the error is $O(P\Delta)$, and the discount-weighted live subtraction costs $O(\lambda\Delta)$. Dropping $1-\alpha$ in the remaining exit term costs $O(\lambda P)$. This proves \eqref{eq:balance}.
+
+\begin{lemma}\label{lm:rare}
+We have $P=o(\lambda)$.
+\end{lemma}
+\begin{proof}
+Suppose along a subsequence $P\ge c_0\lambda$ for a constant $c_0>0$. Take limits of all $\zeta_t/P$, giving a probability distribution $\nu$ outside $B$. By \eqref{eq:discountchoice} the live term in \eqref{eq:balance} is bounded above by $\lambda^2$. For $i\in I$, $m_i$ is constant throughout $L$ and $m_i(B)-d=u_i$. Therefore if $\nu(F)>0$, the mean terminal reward $R$ conditional on $F$ under $\nu$ has $R_i\ge u_i$ for $i\in I$. But this mean is a convex combination of limits of conditional absorption rewards under $x^\lambda_s$ at the states $s\in B$. To see this, normalize the weights $\pi_s p_s(x_s^\lambda)$ by $P_F$ and extract subsequences for the finitely many positive limiting weights. By Section~\ref{sec:expand} these limits combine binding and joint exits at $x_s$. By Lemma~\ref{lm:dir} each has strictly negative scalar product of its difference from $u$ with $\omega$. The same holds for their combination, contradicting the gradient signs. Hence $\nu(F)=0$. Using \eqref{eq:balance} for all players gives
+\begin{equation}\label{eq:lex}
+                    \sum_{t\notin B}\nu_t m_i(t)\ge m_i(B)
+                              \qquad(i\in N).
+\end{equation}
+
+We now show that $\nu$ could not have left $B$. At each $s\in B$ group the profiles under $x_s^\lambda$ by the actions outside the limiting supports as in Section~\ref{sec:expand}, this time counting all departures from $B$. Divide the group departure masses, including the factor $\pi_s$, by $P$ and pass to limits. Only minimal groups can have positive weight, by the same ratio argument within each state, since the factor $\pi_s$ is common. Thus $\nu$ is a mixture of the laws conditional on departure from $B$ under profiles $(b_J,x_{s,-J})$ where every proper subset of the substitutions stays in $B$. In a positive-weight term, all successors outside $B$ of every supported tuple of this product lie in $\supp\nu$. This holds because the conditional law of the other coordinates converges to the product on their limiting supports, each tuple having strictly positive conditional probability.
+
+Follow the actual sequence of reductions from $L$ to $B$. At its start $\supp\nu\subset L$. At a restriction from $D$ to a set $H$ maximizing a coordinate $m_j$, suppose $\supp\nu\subset D$. Since $B\subset H$, \eqref{eq:lex} forces $\supp\nu\subset H$. At a restriction of a domain $D$ to a bottom component containing $B$, suppose $\supp\nu\subset D$. For each positive-weight term from $s\in B$, augment the individual supports of $x_s$ by the corresponding actions $b_J$. Every pure tuple in the augmented product stays in $D$. Proper subsets of substitutions stay in $B$ and on full substitution the only destinations outside $B$ belong to $\supp\nu$. Thus all arrows to the supported outside destinations are arrows of $\mathcal G_D$. None can leave the bottom component containing $s$. This proves containment of the support in that component, also for the initial bottom-component choice. Induction over the reductions gives $\supp\nu\subset B$, a contradiction.
+\end{proof}
+
+If some $a_i$ were bounded below $m_i(B)$ by a fixed positive amount along a subsequence, $\alpha$ there would be $\lambda$. Lemma~\ref{lm:rare} would make \eqref{eq:balance} impossible. Thus $\liminf a_i\ge m_i(B)$ for every player. Take a subsequential limit $\pi^*$ of the $\pi$'s. By the restart identity it is invariant for the stochastic matrix on $B$ of the limiting profile $x$, and
+\begin{equation}\label{eq:live}
+            v_i^*=\sum_{s\in B}\pi_s^*\,\ri^i(s,x_s)\ge m_i(B)
+                                      \qquad(i\in N).
+\end{equation}
+This establishes the live reward inequality with one common distribution, which need not be supported on just one irreducible class.
+
+\section{Implementing the live payoff}\label{sec:play}
+We finish the contradiction by deriving \ref{alt:stay}. Fix any starting state in $B$. Under the limiting profile the invariant distribution $\pi^*$ in \eqref{eq:live} is a convex combination of invariant distributions on finitely many closed irreducible classes $B_1,\ldots,B_h$ in $B$, with positive coefficients $\theta_j$ summing to one. Indeed, from every state outside the bottom components of a finite chain there is a path into their union. Finiteness gives a uniform positive chance of entering it in bounded time, so an invariant distribution is supported there. Its restrictions normalized on components of positive mass are the unique invariant distributions there. Write $v^j$ for the live reward mean on $B_j$, giving $v^*=\sum_j\theta_j v^j$.
+
+Fix $0<\xi<1$. Use the communicating lists for $B$ at accuracy $\xi$ in \eqref{eq:mcomm}. Under compliance any chosen state can be reached with a geometric tail in blocks of bounded length, using only those lists. Indeed, in each current state outside the target choose a product providing an arrow along a shortest path to the target. Among the finitely many positive probabilities of the selected steps the minimum is positive. Iterating the probability of following shortest paths in at most $|B|$ steps gives the claim, uniformly over starting states and targets. With a singleton $B$ no travel is needed.
+
+In cycle $l=1,2,\ldots$, prescribe in order $\lfloor\theta_j l^3\rfloor$ live stages of $x$ in each $B_j$, omitting zero lengths. Before each positive-length part, travel to a fixed state of that class. Stop travel as soon as it arrives, imposing a maximum of $L_0+l$ travel stages for each part in cycle $l$. If it times out, raise an alarm. Choose $L_0$ so the total honest probability of timeouts is at most $\xi$, by the uniform geometric tail and the summability of the resulting bound over all cycles. All supported actions during a travel stay in $B$, and all supported actions during a part of $x$ keep play in its specified class.
+
+\paragraph{Controls on payoffs within a class.}
+For $i,j$ take a solution $d_i^j$ of
+\[
+       v_i^j\one+d_i^j=\ri^i(\cdot,x)+Q_j d_i^j
+                        \quad\text{on }B_j
+\]
+where $Q_j$ is the transition matrix under $x$ there. Such a solution exists since the nullspace of $\mathrm{Id}-Q_j$ consists of constants by irreducibility and the right side after subtracting the mean is orthogonal to the invariant distribution. On a supported action $b$ during this part use the score
+\[
+  C_i(s,b)=\ri^i(s,b,x_{s,-i})-v_i^j+
+        \sum_{t\in B_j}q(t\mid s,b,x_{s,-i})d_i^j(t)-d_i^j(s).
+\]
+Its conditional mean for a compliant player is zero even under another player's deviation, because the score uses only that player's action and the pre-stage public history. Let $D_0$ bound the absolute values of all scores. Use zero scores in travel. Raise an alarm if any player's cumulative score exceeds $M_0+\xi k$ at stage $k$. An unsupported action in any part or travel takes priority and is an alarm on survival of that stage. On an alarm in a live state switch permanently to a punishment for one of the players. For an unsupported action assign that player. For a score crossing assign a crossing player. Use fixed tie rules, and any assignment on timeout. The punishment uses Lemma~\ref{lm:minmax} with accuracy $\xi$.
+
+For each compliant player, up to and including the last active stage use the above scores, extended by zero after switching. These are martingale differences. The probability of a cumulative sum reaching a positive $c$ by time $T$ is at most $T D_0^2/c^2$ by stopping and taking second moments. The union bound over $2^b\le k<2^{b+1}$ gives the following bound on the probability of any compliant player's score ever causing an alarm:
+\[
+             n\sum_{b=0}^\infty
+                  \frac{2^{b+1}D_0^2}{(M_0+\xi 2^b)^2}.
+\]
+This tends to zero with $M_0$ by dominated convergence. Take it at most $\xi$. Timeouts may be forced by a deviator, so use the countable identification lemma on the event of a first switch due to timeout to fix the timeout assignments. Its honest probability is at most $\xi$, and the error probability under any deviation is at most $2\binom n2\sqrt\xi$. For this lemma the prescriptions before a switch are fixed and the assignments have no effect on reaching a switch. Thus under any unilateral deviation the probability of a wrong assignment is at most $\xi+2\binom n2\sqrt\xi$.
+
+\paragraph{Uniform estimates.}
+Up to any initial segment of $k$ stages before a switch, the number of prescribed parts is $O(k^{1/4}+1)$ and travel stages total $O_\xi(k^{1/2}+1)$. Indeed the sum of the prescribed part lengths in a completed cycle $l$ is at least $l^3-h$, and travel in that cycle is at most $h(L_0+l)$. Summing and including a final incomplete cycle gives these bounds. For every prefix of length $l'\le k$ before a switch the benchmark sum, assigning $v^j$ within the prescribed parts and zero during travel, differs from $l'v^*$ by $O_\xi(1+k^{3/4})$. Completed cycles have bounded rounding errors and the final incomplete one has length $O_\xi(1+k^{3/4})$.
+
+For the honest payoff estimate use a comparison process which ignores score alarms and places play immediately at the target on a timeout. Then every travel length still satisfies its cap, the prefix estimates hold, and the comparison process agrees with tested play until the first alarm. Within the prescribed parts the bias equations telescope in expectation, with bounded endpoint terms per part. Hence its honest expected average tends to $v^*$. Coupling gives an honest approximation error of at most $2\xi+o(1)$ for tested play, since the honest alarm probability is at most $2\xi$. The probability of ever reaching $F$ is at most that same alarm bound.
+
+For a deviator, sum rewards up to the horizon or the switching stage, including a last supported stage but excluding an unsupported own move. In the prescribed parts the expected sum minus the benchmark is the expected sum of that player's scores plus bounded bias endpoint terms per part. For this identity condition before the rivals' draw on the player's action, summing the terms involving the next state up to the actual end of each part. Whether to include a supported stage is decided before the rivals' draw, since one includes a supported last stage even when an alarm then occurs. The realized score sum through these stages is bounded above by $M_0+\xi k+D_0$. Count travel rewards by the bound on travel duration. Thus for the random number $J$ of included stages the total expected reward there is at most
+\[
+                    \E[J]v_i^*+\xi k+O_\xi(1+k^{3/4}).
+\]
+
+An unsupported move costs at most one additional stage. For the remaining reward, condition on this move before the rivals' draw, crediting $R$ on true absorption and $m$ on survival. Its expected credit is at most $m_i(B)+\xi$ by \eqref{eq:mcomm} in travel and \eqref{eq:lowfinal} in a class. On an alarm after supported actions the state remains in $B$. In either case a correct assignment bounds a remaining expected total of length $k'$ on a surviving play by $k'(m_i(s)+\xi)+O_\xi(1)$ at the new state $s$, including short horizons. An incorrect assignment adds at most $k$ times its probability to the expectation. Combining the estimates with $m_i(B)\le v_i^*$ gives
+\[
+       \gamma_k^i\le v_i^*+4\xi+2\binom n2\sqrt\xi+O_\xi(k^{-1/4})
+\]
+uniformly over all behavior deviations. Taking $\xi\downarrow0$ gives \ref{alt:stay}, the desired contradiction. This completes the induction and proves Theorem~\ref{thm:main} after undoing the affine reward change.\hfill$\square$
+
+\paragraph{Where the argument uses the hypothesis.}
+A closed communicating set in Section~\ref{sec:comm} has a supported outcome with random successor because deterministic arrows cannot form a cycle. This makes the common cost convex. A deterministic cycle can lack such an outcome. A single player who can randomize between two safe moves generally permits a lottery only between promises giving that player the same payoff. This gives convexity on a slice and leaves the possibility of distinct components of a sublevel set merging in the missing direction. The argument of Section~\ref{sec:split} uses convexity in all directions. Thus the proof does not resolve the general existence question.
+
+\appendix
+\section{The generic linear term}\label{app:tilt}
+We justify the convention in Section~\ref{sec:cost}. There are finitely many smooth functions and boxes, hence finitely many restrictions to consider. On a face with free coordinates $J$, first choose the linear coefficient $b$ so all stationary points of every restriction are nondegenerate, meaning the Hessian restricted to the free coordinates is invertible. The convention for a zero-dimensional face is that this holds automatically. For a positive-dimensional face the exceptional $b_J$ lie among the negatives of critical values of the corresponding restricted gradient. They have measure zero. For completeness, if $k=|J|$, cover a slightly enlarged compact face in its affine plane by $O(l^{-k})$ cubes of side $l$. In each cube meeting the singular set of the derivative of the restricted gradient, expand at a singular point. The linear image lies in a hyperplane and has diameter $O(l)$, while the remainder is $O(l^2)$ by bounded third derivatives. Its image therefore lies in a rotated box of volume $O(l^{k+1})$. The total covering volume tends to zero.
+
+Requiring a vanishing derivative in even one further, fixed coordinate gives another exceptional set of measure zero. Indeed the gradient entries in the $k+1$ specified coordinates would have to equal the negatives of the specified coefficients somewhere on a compact $k$-dimensional box. The image has measure zero by the Lipschitz bound and a cover by cubes of side $l$. Both types of exceptional sets remain null in the full coefficient space by taking products on bounded boxes. We can thus impose all conditions so far simultaneously with arbitrarily small coefficients.
+
+Stationary points on each face are now finite by nondegeneracy, isolation and compactness. None lies on a smaller boundary face, since this would violate the nonzero derivative condition for the smaller face. Hence, in a sufficiently small neighborhood of the chosen coefficients, the points are smooth branches by the implicit function theorem. No new points occur by compactness off their neighborhoods. For such a branch $y(b)$ the gradient in $b$ of its stationary value is $y(b)$, by the chain rule since only the free coordinates of $y$ vary. Two distinct points therefore cannot have coincident values on an open set of coefficients. More precisely, on a small coefficient ball the difference of the two value functions has nonzero gradient, so its zero set is closed in the ball with empty interior. Coincident stationary points of one function on different faces with the same free-coordinate affine plane are one branch and need no comparison. If the free-coordinate sets differ, coincidence would give a zero derivative in a fixed coordinate, which has already been excluded. Taking the ball sufficiently small and avoiding the finitely many equality sets establishes the stated convention.
+
+
+\begin{thebibliography}{9}
+\bibitem{AGHSS} N. Alon, B. Gunby, X. He, E. Shmaya and E. Solan.
+\href{https://doi.org/10.1214/24-AAP2077}{Identifying the deviator}.
+\emph{Annals of Applied Probability} 34 (2024), 4694--4708.
+\bibitem{MN} J.-F. Mertens and A. Neyman.
+\href{https://doi.org/10.1007/BF01769259}{Stochastic games}.
+\emph{International Journal of Game Theory} 10 (1981), 53--66.
+\bibitem{Neyman} A. Neyman.
+\href{https://doi.org/10.1007/978-94-010-0189-2}{Stochastic games: Existence of the minmax}.
+In A. Neyman and S. Sorin (eds.), \emph{Stochastic Games and Applications} (2003), 173--193.
+\end{thebibliography}
+\end{document}

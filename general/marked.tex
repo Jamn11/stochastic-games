@@ -1,0 +1,40 @@
+\section{An available departure from a communicating set}\label{sec:mark}
+\subsection{Classes defined before selection}
+
+For a set $B\subset L$ with constant $m$ write $m(B)$ for that vector. Call such a nonempty set \emph{communicating at $m$} if for every $\xi>0$ we can specify a finite list of products at each state $s\in B$, each staying in $B$ and satisfying
+\begin{equation}\label{eq:mcomm}
+                    V_{si}(b,x_{-i})\le\xi
+                 \quad(i\in N,\ b\in A_i),
+\end{equation}
+such that the directed graph of all positive transitions in the lists is strongly connected on $B$. Singletons qualify with empty lists. Intersecting sets of this kind have union of the same kind, by taking the union of the lists. Thus maximal such sets partition $L$. Denote this partition by $\mathcal P$. It depends only on the given game.
+
+
+We record a communication argument. Suppose a finite family of products $x$ at states of a nonempty $D\subset L$ all stay in $D$ and the union of their transition arrows is strongly connected on $D$. Suppose $y\in C_D$ and for all these products at their respective states
+\[
+           m_i(s)+V_{si}(b,x_{-i})\le y_i+\eta/2
+                          \quad(i\in N,\ b\in A_i).
+\]
+Then all $W_s$ on $D$ coincide in a neighborhood of $y$. Indeed with any such product and common credit $y'$ near $y$ the output is $y'$ and all supported scores are zero. The one-step rule works also for all smoothing shifts. Directly from the $U$ inequalities after smoothing and adding the common terms we have
+\[
+                     W_s(y')\le\sum_{t\in D} Q_s(t\mid x)W_t(y').
+\]
+Every successor of a maximizing state in $D$ is also maximizing. Use strong connectivity. In particular this applies to any class $B$ of $\mathcal P$ at every $y\in C_B$.
+
+\subsection{Marking some of the classes}
+
+Mark $B\in\mathcal P$ if at some $s\in B$ there is a product $x$ staying in $B$, with $V_{si}(b,x_{-i})\le0$ for all $i,b$, and a unilateral exit from $B$ at $x$ whose conditional mean of $m$ at the destination is at least $m(B)$ coordinatewise. Here we use $m(b)=R(b)$ on $F$. Choose such an exit for each marked class and let $\nu_B$ be its destination law conditional on departure. Its support is outside $B$.
+
+\begin{lemma}[Transitions at a marked class]\label{lm:marked}
+For a marked $B$, give arbitrary $y_t\in C_t$ on live destinations and $R(t)$ on true terminals, and let $v$ be their mean under $\nu_B$. For every $s'\in B$ we have $v\in C_{s'}$ and
+\[
+ W_{s'}(v)\le \sum_{t\in L}\nu_B(t)W_t(y_t)
+                 -\tfrac\delta2\nu_B(F)
+                 -\tfrac\beta2\sum_{t\in L}\nu_B(t)|y_t-v|^2 .
+\]
+In fact $\nu_B(F)=0$.
+\end{lemma}
+\begin{proof}
+The lower bounds follow from the marking condition, since each credit is at least the corresponding $m-d\one$. The upper bound follows by taking means. All $W_{s'}(v)$ agree within $B$. At the witnessing state $s$ give credit $v$ on all returns to $B$. Prescribe $x$ with the unilateral substitution made independently with small probability $\alpha$. The output is exactly $v$, including for the substituting player conditional on each of that player's supported actions. An unsupported action has mean with credit $m$ at most $m_i(B)+O(\alpha)\le v_i+d+O(\alpha)$, so there is slack for common shifts. The remaining players' conditional gains are $O(\alpha)$. If $h$ is the probability of leaving $B$, a fixed positive multiple of $\alpha$, the same variance and shift checks as for a binding exit in Lemma~\ref{lm:dir} apply. In particular, if there is neither a terminal nor a different credit with positive departure probability, all scores are zero. Apply \eqref{eq:smooth}, subtract $(1-h)W_s(v)$ and divide by $h$. This proves the inequality. Now take $y_t=u$ at every live successor. Since $w\ge-\delta/8$ and $v\in C_s$, minimality precludes any terminal mass.
+\end{proof}
+
+In the subsequent argument, a state of a marked class uses this fixed transition law in place of a one-stage equilibrium. We will use it only through the inequality and the communication property. Such a state can be viewed as having a constant fixed point map on a singleton. We call other states ordinary. In particular, at all states there is a one-step output satisfying \eqref{eq:stage} with the law appropriate to that state.

@@ -1,0 +1,30 @@
+Lean 4.19.0
+Dependency closure of 21 theorems contains 45319 names.
+500 modules replayed
+1000 modules replayed
+1500 modules replayed
+Axiom Quot.sound
+Axiom Classical.choice
+Axiom propext
+Verified SG.Game.uniform
+Verified SG.Game.uniform_explicit
+Verified SG.Absorbing.uniform_single_safe
+Verified SG.Quitting.uniform
+Verified PublicGame.same_payoff
+Verified PublicGame.existence
+Verified PublicGame.uniform
+Verified PublicGame.OneLive.uniform
+Verified PublicGame.Quitting.uniform
+Verified PublicGame.Quitting.immediate
+Verified SG.FTV.no_stationary
+Verified SG.FTV.cyclic
+Verified SG.FTV.payoff
+Verified SG.FTV.no_stationary_payoff
+Verified PublicGame.weights
+Verified PublicGame.value
+Verified PublicGame.reply_value
+Verified SG.Game.full_continuation
+Verified SG.Plan.best_iff
+Verified SG.Game.finite_alternative
+Verified SG.Game.finite_live
+Replay from the empty environment passed across 1657 modules.

@@ -1,0 +1,159 @@
+@[reducible] def PublicGame.Actions : {I : Type} → (I → Type) → Type :=
+fun {I} A => (i : I) → A i
+@[reducible] def PublicGame.Rule : Type → {I : Type} → (I → Type) → I → Type :=
+fun S {I} A i => List (S × PublicGame.Actions A) → S → A i → ℝ
+@[reducible] def PublicGame.Strategies : Type → {I : Type} → (I → Type) → Type :=
+fun S {I} A => (i : I) → PublicGame.Rule S A i
+@[reducible] def PublicGame.Play : Type → {I : Type} → (I → Type) → ℕ → Type :=
+fun S {I} A k => Fin k → PublicGame.Actions A × S
+def PublicGame.current : {I S : Type} → {A : I → Type} → {k : ℕ} → S → PublicGame.Play S A k → Fin k → S :=
+fun {I S} {A} {k} z ω t => if ↑t = 0 then z else (ω ⟨↑t - 1, ⋯⟩).2
+def PublicGame.past : {I S : Type} →
+  {A : I → Type} → {k : ℕ} → S → PublicGame.Play S A k → Fin k → List (S × PublicGame.Actions A) :=
+fun {I S} {A} {k} z ω t =>
+  List.ofFn fun j =>
+    let u := j.castLT ⋯;
+    (PublicGame.current z ω u, (ω u).1)
+def PublicGame.Probability : {B : Type} → [inst : Fintype B] → (B → ℝ) → Prop :=
+fun {B} [Fintype B] p => (∀ (b : B), 0 ≤ p b) ∧ ∑ b, p b = 1
+def PublicGame.Allowed : {I S : Type} →
+  {A : I → Type} → [inst : (i : I) → Fintype (A i)] → (i : I) → PublicGame.Rule S A i → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] i π =>
+  ∀ (hist : List (S × PublicGame.Actions A)) (s : S), PublicGame.Probability (π hist s)
+def PublicGame.Transitions : {I S : Type} →
+  {A : I → Type} → [inst : Fintype S] → (S → PublicGame.Actions A → S → ℝ) → Prop :=
+fun {I S} {A} [Fintype S] q => ∀ (s : S) (a : PublicGame.Actions A), PublicGame.Probability (q s a)
+def PublicGame.weight : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      {k : ℕ} → (S → PublicGame.Actions A → S → ℝ) → PublicGame.Strategies S A → S → PublicGame.Play S A k → ℝ :=
+fun {I S} {A} [Fintype I] {k} q σ z ω =>
+  ∏ t,
+    (∏ i, σ i (PublicGame.past z ω t) (PublicGame.current z ω t) ((ω t).1 i)) *
+      q (PublicGame.current z ω t) (ω t).1 (ω t).2
+def PublicGame.rewards : {I S : Type} →
+  {A : I → Type} → {k : ℕ} → (S → PublicGame.Actions A → I → ℝ) → S → I → PublicGame.Play S A k → ℝ :=
+fun {I S} {A} {k} r z i ω => ∑ t, r (PublicGame.current z ω t) (ω t).1 i
+def PublicGame.average : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      [inst : DecidableEq I] →
+        [inst : Fintype S] →
+          [inst : (i : I) → Fintype (A i)] →
+            (S → PublicGame.Actions A → I → ℝ) →
+              (S → PublicGame.Actions A → S → ℝ) → ℕ → S → PublicGame.Strategies S A → I → ℝ :=
+fun {I S} {A} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)] r q k z σ i =>
+  ∑ ω, PublicGame.weight q σ z ω * (PublicGame.rewards r z i ω / ↑k)
+def PublicGame.UniformPayoff : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      [inst : DecidableEq I] →
+        [inst : Fintype S] →
+          [inst : (i : I) → Fintype (A i)] →
+            (S → PublicGame.Actions A → I → ℝ) → (S → PublicGame.Actions A → S → ℝ) → (S → I → ℝ) → Prop :=
+fun {I S} {A} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)] r q g =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ σ K,
+        (∀ (i : I), PublicGame.Allowed i (σ i)) ∧
+          0 < K ∧
+            ∀ (k : ℕ),
+              K ≤ k →
+                ∀ (z : S) (i : I),
+                  |PublicGame.average r q k z σ i - g z i| ≤ ε ∧
+                    ∀ (π : PublicGame.Rule S A i),
+                      PublicGame.Allowed i π → PublicGame.average r q k z (Function.update σ i π) i ≤ g z i + ε
+def PublicGame.Existence : Prop :=
+∀ (I S : Type) (A : I → Type) [inst : Fintype I] [inst_1 : DecidableEq I] [inst_2 : Fintype S]
+  [inst_3 : (i : I) → Fintype (A i)] [inst_4 : ∀ (i : I), Nonempty (A i)] (r : S → PublicGame.Actions A → I → ℝ)
+  (q : S → PublicGame.Actions A → S → ℝ), PublicGame.Transitions q → ∃ g, PublicGame.UniformPayoff r q g
+PublicGame.weights {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  {q : S → PublicGame.Actions A → S → ℝ} {σ : PublicGame.Strategies S A} (hq : PublicGame.Transitions q)
+  (hs : ∀ (j : I), PublicGame.Allowed j (σ j)) (z : S) (k : ℕ) : ∑ ω, PublicGame.weight q σ z ω = 1
+PublicGame.unpack_pack {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] {σ : PublicGame.Strategies S A}
+  (hs : ∀ (j : I), PublicGame.Allowed j (σ j)) : PublicGame.unpack (PublicGame.pack hs) = σ
+PublicGame.pack_unpack {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] (τ : SG.Behavior S A) :
+  PublicGame.pack ⋯ = τ
+PublicGame.deviation {I S : Type} {A : I → Type} [DecidableEq I] [(i : I) → Fintype (A i)] (τ : SG.Behavior S A) (i : I)
+  (π : SG.Reply S A i) :
+  PublicGame.unpack (SG.deviate τ i π) = Function.update (PublicGame.unpack τ) i (PublicGame.unpackRule π)
+PublicGame.value {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  (G : SG.Game S A) (k : ℕ) (z : S) (τ : SG.Behavior S A) (i : I) :
+  PublicGame.average G.r (PublicGame.draw G) k z (PublicGame.unpack τ) i = G.gamma k z τ i
+PublicGame.reply_value {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  (G : SG.Game S A) (k : ℕ) (z : S) (τ : SG.Behavior S A) (i : I) (π : SG.Reply S A i) :
+  PublicGame.average G.r (PublicGame.draw G) k z (Function.update (PublicGame.unpack τ) i (PublicGame.unpackRule π)) i =
+    G.gamma k z (SG.deviate τ i π) i
+PublicGame.same_payoff {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  (G : SG.Game S A) (g : S → I → ℝ) : PublicGame.UniformPayoff G.r (PublicGame.draw G) g ↔ G.Uniform g
+PublicGame.existence : PublicGame.Existence
+PublicGame.uniform {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  [∀ (i : I), Nonempty (A i)] (r : S → PublicGame.Actions A → I → ℝ) (q : S → PublicGame.Actions A → S → ℝ)
+  (hq : PublicGame.Transitions q) :
+  ∃ g,
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ σ K,
+          (∀ (j : I), PublicGame.Allowed j (σ j)) ∧
+            0 < K ∧
+              ∀ (k : ℕ),
+                K ≤ k →
+                  ∀ (z : S) (i : I),
+                    |PublicGame.average r q k z σ i - g z i| ≤ ε ∧
+                      ∀ (π : PublicGame.Rule S A i),
+                        PublicGame.Allowed i π → PublicGame.average r q k z (Function.update σ i π) i ≤ g z i + ε
+@[reducible] def PublicGame.Quitting.Terminal : Type → Type :=
+fun I => { a // a ≠ fun x => false }
+@[reducible] def PublicGame.Quitting.State : Type → Type :=
+fun I => Option (PublicGame.Quitting.Terminal I)
+def PublicGame.Quitting.next : {I : Type} →
+  [inst : Fintype I] → PublicGame.Quitting.State I → (I → Bool) → PublicGame.Quitting.State I :=
+fun {I} [Fintype I] s a =>
+  match s with
+  | some b => some b
+  | none => if h : a = fun x => false then none else some ⟨a, h⟩
+def PublicGame.Quitting.reward : {I : Type} →
+  ((I → Bool) → I → ℝ) → ((I → Bool) → I → ℝ) → PublicGame.Quitting.State I → (I → Bool) → I → ℝ :=
+fun {I} r R s a => Option.elim s (r a) fun b => R ↑b
+def PublicGame.Quitting.q : {I : Type} →
+  [inst : Fintype I] → PublicGame.Quitting.State I → (I → Bool) → PublicGame.Quitting.State I → ℝ :=
+fun {I} [Fintype I] s a t => if t = PublicGame.Quitting.next s a then 1 else 0
+PublicGame.Quitting.live {I : Type} [Fintype I] (a : I → Bool) :
+  PublicGame.Quitting.next none a = none ↔ ∀ (i : I), a i = false
+PublicGame.Quitting.draws {I : Type} [Fintype I] [DecidableEq I] (r R : (I → Bool) → I → ℝ) :
+  PublicGame.draw (SG.Quitting.model r R).game = PublicGame.Quitting.q
+PublicGame.Quitting.uniform {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (r R : (I → Bool) → I → ℝ) :
+  ∃ g, PublicGame.UniformPayoff (PublicGame.Quitting.reward r R) PublicGame.Quitting.q g
+PublicGame.Quitting.immediate {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (c : I → ℝ) (R : (I → Bool) → I → ℝ) :
+  ∃ g,
+    PublicGame.UniformPayoff (PublicGame.Quitting.reward (fun a => if a = fun x => false then c else R a) R)
+      PublicGame.Quitting.q g
+'PublicGame.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicGame.reply_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicGame.same_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicGame.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicGame.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicGame.Quitting.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicGame.Quitting.immediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PublicGame.OneLive.q : {I B : Type} →
+  {A : I → Type} →
+    [inst : Fintype B] → (PublicGame.Actions A → B → ℝ) → Option B → PublicGame.Actions A → Option B → ℝ :=
+fun {I B} {A} [Fintype B] p s a t =>
+  match s with
+  | none => t.elim (1 - ∑ b, p a b) (p a)
+  | some val => if t = s then 1 else 0
+def PublicGame.OneLive.reward : {I B : Type} →
+  {A : I → Type} → (PublicGame.Actions A → I → ℝ) → (B → I → ℝ) → Option B → PublicGame.Actions A → I → ℝ :=
+fun {I B} {A} r R s a => s.elim (r a) R
+PublicGame.OneLive.valid {I B : Type} {A : I → Type} [Fintype B] (p : PublicGame.Actions A → B → ℝ)
+  (h₀ : ∀ (a : PublicGame.Actions A) (b : B), 0 ≤ p a b) (h₁ : ∀ (a : PublicGame.Actions A), ∑ b, p a b ≤ 1) :
+  PublicGame.Transitions (PublicGame.OneLive.q p)
+PublicGame.OneLive.uniform {I B : Type} {A : I → Type} [Fintype B] [Fintype I] [DecidableEq I] [Nonempty I]
+  [(i : I) → Fintype (A i)] (r : PublicGame.Actions A → I → ℝ) (R : B → I → ℝ) (p : PublicGame.Actions A → B → ℝ)
+  (h₀ : ∀ (a : PublicGame.Actions A) (b : B), 0 ≤ p a b) (h₁ : ∀ (a : PublicGame.Actions A), ∑ b, p a b ≤ 1)
+  (hs : ∃ c, ∀ (a : PublicGame.Actions A), ∑ b, p a b = 0 ↔ a = c) :
+  ∃ v, PublicGame.UniformPayoff (PublicGame.OneLive.reward r R) (PublicGame.OneLive.q p) fun s => s.elim v R
+SG.Absorbing.at_exit {I B : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype B] [(i : I) → Fintype (A i)]
+  (G : SG.Absorbing B A) {g : Option B → I → ℝ} (h : G.game.Uniform g) (b : B) : g (some b) = G.R b
+'PublicGame.OneLive.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Absorbing.at_exit' depends on axioms: [propext, Classical.choice, Quot.sound]

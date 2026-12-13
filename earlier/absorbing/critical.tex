@@ -1,0 +1,49 @@
+\section{Critical points and the geometry of safe play}\label{sec:critical}
+
+In what follows only levels below $9$ are considered. Write $D(x)=\{y\in\R^N:y_i>\rho_i(x)\text{ for every }i\}$ for a stationary safe profile $x$. We prove two facts. First, whenever a critical point is feasible in a nonrectangular selection, it is a strict local minimum. Second, for a certain kind of protected safe profile, feasibility at a critical point is impossible. The distinction matters because an arbitrary feasible joint exit can hurt one of the players below her punishment level.
+
+\begin{lemma}\label{lm:harmed}
+Let $x\in X$, let $y$ be feasible there, and take an individual binding or joint exit $e$ with reward $R$. If $R_j<y_j\le\mu_j$, player $j$ has a safe choice at $x$.
+\end{lemma}
+\begin{proof}
+Write $e=(s,J,a_J)$. If $j\in J$, a unilateral exit by $j$ would give $y_j$ by the binding condition. For a joint exit the action $a_j$ is individually safe against $x_{s,-j}$ and outside the support of $x_{sj}$, giving the claim.
+
+Suppose $j\notin J$ and there is no safe choice for $j$. Then $x_j$ uses the unique individually safe action at each state. Face $j$ with $x_{-j}$ except that at $s$ each member of $J$ independently substitutes the corresponding exit action with probability $\zeta>0$. Against the policy $x_j$, absorption at $s$ occurs only on a full substitution, by minimality, with conditional reward $R_j$. The excursion has positive absorption probability for small $\zeta$ by continuity of the positive visit count at $x$. Thus repetition gives limiting expected reward $R_j$. Every other deterministic stationary response absorbs almost surely already against the unperturbed rivals, as in Lemma~\ref{lm:robust}. Its limiting expected reward as $\zeta$ tends to zero is at most $\rho_j(x)$ by the uniform geometric tail near the unperturbed profile. Both bounds are strictly below $m_j(o)$, and there are finitely many responses. For small fixed $\zeta$, all deterministic responses therefore have limiting discounted payoffs from $o$ strictly below $m_j(o)$, since each absorbs almost surely. This contradicts the discounted comparison in Section~\ref{sec:punishment}.
+\end{proof}
+
+\begin{lemma}\label{lm:minimum}
+If a critical point $y$ of $W$ below $9$ is feasible at some $x$ in a nonrectangular selection, its Hessian is positive definite. In particular it is a strict local minimum.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lm:component}, possibly changing $x$ in that selection, there is a feasible point with a binding or joint exit $e$. Let $R$ be its reward. By \eqref{eq:raw} and criticality,
+\[
+                    \nabla\Psi(y)\cdot(R-y)\ge\delta/2 .
+\]
+A positive partial derivative of $\Psi$ means $y_j>1-r$, so the corresponding summand is nonpositive. As $\norm{R-y}\le1$, some $j$ has $\partial_j\Psi(y)\le-\delta/(2n)$ and $R_j<y_j<c_j$. Lemma~\ref{lm:harmed} gives this player a safe choice at the feasible point. Thus the Hessian of $W_0$ restricted to directions with $j$-coordinate zero is bounded below by $\beta\,\mathrm{Id}$, by the slice convexity in Section~\ref{sec:smooth}. For any vector written as $u+a e_j$, where $u_j=0$ and $e_j$ is the $j$th coordinate vector, the quadratic form of the Hessian of $W$ is at least
+\[
+ \beta |u|^2-2B_1|a|\,|u|+(\partial_{jj}\Psi-B_1)a^2
+ \ \ge\ (\beta/2)|u|^2+(\partial_{jj}\Psi-B_1-2B_1^2/\beta)a^2
+\]
+in Euclidean norm. This is positive for every nonzero vector by \eqref{eq:steep}.
+\end{proof}
+
+Call $x\in X$ \emph{protected} if for every $j$ with $\rho_j(x)\le\mu_j$ we have
+\begin{equation}\label{eq:protected}
+ \bar r_j(x)\ge m_j(o)-\eta/4,\qquad
+ R_e^j(x)\ge m_j(o)-\eta/4
+                  \quad\text{for every unilateral exit by a rival.}
+\end{equation}
+Such $j$ have $m_j(o)=M_j$. We are in the case where Section~\ref{sec:safe} does not already apply. Hence for every protected $x$ some $\rho_i(x)>\mu_i$. Every fixed point of Lemma~\ref{lm:select} is protected.
+
+At $y\in\partial D(x)\cap\operatorname{int}C$ with $x$ protected, take a binding exit of an equality player $i$. Such an exit exists since $y_i>0$. Its reward $R$ satisfies \eqref{eq:low}. Indeed if $j\ne i$ and $y_j\le\mu_j$, then $\rho_j(x)\le\mu_j$ and \eqref{eq:protected} gives $R_j>y_j$. The exiting player's payoff is unchanged. Thus below level $9$ we have a strictly decreasing direction in \eqref{eq:direction} which leaves an equality coordinate fixed. This proves \eqref{eq:tangent} for $D(x)$. In particular feasibility at a critical point implies strict feasibility at this $x$.
+
+\begin{lemma}\label{lm:protected}
+Suppose $x$ is protected and belongs either to a nonrectangular selection or to a rectangular selection with a lottery. No critical point of $W$ below $8$ is feasible at $x$.
+\end{lemma}
+\begin{proof}
+Suppose such a critical point $s\in D(x)$ exists. We first record a low-level path from $s$ to the boundary of $D(x)$. At any critical point the sum of the magnitudes of the partial derivatives of $\Psi$ is at most $1+\delta/8$ since this bounds the sup-norm Lipschitz constant of $W_0$. By the fourth-power formula $\Psi(s)\le(1+\delta/8)/4$ (each distance is at most one). The segment from $s$ to its coordinatewise projection onto $C_0$ stays in $D(x)$ and does not increase $\Psi$. From there move along a segment toward $(c_i)_i$ up to the first contact with $\partial D(x)$. It is reached since some $\rho_i(x)>\mu_i>c_i$. The entire path lies in $\{W<3\}$.
+
+In a rectangular selection with a lottery, $W$ is strictly convex on $C'\cap\overline{D(x)}$, so $s$ minimizes $W$ there. Minimize $W$ on $C'\cap\partial D(x)$, obtaining $z$ of value below $2$ since the boundary meets $C_0$. Thus $z$ is interior to $C'$. If only one coordinate binds, the strictly decreasing direction just established stays on that face for small positive steps, a contradiction. If at least two coordinates bind, the partial derivatives at $z$ in the nonbinding coordinates vanish and those in the binding coordinates are nonnegative. Indeed both signs of a small change in a nonbinding coordinate preserve the boundary, and increasing any one binding coordinate leaves another binding. Hence $\nabla W(z)\cdot(s-z)\ge0$. Convexity along the segment implies $W(s)\ge W(z)$, contradicting strict minimality.
+
+For a nonrectangular selection, every critical point in $D(x)$ below $9$ is a strict local minimum by Lemma~\ref{lm:minimum}. A component containing $s$ cannot leave $D(x)$ through a merger of sublevel components, as we now detail. Use $O_a,K_a$ from Lemma~\ref{lm:descent}. Let $a$ be the infimum of levels $d>W(s)$ at which the component of $O_d$ containing $s$ meets the complement of $D(x)$. Then $a\le3$ by the path above, and $a>W(s)$ by strict local minimality on a small closed ball about $s$ contained in $D(x)$. The component $U$ of $O_a$ containing $s$ is in $D(x)$, since any path in it lies in some smaller open sublevel. Its closure is still in $D(x)$ by the closure argument of Lemma~\ref{lm:descent}, which uses just \eqref{eq:tangent}. This closure cannot meet another component closure of $O_a$. Their meeting point would be critical at level $a$ and approached from below, contradicting strict local minimality. Thus $\overline U$ is separated from the rest of $K_a$, which consists of finitely many other closures and possibly an isolated minimum. Take disjoint open neighborhoods of the two parts, with the first inside $D(x)$. By compactness their union contains $K_{a+\epsilon}$ for small $\epsilon>0$, so the component of $O_{a+\epsilon}$ containing $s$ remains in $D(x)$. This contradicts the definition of $a$.
+\end{proof}

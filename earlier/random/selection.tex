@@ -1,0 +1,126 @@
+\section{Selecting the safe profiles}\label{sec:choose}
+
+We select one product at each state. For later use, the selection must take account of live rewards and of responses to potential departures by \emph{other} players. The perturbed comparisons in this section are used only to select limits.
+
+\subsection{Classes defined before selection}
+
+For a set $B\subset L$ with constant $m$ write $m(B)$ for that vector. Call such a nonempty set \emph{communicating at $m$} if for every $\xi>0$ we can specify a finite list of products at each state $s\in B$, each staying in $B$ and satisfying
+\begin{equation}\label{eq:mcomm}
+                    V_{si}(b,x_{-i})\le\xi
+                 \quad(i\in N,\ b\in A_i),
+\end{equation}
+such that the directed graph of all positive transitions in the lists is strongly connected on $B$. Strong connectivity means there is a directed path between any two vertices, allowing length zero. Singletons qualify with empty lists. Intersecting sets of this kind have union of the same kind, by taking the union of the lists. Thus maximal such sets partition $L$. Denote this partition by $\mathcal P$. It depends only on the given game.
+
+\subsection{Discounts depending on the candidate play}
+
+Let $x=(x_s)_{s\in L}$ be a candidate profile of products. For $B\in\mathcal P$ and $0<\lambda<1$ define $\pi_B^\lambda(x)$ as the invariant distribution of the following chain on $B$. With probability $1-\lambda$ try the transition at $x_s$, keeping the result if in $B$. In all other cases restart uniformly in $B$. Every entry of the resulting matrix is positive, giving a unique invariant distribution which depends continuously on $x$ by compactness and invariance. Set
+\[
+  a_i^B(x)=\sum_{s\in B}\pi_B^\lambda(x)_s\,\ri^i(s,x_s).
+\]
+Choose $\lambda_i^B(x)\in[\lambda^2,\lambda]$ equal to $\lambda$ for $a_i^B\le m_i(B)-\sqrt\lambda$, equal to $\lambda^2$ for $a_i^B\ge m_i(B)$, and interpolate linearly between. Hence
+\begin{equation}\label{eq:discountchoice}
+         \lambda_i^B(a_i^B-m_i(B))\le\lambda^2 .
+\end{equation}
+This choice prevents a live surplus from offsetting an unfavorable exit in the later estimate. It retains weight $\lambda$ when there is a substantial live shortfall.
+
+At $s\in B$ use $\alpha=\lambda_i^B(x)$ for player $i$ and compute the discounted advantage
+\[
+ D_{si}^{\alpha}(a)=
+      \alpha(\ri^i(s,a)-u_\alpha(s))+
+      (1-\alpha)\left(g_s^i(a)+\sum_{t\in L}Q_s(t\mid a)u_\alpha(t)-u_\alpha(s)\right),
+\]
+where $u_\alpha$ is the vector for $i$ in \eqref{eq:discount}. For fixed $\alpha$ the maximum against any rival product is nonnegative. Choose $\Delta=\Delta(\lambda)>0$ tending to zero that bounds both $\norm{u_\alpha-m_i}$ and $|D_{si}^\alpha(a)-V_{si}(a)|$ for all players, states, profiles and $\alpha\in[\lambda^2,\lambda]$. Put $t=\sqrt{\Delta}$. The parameter $t$ in this selection is a real number, separate from the use of $t$ for a successor state.
+
+\subsection{Protecting against one rival's change}
+
+Fix a state and player, and suppress the state index. In the following comparison keep the current rivals and $\alpha$ fixed. On alternative mixed actions $z_i$ form the list
+\[
+           L_0(z_i)=0,\qquad
+ L_{j,b}(z_i)=V_i(z_i,b,x_{-\{i,j\}})\quad(j\ne i,\ b\in A_j).
+\]
+In $L_{j,b}$ the action $b$ is that of $j$. Let $\mathcal E$ index the list and $h_i=-\min_e L_e(x_i)\ge0$. Define the scale
+\[
+  T_i=\begin{cases}
+       t,& i\in I,\\[2pt]
+       \max\big\{t,\sqrt{\max_b V_i(b,x_{-i})}\big\},&i\notin I .
+       \end{cases}
+\]
+The square root exists by \eqref{eq:V}. The scale for $i\notin I$ accounts for possible small gains in $V_i$ from reaching other live states. Let $c_i$ be zero for $h_i\le\sqrt{T_i}$, equal to $T_i$ for $h_i\ge 2\sqrt{T_i}$, with linear interpolation. Take the unique minimizer $w$ over $\Delta(\mathcal E)$ of
+\[
+                      \sum_e w_e L_e(x_i)+t^2|w|^2.
+\]
+It depends continuously on the candidate by uniqueness, strict convexity and compactness. Define the comparison, linear in the alternative $z_i$, by
+\[
+       J_i(z_i)=D_i^\alpha(z_i,x_{-i})+c_i\sum_e w_e L_e(z_i).
+\]
+The use of a penalty that switches off when the inequalities nearly hold is important for the next bound.
+
+\begin{lemma}\label{lm:guard}
+If $x_i$ maximizes $J_i(z_i)+B(z_i)$, where $B$ is any nonnegative linear function on the simplex, then whenever $T_i$ is sufficiently small, uniformly in the candidate,
+\[
+                  D_i^\alpha(x)+B(x_i)\ge0 .
+\]
+When $h_i\ge 2\sqrt{T_i}$ the left hand side is at least $T_i h_i/2$.
+\end{lemma}
+\begin{proof}
+Against the candidate rivals, make additional independent substitutions. Rival $j$ substitutes $b$ with probability $c_i w_{j,b}$ for each $b$, and otherwise uses the given mixture. Against these rivals some action obtains discounted advantage at least zero. Expand by no substitutions, one substitution and multiple substitutions. The no-substitution probability is $1-c_i\sum_{j,b}w_{j,b}+O(c_i^2)$. The probability of just $(j,b)$ is $c_i w_{j,b}+O(c_i^2)$, and the rest total $O(c_i^2)$. Divide by the no-substitution probability, which tends uniformly to one. Since all advantages are bounded and replacing a substituted $D_i^\alpha$ by $V_i$ costs at most $\Delta$, we obtain
+\[
+             \max_{z_i} J_i(z_i)\ \ge\ -C(c_i^2+c_i\Delta)
+\]
+for a fixed constant $C$. By comparison to a point mass on a minimizing $e$, $\sum_e w_e L_e(x_i)\le-h_i+t^2$. Thus
+\[
+ D_i^\alpha(x)+B(x_i)\ \ge\
+                    c_i\big(h_i-t^2-C(c_i+\Delta)\big).
+\]
+For $c_i>0$ we have $h_i>\sqrt{T_i}$, $c_i\le T_i$ and $\Delta=t^2\le T_i^2$, so the factor in parentheses is at least $h_i/2$ for sufficiently small $T_i$. This proves both assertions.
+\end{proof}
+
+\subsection{The selected limit}
+
+Write $H_i(b)=g^i(b,x_{-i})-u_i p(b,x_{-i})$ at each state, where $u$ is the common minimum point of Lemma~\ref{lm:global}. Define a continuous vector of comparison scores on pure actions $b$ by the following rules.
+\begin{itemize}
+\item If $i\in I$, use $J_i(b)+d\,p(b,x_{-i})$.
+\item Otherwise use $tJ_i(b)$ when $p(b,x_{-i})\le t^{1/4}$ and $H_i(b)$ when $p(b,x_{-i})\ge2t^{1/4}$. On the interval between, take the convex combination with weight on $H_i$ varying linearly from zero to one.
+\end{itemize}
+These comparisons converge uniformly to $H_i$ as $\lambda\downarrow0$. For $i\in I$ we used $V_i+d p=H_i$ since $m_i$ is constant in $L$. In the interpolated region $|H_i|\le2t^{1/4}$. For each $\lambda$ choose a profile $x^\lambda$ where at every state each player's support maximizes that player's comparisons. This is an application of Kakutani's fixed point theorem on the product of all mixed action simplices. At each candidate the product of distributions supported on the maximizing sets has nonempty compact convex values and closed graph by continuity. The comparisons are evaluated at the candidate, including the chosen discounts and weights.
+
+Take a convergent subsequence $x^\lambda\to x$. By uniform convergence, each $x_s$ is an equilibrium of the one-step game with live credit $u$. By Section~\ref{sec:exits} it is safe and feasible there. We prove the following properties of this selection.
+
+\begin{proposition}\label{prop:select}
+All unilateral exits from $L$ at $x_s$ give their exiting player strictly less than $u_i$. At any state $s$, suppose player $i$ satisfies
+\begin{equation}\label{eq:eligible}
+ \max_b V_{si}(b,x_{s,-i})=0,\qquad
+ V_{si}(b,x_{s,-i})<0\ \text{if}\ p_s(b,x_{s,-i})>0 .
+\end{equation}
+Then
+\begin{align}
+ V_{si}(x_s)&=0,\qquad
+ V_{si}(b_j,x_{s,-j})\ge0\quad (j\ne i,\ b_j\in A_j),\label{eq:guard}\\
+ D_{si}^{\lambda_i^B}(x^\lambda_s)&+
+            \one_{\{i\in I\}}\, d\,p_s(x^\lambda_s)\ \ge0
+                \qquad\text{eventually along the subsequence.}\label{eq:Dsel}
+\end{align}
+In \eqref{eq:Dsel} the class $B$ contains $s$ and the parameter uses the candidate $x^\lambda$.
+\end{proposition}
+\begin{proof}
+Fix $s$. Every $i\in I$ satisfies \eqref{eq:eligible}, since any positive-rate action pays conditionally at most $u_i=m_i^*-d$ and all actions of zero rate have $V_i=0$. For such $i$, \eqref{eq:Dsel} follows from Lemma~\ref{lm:guard} with $B(z_i)=d\,p(z_i,x^\lambda_{-i})$ in that lemma.
+
+First $P_\lambda=p(x^\lambda_s)=O(\Delta)$. Otherwise pass to a subsequence with $P_\lambda/\Delta\to\infty$ and convergent conditional absorption rewards. For every $i\in I$ we have $H_i(x^\lambda_s)\ge-\Delta$ by \eqref{eq:Dsel}. Thus the limit $R$ of $g(x^\lambda_s)/P_\lambda$ satisfies $R_i\ge u_i$ on $I$. It is a combination of binding or joint exit rewards by Section~\ref{sec:expand}. By Lemma~\ref{lm:dir} we have $\omega\cdot(R-u)<0$. But the lower coordinates with nonzero gradient are in $I$, and on the upper coordinates with negative gradient $R_i\le 1-2r<u_i$. This gives the opposite weak inequality.
+
+For $i\in I$, $D_i^\alpha(x^\lambda_s)+dP_\lambda=O(\Delta)$, so Lemma~\ref{lm:guard} and $\Delta=o(t)$ imply $h_i\to0$. We need a slightly more precise rate. Here $T_i=t$ and $\Delta=t^2$. The same bound implies $h_i\le2\sqrt t$ for all large indices, because otherwise $t h_i/2> t^{3/2}$ would be too large. This proves \eqref{eq:guard} at the limit for $i\in I$.
+
+There can be no binding exit at $x_s$ from $L$. Its reward $R$ would meet $R_i\ge u_i$ for all $i\in I$, by binding for the exiting player if in $I$, and by \eqref{eq:guard} and constancy of $m_i$ for the others in $I$. This again contradicts the gradient inequality. In particular every action with positive limiting absorption rate is eventually unsupported, by uniform convergence of the comparison vectors and strictness.
+
+Now take $i\notin I$. For any action $b$ of zero limiting rate we claim
+\[
+                       p(b,x^\lambda_{s,-i})=O(\sqrt t).
+\]
+If not, pass to a subsequence with this rate divided by $\sqrt t$ tending to infinity. It then dominates $P_\lambda$. By the forced-action expansion of Section~\ref{sec:expand}, a limit of its conditional reward is a combination of joint exit rewards. For every $j\in I$ we have $V_{sj}(b,x^\lambda_{s,-i})\ge-2\sqrt t$, by the bound on $h_j$ and $j\ne i$. Thus that limit pays at least $m_j^*$ to each $j\in I$, again contradicting Lemma~\ref{lm:dir}.
+
+Consequently for every action of zero limiting rate the comparison is eventually $tJ_i(b)$. Suppose \eqref{eq:eligible} holds. Then $T_i\to0$, so $J_i$ converges to the comparison by $V_i$ at the limit and its maximum is eventually attained only among these zero limiting rate actions. All supported actions also have zero limiting rate. Thus they maximize $J_i$ over \emph{all} actions, and Lemma~\ref{lm:guard} yields \eqref{eq:Dsel}. This alone gives $V_{si}(x_s)=0$ by \eqref{eq:eligible}. Finally,
+\[
+       D_i^\alpha(x^\lambda_s)\le\Delta+\max_b V_i(b,x^\lambda_{s,-i})
+                        \le 2T_i^2.
+\]
+By the second part of Lemma~\ref{lm:guard} we have $h_i\le2\sqrt{T_i}$ eventually. This gives the remaining inequalities in \eqref{eq:guard}.
+\end{proof}

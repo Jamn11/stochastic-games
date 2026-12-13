@@ -1,0 +1,58 @@
+\section{What is retained as a sublevel grows}\label{sec:track}
+
+We now give the continuation argument. All sublevels at a state $s$ are relative to its smaller box $C_s$. A component always means a connected component. We use the following elementary facts.
+\begin{enumerate}
+\item Every component of the relatively open sublevel $\{W_s<a\}$ is relatively open and path connected. Its minimum is attained, since its relative boundary has value $a$ by local path connectivity and continuity. It is unique by the genericity convention, since a local minimum is stationary on its face. There are only finitely many components, by finiteness of the face stationary points.
+\item At a point $p$ of value $a$ where a feasible direction of strictly negative derivative exists, all sufficiently close points of the open sublevel belong to one component. In fact take a direction pointing strictly inward at all binding coordinates, perturbing the given direction a little. Throughout a small ball that directional derivative is strictly negative. For points close enough to $p$ at level below $a$, a short segment along this direction stays in the box and below $a$, and reaches a small convex ball inside the open sublevel around a common translated point. This connects the points. Consequently a meeting of distinct component closures requires constrained stationarity.
+\item The closed sublevel is a union of the finitely many component closures and possibly isolated local minima of level $a$. Indeed every point not approached from below is a local minimum, isolated in that closed sublevel by genericity. Consequently a component closure meeting no other closure is a compact part separated from the rest of the closed sublevel. For slightly higher levels the component containing it stays in any prescribed relative neighborhood of it, by compactness and separation. The same holds for a union of closures meeting one another but no others.
+\end{enumerate}
+All stationary points here and in what follows are for the smooth functions, with the box boundaries treated as specified in Section~\ref{sec:cost}.
+
+\subsection{Data for the assertion}
+
+We distinguish an initial use of the argument and recursive uses. In each use we are given a nonempty union $H$ of classes in $\mathcal P$, a payoff $u^0$ of cost $w_0$ at every $s\in H$, and an end level $A>w_0$. For $s\in H$ let $\UC_s(a)$ be the component containing $u^0$ in $\{W_s<a\}$, $w_0<a\le A$. Require that $u^0$ be the minimum of $\UC_s(A)$ for every $s\in H$. Thus it is also the minimum throughout these levels. For $t\notin H$ in $L$ specify a reference point in $\operatorname{int}C_t$ of cost strictly below $w_0$. Write $\UC_t(a)$ for the component containing that point. We refer to $u^0$ as the reference point also at states of $H$.
+
+At ordinary states of $H$ start with lists of representatives in distinct components for staying in $H$. For recursive use these are obtained by local selection at $y=u^0$ with the indicated reference points as exterior prices. Use one in every component with nonzero index. For initial use take $H=L$, $u^0=u$ and the one global representative per ordinary state. At a marked state the fixed transition must stay in $H$. We require a nonempty list at every state. The initial application satisfies these requirements with any $A$ above the maximum of all the costs on the smaller boxes. At a recursive application the requirements will follow from a fixed point count.
+
+\paragraph{End levels for recursive uses.}
+In a recursive use we additionally have a point $p^*$ in $\overline{\UC_s(A)}$ at level $A$ for all $s\in H$. It is constrained stationary for each $W_s$ on $C_s$, and for each coordinate where $m_i$ varies on $H$ we have $p^*_i>\max_H m_i-d$. These conditions will ensure that no new lower face is first reached at the very end level. The initial end level above all costs has this last property as well.
+
+\subsection{Conditions at a given level}
+
+We retain a nonempty $D\subset H$ and all the original labels at every state of $D$. Each ordinary label retains a representative that is one of the selected profiles, possibly from a recursive use, in its original component for staying in $H$. It stays in $D$. Keep a record of its selection, including the original domain of that selection and its sequence of approximating products. The domain of that selection must contain the current $D$. It need not contain the whole $H$ after a replacement. Write
+\[
+     b_i^D=\max_{t\in D}m_i(t)-d.
+\]
+A coordinate is \emph{varying} if $m_i$ varies on $D$. At a level $a$ under consideration we maintain the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $D$ is a union of classes of $\mathcal P$, all marked transitions at its states stay in $D$, and $\mathcal G_D$ is strongly connected. The components $\UC_s(a)$ are the same subset of payoff space for all $s\in D$. Denote it by $\UC$.
+\item The costs coincide on a neighborhood of $\overline{\UC}$. Write $\ell_i=\min_{y\in\overline{\UC}} y_i$. We have $\ell_i>b_i^D$ for each varying coordinate. Call $i$ low if $\ell_i=b_i^D$. For such $i$, let $f_i$ be the minimum of $W$ on $\overline{\UC}\cap\{y_i=b_i^D\}$ and $y(i)$ the point attaining it. At levels where we state these conditions we have $f_i<a$. The minimizer is unique. It belongs to $\UC$, so it is stationary on its face with the $i$th coordinate fixed. The partials in the other coordinates are zero on free coordinates, nonnegative at lower bounds and nonpositive at upper bounds. These assertions follow from the minimum on the face and the genericity convention.
+\item For each ordinary label at $s$ and each $i$ there is a list of prices $z_t\in \UC_t(a)$ for $t\in L\setminus D$. Use that list for every unilateral exit of $i$. The following requirements apply with these prices.
+\begin{itemize}
+\item If $i$ is not low, the prices are interior to their boxes and $R_e^i<\ell_i$ for every such exit.
+\item If $i$ is low, $W_t(z_t)\le f_i$. The prices may be on the boundary. Every unilateral exit of $i$ has $R_e^i\le b_i^D$. Equality is allowed only if it leads to no true terminal and \emph{all} its outside destinations have $z_t=y(i)$ and $W_t(z_t)=f_i$.
+\end{itemize}
+We include prices even at destinations of zero probability. The reference points always provide prices of cost at most $f_i$ if needed for unused entries.
+\item For every low player $i$ and every representative $x$ at $s$, the following inequalities hold:
+\begin{equation}\label{eq:lowguard}
+  \max_b V_{si}(b,x_{-i})=0,\quad
+  V_{si}(x)=0,\quad
+  V_{si}(b_j,x_{-j})\ge0\quad(j\ne i,\ b_j\in A_j).
+\end{equation}
+\end{enumerate}
+
+Condition (iii) implies feasibility on $\overline{\UC}$ and hence the common-cost part of (ii) by \eqref{eq:cap} and Section~\ref{sec:comm}. For a low player the own-action inequalities $V_{si}\le0$ follow already from (iii) by \eqref{eq:pricegap}, since each outside live price is at least $m_i(t)-d$, and the internal $m_i$ is constant. The other inequalities in \eqref{eq:lowguard} imply that at any rival exit the conditional reward to $i$ is at least $b_i^D$, using \emph{any} prices in the respective smaller boxes. Indeed the same comparison with $m$ now gives that lower bound on the expected reward when internal continuations are $b_i^D$ in that coordinate. This is why we can use different lists for different exiting players.
+
+We will also keep the following condition after we have passed at least one meeting with another component in the current use of the assertion.
+\begin{enumerate}[label=\textup{(v)}]
+\item Every retained ordinary component for staying in $D$ is rectangular with at most one controller, and its pure profiles have deterministic successors. When the controller $i$ exists and is not low, (iii) and (iv) hold with the same prices for \emph{every} mixture of the controller in that component.
+\end{enumerate}
+In (v) one can equivalently take the finite lists of pure choices for the extra requirements. All other players have unique inside actions. The controller's own exit inequalities do not depend on the mixture. For other players the inequalities after clearing denominators are linear in this mixture, and the equality condition on destinations is preserved by mixing. In particular all strict inequalities in these conditions have a positive margin for fixed data and fixed level.
+
+\begin{theorem}[Continuation through sublevels]\label{thm:track}
+For the data and selections above, at the end level $A$ there is a nonempty retained set $D$ satisfying (i)--(iv), and (v) if a meeting was passed. Representatives can be chosen by the continuation procedure proved below.
+\end{theorem}
+
+A coordinate that becomes low stays low through a restriction that keeps the same component, since it is constant on the old domain. It also stays low through a merger that retains the old component as a subset of the enlarged one. The value of $f_i$ can decrease at a merger.
+
+The proof is given in the next three sections. The additional information about which local selections supply the final representatives will be used for live payoffs.

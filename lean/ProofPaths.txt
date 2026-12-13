@@ -1,0 +1,28 @@
+233 project modules
+31 direct mathlib imports
+General proof 205 project modules
+Quitting proof 21 project modules
+Shared modules
+  FixedPointTheorems.apply_cubical_sperner
+  FixedPointTheorems.cubical_sperner
+  FixedPointTheorems.cubical_sperner_prep
+  GameTheory.Continuation
+  GameTheory.Descent
+  GameTheory.Finite
+  GameTheory.Game
+  GameTheory.Identification
+  GameTheory.Imports
+  GameTheory.Law
+  GameTheory.Nash
+Modules unique to the quitting proof
+  GameTheory.Absorbing.Cost
+  GameTheory.Absorbing.Cutoff
+  GameTheory.Absorbing.Model
+  GameTheory.Absorbing.OneStage
+  GameTheory.Absorbing.Pulse
+  GameTheory.Absorbing.Punishment
+  GameTheory.Absorbing.Realization
+  GameTheory.Absorbing.Stationary
+  GameTheory.Absorbing.Zero
+  GameTheory.Quitting
+Both import paths and the replay target lists passed the checks.

@@ -1,0 +1,49 @@
+\section{Implementation by finite blocks}\label{sec:blocks}
+A block starts at $o$. It may absorb, call the next block at $o$, or switch to a specified fallback forever. Fallback means playing a safe stationary profile and is part of the strategies. Under honest play it gives zero. A block finishes in finitely many stages almost surely under all unilateral deviations, counting a switch to fallback as finishing. Waiting times to reach specified states may be unbounded. A call means continuing play at a public history with fresh randomizations.
+
+A proposed step has input $y\in[0,1]^N$ (the value on calling the next block), output $v\in[0,1]^N$ (the value at the start), and mass $h\in(0,1]$. Write $P$ for the probability of a call and $U$ for the expected terminal reward with $y$ substituted on a call, including actual play after fallback. For a deviation by $i$, use $P'$ and $U'_i$. For a fixed allowance $a\ge0$, the estimates we need for every $\de>0$ are
+\begin{align}
+ |P-(1-h)|&\le\de,\qquad \norm{U-v}\le\de, \label{eq:honest}\\
+ U'_i&\le v_i+\de+a(1-P').\label{eq:deviation}
+\end{align}
+The factor $1-P'$ charges the allowance only once along a play.
+
+\paragraph{Waiting.}
+When a block at $x\in X$ needs to go to a specified live state, it can play $x$ until reaching it. An action outside the prescribed support triggers fallback $x$ if the move did not absorb. For honest play this has no effect. Against a deviator, such an action together with the fallback has conditional expected reward at most $\rho_i(x)$ by the first threshold fact. If the promised value during the wait is at least $\rho_i(x)-a$, any excess costs at most $a$ times the probability of that interruption (including absorption on the interrupting move). This interruption precludes a call. We use this convention for going to an experiment, returning to repeat it, and returning to $o$. The hitting property proves finiteness even under deviations.
+
+\begin{lemma}[One exit]\label{lm:exit}
+Take an exit $e=(s,J,a_J)$ at $x$. Write $R=R_e(x)$ and $v=(1-h)y+hR$. Suppose $v,y\ge\rho(x)-a\mathbf 1$. If $J=\{j\}$ require $y_j=R_j$. Then \eqref{eq:honest}--\eqref{eq:deviation} hold with allowance $a$.
+\end{lemma}
+\begin{proof}
+Let $m=|J|$, $p_*=p_s(a_J,x_{s,-J})$, and $0<\beta<1$. Run $T$ trials at $s$, with the waiting convention between them. On a trial each member of $J$ independently substitutes $a_j$ with probability $\beta$ for the prescribed draw from $x_{sj}$. Others play $x_s$. Denote this product by $z$. By minimality, the absorption probability is $\ell=p_*\beta^m$ with reward $R$ conditional on absorption. Choose $T$ so $h_T=1-(1-\ell)^T$ tends to $h$ and $T\beta^m$ stays bounded when $h<1$, for example by rounding $\log(1-h)/\log(1-\ell)$ up. For $h=1$ it suffices to first replace $h$ by a number strictly below and arbitrarily close to one. This changes the start value and the call probability by arbitrarily little and preserves the lower bounds by convexity.
+
+For $1\le t\le T+1$, define the values before trial $t$ without tests by
+\[
+ w_t=(1-\ell)^{T-t+1}y+\big(1-(1-\ell)^{T-t+1}\big)R.
+\]
+All are at least $\rho(x)-(a+|h_T-h|)\mathbf 1$. After trial $T$ return to $o$ to call the next block. For each $i$ and $b_i\in\supp z_i$ keep the score
+\[
+ D_{it}(b_i)=g_s^i(b_i,z_{-i})+(1-p_s(b_i,z_{-i}))w_{t+1}^i-w_t^i.
+\]
+It has mean zero under $z_i$. If $i\notin J$ and uses a supported action, absorption requires all $m$ substitutions. For $i\in J$ using an original supported action absorption is impossible, and when using $a_i$ it requires the other $m-1$ substitutions. These statements follow from minimality by conditioning a supported coordinate in a zero-probability event. Consequently
+\[
+ |D_{it}|\le 2\beta^m\ \text{on original actions},\qquad
+ |D_{it}(a_i)|\le 2\beta^{m-1}\quad(i\in J).
+\]
+For $m=1$ the sole substituting player's scores are identically zero because $y_i=R_i$.
+
+Switch to fallback $x$ on survival of any trial with an unsupported action or with some cumulative score strictly above a chosen $b>0$. Under honest play one can pre-sample the $T$ independent trial profiles even if trials are never reached. The sum of expected squared scores for each player is at most
+\[
+ 4T\beta^{2m}+4T\beta^{2m-1}\mathbf 1_{\{m\ge2\}}=o(1).
+\]
+The chance of crossing $b$ is bounded by this quantity divided by $b^2$. Indeed, stop the centered sum on its first crossing or at $T$, expand the square using the conditional zero means, and bound its second moment by the displayed sum. A union bound gives a vanishing chance of any honest alarm. Without alarms the estimates for honest play hold with $h_T$ in place of $h$, so \eqref{eq:honest} follows.
+
+For any deviation, use $w_t$ as the value during the wait before trial $t$. On a supported trial the conditional expected change, crediting $w_{t+1}$ on survival before applying tests, equals the deviator's score given the action chosen. The sum of these realized scores through the last supported trial is bounded above pathwise by $b+\max_{i,t,b_i}|D_{it}(b_i)|$, which is $b+o(1)$. Indeed after a crossing play cannot reach a further trial. Switching on an alarm after a supported trial replaces $w_{t+1}^i$ by at most $\rho_i(x)$ and costs at most $a+|h_T-h|$ on this event. On an unsupported trial action the expected reward including fallback on survival is at most $\rho_i(x)+m\beta$, by coupling the rivals to $x_{s,-i}$ and counting any substitution as an error of at most one. No score is used on that last trial. A waiting interruption has the bound given above. These alternatives are disjoint and all preclude a call.
+
+Taking expectations and summing changes of value therefore bounds $U'_i$ by
+\[
+ w_1^i+b+o(1)+(a+|h_T-h|+m\beta)(1-P').
+\]
+This summation uses only the finitely many trials and waits, treating a wait as one transition with the stated conditional bound. Choose $b$ small, then $\beta$ sufficiently small. This proves \eqref{eq:deviation} and the claim.
+\end{proof}
+

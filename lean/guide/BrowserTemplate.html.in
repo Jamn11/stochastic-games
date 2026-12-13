@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Uniform equilibrium payoffs · Lean source</title>
+<style>
+:root{--ink:#152c41;--quiet:#4a6375;--accent:#00685e;--line:#d4e0e4;--soft:#e7f3f1;--muted:#f5f8f9;--paper:#fff;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--paper);margin:0}
+button,select,input{font:inherit;color:inherit}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce7603;outline-offset:2px}button,summary,select{cursor:pointer}code,.mono{font-family:var(--mono);font-size:.93em}
+header{background:#142d43;color:#f6fbff;padding:16px 26px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+header strong{font-size:19px;font-weight:630;letter-spacing:-.35px}header span{font-size:13px;color:#bedcde}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);max-width:1750px;margin:auto}
+aside{border-right:1px solid var(--line);padding:19px 16px 40px 20px;background:var(--muted);height:100vh;position:sticky;top:0;overflow-y:auto}
+aside h2,.label,aside label{display:block;font-size:11px;letter-spacing:.09em;font-weight:730;color:var(--quiet);text-transform:uppercase;margin:16px 0 6px}
+aside label:first-child{margin-top:0}input,select{width:100%;max-width:100%;padding:9px 10px;border:1px solid #9db2bd;border-radius:5px;background:white;font-size:14px}input{font-family:var(--mono);font-size:13px}
+aside a{padding:5px 7px;display:block;border-radius:4px;overflow-wrap:anywhere;color:var(--ink);font-size:13.5px}
+aside a.active{background:#d8ebe8;font-weight:650;color:#005c54}aside a:hover,.linklist a:hover{background:#e1efed}aside .small{padding:6px 0}
+main{min-width:0;padding:26px clamp(18px,3vw,50px) 48px}h1{font:600 clamp(20px,2.1vw,30px)/1.3 var(--mono);letter-spacing:-.8px;margin:5px 0 7px;overflow-wrap:anywhere}h2{font-size:17px;line-height:1.3;margin:15px 0 8px}h3{font-size:14px;margin:9px 0 5px}p{max-width:88ch;margin:7px 0 10px}
+.head{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}.badge{display:inline-block;color:var(--accent);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:11.5px}.small,.loc{font-size:13px;color:var(--quiet);overflow-wrap:anywhere}.loc{font-family:var(--mono)}
+button{border:1px solid #b4c7cd;border-radius:5px;background:var(--paper);padding:5px 10px;font-size:13px;color:var(--accent);font-weight:600}button:hover{background:var(--soft)}
+#intro{color:#324d5e;margin:10px 0 15px}#trace{font-size:13.5px;padding:11px 14px;background:var(--soft);margin:13px 0;border-radius:4px;overflow-wrap:anywhere}#trace summary{font-weight:600;color:var(--accent)}
+#trace ol{padding:0 0 0 25px;margin:9px 0 0}#trace ol li{padding:1px 0;font:13px/1.55 var(--mono)}
+.toolbar{margin:22px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap}
+.toolbar h2{margin:0}#codebox{display:block;overflow:auto;border:1px solid #d1dfe3;border-radius:6px;background:#f8fafb;max-height:56vh;tab-size:2;padding:9px 0;font:13.5px/1.62 var(--mono);scrollbar-color:#a8bec6 #eff4f5}
+#code{display:table;white-space:pre;min-width:100%}.row{display:table-row}.row.selected{background:#e5f1f0}.ln{display:table-cell;user-select:none;padding:0 12px 0 13px;text-align:right;color:#708696;border-right:1px solid var(--line);width:1%}.line{display:table-cell;padding:0 17px 0 13px}
+#blocks{margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:19px 24px}
+.linklist{margin:0;padding:0;list-style:none;max-height:250px;overflow:auto}
+.linklist a{display:block;padding:3px 5px;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
+.count{display:inline-block;font-variant-numeric:tabular-nums;font-weight:500;font-size:13px;color:var(--quiet);padding:0 5px}
+.links{min-width:0}.links h2{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-top:0}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:13px;font-size:13px;color:var(--quiet)}
+footer details{margin:10px 0}footer summary{font-weight:650;color:var(--ink)}footer pre{font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#results{max-height:55vh;overflow:auto}#results a{font:12.5px/1.35 var(--mono)}.tog{display:none}
+@media(max-width:810px){.grid{display:block}header{padding:12px 16px}header strong{font-size:16px}header span{display:none}aside{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:13px 16px}.tog{display:block;width:100%;text-align:left;margin-top:10px}#links:not(.expanded){display:none}aside label{margin-top:9px}main{padding:18px 15px}#codebox{max-height:62vh;font-size:12.5px}.ln{padding:0 8px}.line{padding-left:9px}}
+@media print{header,aside,button,footer{display:none}.grid,#blocks{display:block}#codebox,.linklist{max-height:none;overflow:visible}#code{white-space:pre-wrap}.line{overflow-wrap:anywhere}main{padding:0}}
+</style>
+</head>
+<body>
+<header><strong>Uniform equilibrium payoffs</strong><span>Lean 4.19.0 &nbsp; / &nbsp; Offline source browser</span></header>
+<div class="grid">
+<aside>
+<label for="root">Follow a proof</label>
+<select id="root"></select>
+<label for="search">Find a declaration</label>
+<input id="search" type="search" placeholder="Name or module" autocomplete="off" spellcheck="false">
+<div id="results" hidden></div>
+<button class="tog" id="toggle" aria-expanded="false" aria-controls="links">Show reading list</button>
+<nav id="links" aria-label="Recommended declarations"></nav>
+</aside>
+<main id="content">
+<noscript>This offline browser needs JavaScript. All proof sources and reports can also be read as plain text in the ZIP.</noscript>
+<div class="head"><div class="badge" id="kind"></div><button id="copy" type="button">Copy name</button></div>
+<h1 id="name"></h1>
+<div id="loc" class="loc"></div>
+<p id="intro"></p>
+<div id="trace"></div>
+<div class="toolbar"><h2>Source in Lean</h2><button id="full" type="button">Show full module</button></div>
+<div id="codebox" tabindex="0" role="region" aria-label="Lean source"><div id="code"></div></div>
+<div id="blocks"></div>
+<footer>
+<details id="about"><summary>How to read these links</summary>
+<p>This file contains all <span id="modules"></span> project modules. The index covers <span id="total"></span> safe, nonpartial project declarations. Lean provides the source line ranges. Some generated constants have no range, so selecting one shows the containing module.</p>
+<p>Every step in a displayed theorem path is a reference to a theorem in the preceding proof term. These are shortest paths by number of references. A syntactic reference need not be indispensable. An absent path can mean the route uses a definition. The separate type and value lists below the source include all project constants referenced in that field. External Lean and mathlib declarations are outside this index.</p>
+<p>The browser is a reading aid. The archive contains the build, kernel replay and external checker reports. Run <code>python3 browse.py --verify</code> in the compiled project to match this file against the sources and compiled references.</p>
+</details>
+<details><summary>Attribution and license of the cube fixed point proof</summary><p>Adapted from harfe’s fixed-point-theorems-lean4, revision 11a9f041246d28374edae384241757f9a0cbd5e4. The three modules in FixedPointTheorems use the following license.</p><pre id="license"></pre></details>
+</footer>
+</main>
+</div>
+<script id="data" type="application/json">@@DATABASE@@</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {nodes, src, roots, license} = JSON.parse($('data').textContent);
+const all = Object.keys(nodes);
+const has = n => Object.prototype.hasOwnProperty.call(nodes,n);
+const titles = ['General existence','One live state','Quitting games','Finite data','Cyclic solution','Failure of stationarity'];
+const notes = {
+  'PublicGame.uniform':'One payoff vector is chosen for the game. Each positive tolerance admits a profile and a positive threshold, both uniform in the horizon, starting state, player and unilateral behavior strategy.',
+  'PublicGame.existence':'The proof packages the reward and transition arrays as a game. It applies the general theorem and uses the equivalence for the very same target.',
+  'PublicGame.UniformPayoff':'The deviation replaces one player’s behavior at every public history. All the other players keep their rules.',
+  'PublicGame.Rule':'At decision time the rule takes a chronological list of earlier states and joint moves, then the current state and a candidate action.',
+  'PublicGame.Allowed':'The probabilities must be legal even at histories reached with probability zero.',
+  'PublicGame.weight':'The product includes each player’s conditional action probability and the draw of the next state. Inspect past and current for the information available at the decision time.',
+  'PublicGame.average':'This expression sums over all length-k trajectories, with the final successor state included.',
+  'PublicGame.same_payoff':'For each fixed game and target the finite sum and recursive formulations give equivalent equilibrium conditions. Both directions allow arbitrary behavior deviations.',
+  'PublicGame.reply_value':'Replacing a single rule and taking the expected average gives the same answer in the two models at every horizon.',
+  'SG.Game.uniform':'The nonempty-player case passes the proved crossing theorem into the reduction. Both references appear in the proof term below.',
+  'SG.Game.crossing':'This is the argument across a meeting of two sublevel components. It discharges the premise in the reduction to continuation.',
+  'SG.Game.uniform_of_crossing':'This intermediate result is conditional. SG.Game.crossing supplies its premise in SG.Game.uniform.',
+  'PublicGame.OneLive.uniform':'The array p specifies unconditional probabilities of entry into permanent states. Exactly one pure profile has zero total probability of absorption. The target equals R at every permanent state.',
+  'PublicGame.Quitting.immediate':'The quitting move itself pays the reward associated with its set of quitters. The short proof allows arbitrary real rewards and any nonempty finite player set.',
+  'PublicGame.Quitting.uniform':'The decision-stage reward can be specified independently of the permanent reward.',
+  'SG.Absorbing.uniform_single_safe':'The short existence proof uses exactly one pure profile that remains live with probability one. It permits a positive probability of survival for every other pure profile.',
+  'SG.Game.finite_alternative':'For normalized rewards and a designated terminal set, the proof gives either a live communicating set with finite lists or bounded plans with an exact finite best-response test.',
+  'SG.FTV.payoff':'This three-player example uses a rotating schedule. Its live target from the first phase is (1, 2, 1).',
+  'SG.FTV.no_stationary_payoff':'The stationary obstruction applies to every target for the displayed three-player game. It suffices that play be constant on the possible live histories.'
+};
+const reading = [
+ ['Game and payoff',[
+ ['PublicGame.uniform','The general theorem'],['PublicGame.Rule','Behavior rules'],['PublicGame.Allowed','Legal probabilities'],['PublicGame.weight','Trajectory weights'],['PublicGame.average','Expected average'],['PublicGame.UniformPayoff','Equilibrium conditions'],['PublicGame.same_payoff','Equivalence for each target'],['PublicGame.reply_value','All unilateral deviations']]],
+ ['General proof',[
+ ['SG.Game.uniform','Existence by reduction'],['SG.Game.uniform_of_crossing','The conditional step'],['SG.Game.crossing','Discharging the premise'],['SG.Game.Return.merge','Resuming after a meeting'],['SG.Embedding.index_moving','Fixed point count'],['SG.Game.finite_alternative','The finite-data alternative'],['SG.Plan.best_iff','Testing deviations']]],
+ ['Short proof',[
+ ['PublicGame.OneLive.uniform','One live state'],['PublicGame.Quitting.immediate','Quitting on the current move'],['SG.Absorbing.uniform_single_safe','Unique safe profile'],['SG.Arena.normalized','The two cases'],['SG.Arena.zero_cost','Ruling out positive cost'],['SG.DescentData.impossible','Continuation and descent'],['SG.Arena.implement','Implementing a plan']]],
+ ['Three-player example',[
+ ['SG.FTV.table','Reward table'],['SG.FTV.cyclic','Payoff bounds'],['SG.FTV.payoff','Cyclic solution'],['SG.FTV.no_stationary_payoff','Stationary obstruction']]]
+];
+const flat = new Map(reading.flatMap(x=>x[1]));
+const incoming = new Map(all.map(n=>[n,[]]));
+for(const n of all) for(const r of nodes[n][4]) incoming.get(r).push(n);
+let active='', base='', parents=new Map(), expanded=false;
+function make(tag,txt,cls){
+ const el=document.createElement(tag);
+ if(txt!==undefined) el.textContent=txt;
+ if(cls) el.className=cls;
+ return el;
+}
+function url(n,b=base){return '#'+roots.indexOf(b)+'/'+encodeURIComponent(n)}
+function anchor(n,title=n,b=base){
+ if(!has(n)) throw new Error('Missing declaration '+n);
+ const a=make('a',title); a.href=url(n,b); a.title=n;
+ if(n===active){a.className='active';a.setAttribute('aria-current','page')}
+ return a;
+}
+function proofTree(start){
+ const parent=new Map([[start,null]]), queue=[start];
+ for(let i=0;i<queue.length;i++){
+  const n=queue[i];
+  for(const m of nodes[n][4]){
+   if(nodes[m][1]==='theorem'&&!parent.has(m)){parent.set(m,n);queue.push(m)}
+  }
+ }
+ return parent;
+}
+function renderMenu(){
+ $('links').replaceChildren();
+ for(const [group,items] of reading){
+  $('links').append(make('h2',group));
+  for(const [n,label] of items){
+   const which=roots.includes(n)?n:group==='Short proof'?roots[2]:group==='Three-player example'?roots[4]:
+    n==='SG.Plan.best_iff'?roots[3]:group==='Game and payoff'&&parents.has(n)?base:roots[0];
+   $('links').append(anchor(n,label,which));
+  }
+ }
+}
+function find(){
+ const q=$('search').value.trim().toLowerCase(), box=$('results');
+ box.replaceChildren(); box.hidden=!q; $('links').hidden=!!q; $('toggle').hidden=!!q;
+ if(!q)return;
+ const tokens=q.split(/\s+/);
+ const hits=all.filter(n=>{const s=(n+' '+nodes[n][0]).toLowerCase();return tokens.every(t=>s.includes(t))});
+ function rank(n){let l=n.toLowerCase();return (l===q?100:l.endsWith('.'+q)?60:l.includes(q)?25:0)+(parents.has(n)?5:0)+(nodes[n][2]?4:0)+(flat.has(n)?2:0)}
+ hits.sort((a,b)=>rank(b)-rank(a)||a.length-b.length);
+ box.append(make('div',hits.length+' results'+(hits.length>120?' · first 120 shown':''),'small'));
+ for(const n of hits.slice(0,120))box.append(anchor(n));
+}
+function renderTrace(){
+ const el=$('trace'); el.replaceChildren();
+ if(base===active){el.append(make('strong',titles[roots.indexOf(base)]+' · '),document.createTextNode('Follow the references below the source. The proof reaches '+parents.size.toLocaleString('en-US')+' project theorems, including itself and generated helpers.'));return}
+ if(!parents.has(active)){
+  el.textContent='Viewing '+nodes[active][1]+' outside the theorem-only path from '+base+'. Those paths follow theorem references in proof terms. Definitions and type references are listed separately.';
+  return;
+ }
+ const path=[];
+ for(let n=active;n;n=parents.get(n))path.unshift(n);
+ const box=make('details'); box.open=path.length<=6;
+ box.append(make('summary','Theorem references from '+base+' · '+(path.length-1)+' step'+(path.length===2?'':'s')));
+ const ol=make('ol');
+ for(const n of path){const li=make('li');li.append(anchor(n));ol.append(li)}
+ box.append(ol);el.append(box);
+}
+function renderSource(){
+ const [m,k,a,b]=nodes[active], entire=expanded||!a;
+ const lines=src[m].split('\n');
+ if(lines[lines.length-1]==='')lines.pop();
+ const box=$('codebox'), code=$('code');
+ $('full').hidden=!a; $('full').textContent=expanded?'Show declaration':'Show full module';
+ $('loc').textContent=m.replaceAll('.','/')+'.lean'+(a?'  ·  '+a+(b===a?'':'–'+b):'  ·  No separate source range');
+ code.replaceChildren();
+ let start;
+ for(let j=entire?1:a;j<=(entire?lines.length:b);j++){
+  const row=make('div',undefined,'row'+(entire&&j>=a&&j<=b?' selected':''));
+  const num=make('span',j,'ln');num.setAttribute('aria-hidden','true');
+  row.append(num,make('span',lines[j-1],'line'));code.append(row);
+  if(j===a)start=row;
+ }
+ box.scrollLeft=0;
+ box.scrollTop=expanded&&start?start.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-64:0;
+}
+function group(caption,names){
+ if(!names.length)return;
+ const section=make('section',undefined,'links');
+ const heading=make('h2',caption);heading.append(make('span',names.length,'count'));
+ const ul=make('ul',undefined,'linklist');
+ for(const n of names){const li=make('li');li.append(anchor(n));ul.append(li)}
+ section.append(heading,ul);$('blocks').append(section);
+}
+function renderRefs(){
+ const [m,k,a,b,v,t]=nodes[active];
+ $('blocks').replaceChildren();
+ group(k==='theorem'?'Theorems in this proof':'Theorems in the value',v.filter(n=>nodes[n][1]==='theorem'));
+ group('Other constants in the value',v.filter(n=>nodes[n][1]!=='theorem'));
+ group('Constants in the type',t);
+ group('Values that reference this declaration',incoming.get(active));
+ group('Source ranges in this module',all.filter(n=>nodes[n][0]===m&&nodes[n][2]&&n!==active).sort((x,y)=>nodes[x][2]-nodes[y][2]));
+}
+function collapseMenu(){
+ $('links').classList.remove('expanded');$('toggle').setAttribute('aria-expanded','false');$('toggle').textContent='Show reading list';
+}
+function go(){
+ let [i,n]=location.hash.slice(1).split('/');
+ try{n=decodeURIComponent(n||'')}catch{n=''}
+ const b=roots[Number(i)]||roots[0];
+ if(b!==base){base=b;parents=proofTree(b)}
+ active=has(n)?n:b; expanded=false;
+ $('root').value=base;$('name').textContent=active;$('kind').textContent='Lean 4.19.0  /  '+nodes[active][1];
+ $('intro').textContent=Object.hasOwn(notes,active)?notes[active]:'';
+ $('intro').hidden=!$('intro').textContent;
+ $('copy').textContent='Copy name'; $('search').value='';
+ document.title=active+' · Uniform equilibrium payoffs';
+ renderMenu();find();collapseMenu();renderTrace();renderSource();renderRefs();
+ window.scrollTo(0,0);
+}
+for(const [i,n] of roots.entries())$('root').add(new Option(titles[i],n));
+$('license').textContent=license;$('modules').textContent=Object.keys(src).length;
+$('total').textContent=all.length.toLocaleString('en-US');
+$('root').onchange=e=>{location.hash=url(e.target.value,e.target.value)};
+$('search').oninput=find;
+$('search').onkeydown=e=>{if(e.key==='Enter')$('results').querySelector('a')?.click();if(e.key==='Escape'){$('search').value='';find()}};
+$('full').onclick=()=>{expanded=!expanded;renderSource()};
+$('toggle').onclick=()=>{if($('links').classList.contains('expanded'))collapseMenu();else{$('links').classList.add('expanded');$('toggle').textContent='Hide reading list';$('toggle').setAttribute('aria-expanded','true')}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(active);$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('name'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Name selected'}};
+window.addEventListener('hashchange',go);go();
+</script>
+</body>
+</html>

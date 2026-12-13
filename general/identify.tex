@@ -1,0 +1,16 @@
+\subsection{Assigning responsibility for rare events}
+We will use the following finite form of deviator identification, following Alon et al.~\cite{AGHSS}. We include a proof to specify precisely what is uniform.
+
+\begin{lemma}[Identification on a finite tree]\label{lm:identify}
+On a finite public game tree with prescribed independent play, let $E$ be an event of terminal histories of probability at most $\delta$. There is a deterministic assignment of a player to every history in $E$ such that, under any unilateral behavior deviation by $i$, the probability of $E$ with a player other than $i$ assigned is at most $2\binom{|N|}{2}\sqrt\delta$.
+\end{lemma}
+\begin{proof}
+Consider a finite zero-sum game. An adversary chooses a player and a pure deviation. The statistician assigns players to histories, losing one on a misassignment in $E$ and zero otherwise. Against a mixed adversary let $\pi_i$ be the probability of player $i$ and $P_i$ the law given $i$ (arbitrary when $\pi_i=0$). The conditional mixture of deviations can be implemented by behavior, using the conditional proportions of pure plans consistent with one's own past actions. Indeed all other factors in a history probability are common to the consistent plans. Write $P$ for the original law and $P_{ij}$ for the law using both such behavior deviations. For every history $w$ at a leaf, the path products give
+$P_i(w)P_j(w)=P(w)P_{ij}(w)$, including at zeros. The statistician can choose a largest $\pi_iP_i(w)$ at each leaf. The loss is bounded by the sum of all pairwise minima, hence by
+\[
+ \sum_{i<j}\sum_{w\in E}\sqrt{P(w)P_{ij}(w)}
+ \ \le\ \binom{|N|}{2}\sqrt{\delta}
+\]
+by Cauchy--Schwarz. Finite minimax gives one randomized assignment with that bound against every deviation. At each leaf choose a player of largest assignment probability. If this is wrong, the probability of error there under the randomized assignment is at least $1/2$. This proves the bound including mixtures of pure plans and thus all behavior deviations.
+\end{proof}
+

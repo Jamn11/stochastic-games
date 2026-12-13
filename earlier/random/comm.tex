@@ -1,0 +1,57 @@
+\section{Communication and convexity}\label{sec:comm}
+
+Keep the selected profiles $x_s$. We study nonempty sets $D\subset L$ which are unions of classes of $\mathcal P$ and for which each $x_s$, $s\in D$, stays in $D$.
+
+\paragraph{A graph on $D$.}
+Include all arrows between states of the same class of $\mathcal P$. At each $s\in D$ take any nonempty subsets $A_i'\subset A_i$ containing $\supp x_{si}$, with all profiles in $\prod_i A_i'$ staying in $D$. Include an arrow to every possible successor under any profile in this product. This includes transitions with any one individually admissible change as well as simultaneous changes when the entire product stays in $D$. We call this graph $\mathcal G_D$. In particular an arrow exists for each positive transition of $x_s$.
+
+A bottom component means a strongly connected component with no arrow to another component. Such a component always exists by considering the finite acyclic graph of components. If $D'$ is a bottom component of $\mathcal G_D$, it is a union of classes of $\mathcal P$ and $x_s$ stays in $D'$ for $s\in D'$. Moreover $\mathcal G_{D'}$ retains all arrows from vertices in $D'$, since every product providing an arrow from such a vertex could reach only $D'$. Thus $\mathcal G_{D'}$ is strongly connected.
+
+\begin{lemma}\label{lm:communication}
+Suppose $\mathcal G_D$ is strongly connected. At any $y\in C_D$ satisfying
+\begin{equation}\label{eq:weakcap}
+         m_i(s)+V_{si}(b,x_{s,-i})\le y_i+d
+                   \quad (s\in D,\ i\in N,\ b\in A_i)
+\end{equation}
+the $W_s$ for $s\in D$ are identical on a neighborhood. Their common Hessian at $y$ is bounded below by $\beta$ times the identity. In particular on any convex subset of $C_D$ satisfying \eqref{eq:weakcap} the common function is strictly convex.
+\end{lemma}
+\begin{proof}
+For each product giving arrows in $\mathcal G_D$ use a product with full support on its factors, arbitrarily close to $x_s$. For the within-class arrows use the finite lists of \eqref{eq:mcomm} with $\xi=\eta/8$. The resulting finite lists of products stay in $D$ and their transition graph is strongly connected. Indeed complete within-class arrows can be replaced by paths through the respective lists. By \eqref{eq:weakcap} and $y\in C_D$, we can take the lists so every unsupported action pays at most $y_i+\eta/2$ when credited at $m$ on survival.
+
+With any listed product and a common promise $z$ near $y$ at all successors, a one-step node from $s$ has output $z$ and zero scores. The same rule works for every common shift of size at most $l$, with room in the larger boxes and slack for unsupported actions. Thus directly from the $U$ inequalities, after smoothing and adding the common terms,
+\[
+                   W_s(z)\le\sum_{t\in D}Q_s(t\mid x')W_t(z)
+\]
+for each product $x'$ in the lists at $s$. Every successor of a state maximizing $W_s(z)$ in $D$ must also maximize it. Strong connectivity gives the local equality.
+
+There must be some $s\in D$ and a pure $a$ supported by $x_s$ with two or more possible successors. Otherwise choosing a supported pure profile at every state of $D$ gives a function from $D$ to $D$ and hence a directed cycle of deterministic transitions. Write $\theta=x_s(a)>0$, and take one successor $t_0$ with $0<\alpha=q(t_0\mid s,a)<1$. For a small vector $v$ let
+\[
+              y^+=y+(1-\alpha)v,\qquad y^-=y-\alpha v.
+\]
+Use $x_s$ for one step. On $a$ use credit $y^+$ for $t_0$ and $y^-$ for every other successor. Otherwise use $y$. Conditional on every honest pure action profile the expected credit is $y$, so all scores are zero. The unsupported bound follows from \eqref{eq:weakcap}, also after common shifts. For small $v$ all shifted promises are inside their larger boxes. Integrate the cost inequality, use the quadratic identity as in Lemma~\ref{lm:smooth}, and use local equality of the $W_t$, writing $W$ for this common function. We obtain
+\[
+ W(y)\le (1-\theta)W(y)+\theta\big(\alpha W(y^+)+(1-\alpha)W(y^-)\big)
+                    -\theta\,\tfrac\beta2\alpha(1-\alpha)|v|^2.
+\]
+Here the smaller boxes are unnecessary since the inequality at the shifted points is available directly. Subtract $(1-\theta)W(y)$, divide by $\theta$, and take the second-order expansion along arbitrary lines through $y$. This gives the Hessian bound. Integration on line segments gives strict convexity.
+\end{proof}
+
+\paragraph{Feasibility with prices.}
+For each $s\in D$ and each unilateral exit there, fix its own list of prices in $\operatorname{int} C_t$ for $t\notin D$, $t\in L$. When $D=L$ there are no prices. Write
+\[
+   b_i^D=\max_{s\in D}m_i(s)-d,\qquad
+   \rho_i^D=\max\big(\{R_e^i:e\text{ is a unilateral exit by }i
+                                       \text{ at some }s\in D\}\cup\{0\}\big).
+\]
+All these exits and their rewards use the selected $x_s$. Define the compact convex box
+\[
+        K_D=C_D\cap\{y:y_i\ge\rho_i^D\text{ for all }i\}.
+\]
+On $K_D$, \eqref{eq:weakcap} holds by \eqref{eq:cap}. With strong connectivity we may write $W$ on this box for the common strictly convex function. The functions agree on an open neighborhood of the box.
+
+\begin{lemma}\label{lm:faceguard}
+Suppose $y\in K_D$, $s\in D$ and $y_i=m_i(s)-d$. Then $m_i(s)=\max_{t\in D}m_i(t)$ and \eqref{eq:eligible} holds for $i$ at $s$. If $e$ is a unilateral exit by a rival at $s$, its reward satisfies $R_e^i> y_i$.
+\end{lemma}
+\begin{proof}
+The maximum assertion follows from $y\in C_D$. For any action of $i$ leaving $D$ with positive probability, the one-step expected reward at $y$ and the prices is at most $y_i$. Replacing all live credits by $m_i$ increases this by \emph{strictly less} than $d$, since the increase is at most $d$ on successors in $D$, strictly less outside by interior prices, and zero at true terminals. Thus such an action has $V_{si}<0$. For an action staying in $D$ we have $V_{si}\le0$ by maximality. Now \eqref{eq:V} gives \eqref{eq:eligible}. For a unilateral rival exit \eqref{eq:guard} gives expected reward at least $m_i(s)$ with live credits $m_i$. Switching to the exit's prices and $y$ on returns lowers this by strictly less than $d$ by the same comparison. Hence the conditional exit reward to $i$ exceeds $y_i$.
+\end{proof}

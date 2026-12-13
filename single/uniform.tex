@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{144663}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Quitting games and a single safe action profile}]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ri}{r_{\rm stage}}
+\title{\vspace{-1.8em}\color{navy}Uniform equilibria in quitting games\\[2pt]\large A short argument for absorbing games with a single safe action profile}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.4em}
+
+\begin{abstract}
+\noindent In an absorbing game suppose that exactly one action profile has zero probability of absorption. We give a proposed proof of the existence of a uniform equilibrium payoff for any finite number of players, with arbitrary rewards. This includes ordinary quitting games. The argument uses an index for one-stage equilibria whose \emph{payoffs} lie in a given connected component. The key step transfers an index of one to a strictly lower sublevel. No smoothing, differential equation or public lottery is needed.
+\end{abstract}
+
+\section{Statement and notation}
+
+There is one live state and a finite set of absorbing states. At the live state each player $i$ in $N=\{1,\ldots,n\}$ chooses an action in a finite nonempty set $A_i$. The joint action $a\in A=\prod_i A_i$ gives a stage reward vector $\ri(a)$. Play then moves to an absorbing state with probability $p(a)$, and otherwise stays live. Each absorbing state has its own permanent reward vector. Write $g(a)$ for the expected vector of permanent rewards multiplied by the indicator of absorption on that move, so it includes the probability of absorption. Use the same functions for their multilinear extensions to mixed profiles. States and actions are publicly observed. Behavior strategies choose independently given each observed history.
+
+Assume that there is exactly one $c\in A$ with $p(c)=0$. An ordinary quitting game has $A_i=\{c_i,\mathrm{quit}\}$ and $p(a)=1$ at every $a\ne c$. Paying the terminal reward also in the period in which the game stops changes the expected average through stage $k$ by at most a constant divided by $k$, under every profile.
+
+\begin{theorem}\label{thm:main}
+There is a vector $G\in\R^n$ such that for every $\eps>0$ some profile $\sigma$ and integer $K$ satisfy, for every $k\ge K$, player $i$ and unilateral behavior deviation $\sigma_i'$ from the live state,
+\[
+       |\gamma_k^i(\sigma)-G_i|\le\eps,\qquad
+       \gamma_k^i(\sigma_i',\sigma_{-i})\le G_i+\eps .
+\]
+Here $\gamma_k$ denotes the expected average of the first $k$ rewards. At each absorbing starting state take its permanent reward as target.
+\end{theorem}
+
+This proof is independent of the proposed general proof for multiple live states. For context on the problem see Solan and Vieille \cite{SV,SVnew}. Section~\ref{sec:ftv} checks the cyclic example of Flesch, Thuijsman and Vrieze \cite{FTV}.
+
+\subsection{Punishment levels}
+
+Normalize all rewards by a common increasing affine transformation into $[1/4,3/4]$. This merely rescales tolerances. If $A=\{c\}$ the assertion is immediate. Otherwise let $\kappa=\min_{a\ne c}p(a)>0$. Define
+\[
+ \rho_i=\max_{b\ne c_i}\frac{g_i(b,c_{-i})}{p(b,c_{-i})},
+\]
+taking $-1$ for an empty maximum. If $\ri^i(c)\ge\rho_i$ for all $i$, play $c$ forever while live. Against these rivals the expected reward after any absorption is at most $\ri^i(c)$ for $i$ by the definition of $\rho_i$. The expected number of stages on which a deviator uses an action other than $c_i$ is at most $1/\kappa$, since the sum of the expected stage absorption probabilities while live is at most one. Thus the expected average gain is at most $1/(k\kappa)$. From now on take $j$ with $\ri^j(c)<\rho_j$.
+
+For a fixed product $x_{-i}$ of stationary rival mixtures put
+\[
+ J_i(x_{-i})=\begin{cases}
+ \max\{\ri^i(c),\rho_i\},& x_{-i}=c_{-i},\\
+ \displaystyle\max_{b\in A_i}\frac{g_i(b,x_{-i})}{p(b,x_{-i})},&
+                       x_{-i}\ne c_{-i},
+ \end{cases}
+ \qquad
+ m_i=\inf_{x_{-i}}J_i(x_{-i}).
+\]
+We identify pure actions with point masses. In the second case all denominators are bounded below by $\kappa(1-x_{-i}(c_{-i}))>0$. Fixed rivals cap every behavior response's expected average by $J_i(x_{-i})+O_{x_{-i}}(1/k)$. In the second case this follows by bounding the expected number of live stages by the reciprocal of that lower bound and using the conditional absorption comparisons at each history. In the first case use the same exceptional-stage estimate as for playing $c$ forever. Thus for each accuracy one can punish player $i$ at $m_i$ plus that accuracy, uniformly for all sufficiently long horizons. Also $m_j\le\rho_j$ for the player $j$ fixed above.
+
+We use two consequences. First, for any rivals
+\begin{equation}\label{eq:compare}
+      \max_b\big[g_i(b,x_{-i})+(1-p(b,x_{-i}))m_i\big]\ge m_i .
+\end{equation}
+Use $c_i$ if all rivals play $c_{-i}$, and a maximizing action in the ratio otherwise. Second, if $\rho_i<m_i$, every unilateral move $b_l\ne c_l$ of another player $l$ satisfies
+\begin{equation}\label{eq:rival}
+            g_i(b_l,c_{-l})/p(b_l,c_{-l})\ge m_i .
+\end{equation}
+Indeed let $l$ make that move with a sufficiently small positive probability, other choices being as in $c$. For $i$ every $b\ne c_i$ still has conditional reward strictly below $m_i$ by continuity and finiteness. The response $c_i$ must therefore attain at least $m_i$, giving \eqref{eq:rival}.
+
+\input{cost}
+\input{index}
+\input{transfer}
+\input{implementation}
+\input{identify}
+\input{finish}
+\input{ftv}
+\appendix
+\input{indexappendix}
+\input{rational}
+\input{refs}
+\end{document}
+

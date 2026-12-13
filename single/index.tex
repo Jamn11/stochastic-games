@@ -1,0 +1,12 @@
+\section{The index used in the proof}\label{sec:descent}
+We use the following facts about the finite-dimensional fixed point index. Given a continuous self-map of a compact convex subset $K$ of Euclidean space, count the fixed points in a relatively open and closed part of its fixed point set by their \emph{total index}. Such a part is compact and isolated from the rest. We use only these rules.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The empty part has index zero. Indices of disjoint isolated parts add.
+\item Along a continuous path of maps the index of a part is constant if that part is relatively open and closed in the full set of parameter--fixed point pairs.
+\item A constant map to a point has index one at that point.
+\end{enumerate}
+These are the excision, homotopy and normalization properties of Brouwer degree applied to $u-T(\Pi_Ku)$, where $\Pi_K$ denotes nearest-point projection and $T$ the self-map. Projection exists, is unique by strict convexity of squared distance, and is continuous by compactness. For clarity, Appendix~\ref{app:index} gives an integral proof of the rules.
+
+
+For a one-stage game take the product of the mixed action simplices. In each coordinate project the current mixture plus its vector of pure-action comparisons onto the simplex in Euclidean distance. This continuous self-map has precisely the Nash equilibria as fixed points. Indeed projection of $w$ onto a simplex is $((w_j-\theta)_+)_j$, where $\theta$ makes the entries sum to one. This candidate $v$ satisfies $(w-v)\cdot(z-v)\le0$ for every simplex point $z$, proving the formula by expanding squared distances. Thus at a fixed point all supported actions maximize the comparison vector, and conversely. The formula applies also to continuous comparison vectors depending on the entire candidate. Adding an action-independent constant does not affect projection.
+

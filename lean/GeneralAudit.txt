@@ -1,0 +1,1297 @@
+def SG.Game.LocalData : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] → [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → Set S → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G T =>
+  ∃ m, SG.Game.Within m ∧ G.Terminals T m ∧ G.LowerStep m ∧ G.UpperPunishment m ∧ G.Alternative T m
+def SG.Game.Alternative : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] → [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → Set S → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G T m => G.StaysSome T m ∨ G.Exits T m
+def SG.Game.Live : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] →
+        [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → Set S → (S → I → ℝ) → (I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G B m v =>
+  B.Nonempty ∧
+    (∀ (e : ℝ), 0 < e → G.Communicates B m v e) ∧
+      ∃ x p,
+        (∀ (s : S), 0 < ↑p s → s ∈ B) ∧
+          G.Invariant x p ∧
+            (∀ s ∈ B, G.Legal B m v 0 s (x s)) ∧
+              ∀ (i : I), (p.avg fun s => (SG.joint (x s)).avg fun a => G.r s a i) = v i
+def SG.Game.ExitsAt : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] → [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → Set S → (S → I → ℝ) → S → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G T m s =>
+  ∀ (e : ℝ),
+    0 < e →
+      ∃ P,
+        SG.Plan.mean G P s (SG.failAt T) ≤ e ∧
+          ∀ (i : I) (π : SG.Reply S A i), (SG.Plan.response G P s i π fun t => m t i) ≤ SG.Plan.credit G P s m i + e
+def SG.Game.UpperPunishment : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] → [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G m =>
+  ∀ (e : ℝ),
+    0 < e →
+      ∃ σ D,
+        0 ≤ D ∧
+          ∀ (s : S) (i : I) (k : ℕ) (π : SG.Reply S A i), G.total k s (SG.deviate (σ i) i π) i ≤ ↑k * (m s i + e) + D
+def SG.Game.Uniform : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : DecidableEq I] → [inst : Fintype I] → [inst : Fintype S] → SG.Game S A → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype I] [Fintype S] G g =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ σ K,
+        ∀ (k : ℕ),
+          K ≤ k →
+            ∀ (z : S) (i : I),
+              |G.gamma k z σ i - g z i| ≤ ε ∧ ∀ (π : SG.Reply S A i), G.gamma k z (SG.deviate σ i π) i ≤ g z i + ε
+SG.Game.uniform_of_data {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) [Nonempty I]
+  (data : ∀ (H : SG.Game S A), H.Normal → ∀ (T : Set S), H.AbsorbingOn T → H.LocalData T) : G.HasUniform
+'SG.Game.Live.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.uniform_of_exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.uniform_of_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SG.Game.level : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] → [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → S → I → ℝ :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G s i =>
+  limUnder (nhdsWithin 0 (Set.Ioi 0)) fun l => G.value i l s
+SG.Game.value_limit {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} [∀ (i : I), Nonempty (A i)] (hb : G.Normal) (i : I) (s : S) :
+  Filter.Tendsto (fun l => G.value i l s) (nhdsWithin 0 (Set.Ioi 0)) (nhds (G.level s i))
+SG.Game.upper_level {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} [∀ (i : I), Nonempty (A i)] (hb : G.Normal) : G.UpperPunishment G.level
+'SG.Game.upper_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.lower_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.level_freeze_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SG.Game.uniform_of_alternative {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [∀ (i : I), Nonempty (A i)]
+  [Fintype I] [DecidableEq I] [Fintype S] [Nonempty I] (G : SG.Game S A)
+  (alt : ∀ (H : SG.Game S A), H.Normal → ∀ (T : Set S), H.AbsorbingOn T → H.Alternative T H.level) : G.HasUniform
+'SG.Game.uniform_of_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Game.Obstruction {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] (G : SG.Game S A) (T : Set S) (η : ℝ) : Prop
+number of parameters: 10
+fields:
+  SG.Game.Obstruction.bounded : G.Buffered
+  SG.Game.Obstruction.terminals : G.AbsorbingOn T
+  SG.Game.Obstruction.live : Tᶜ.Nonempty
+  SG.Game.Obstruction.pos : 0 < η
+  SG.Game.Obstruction.small : η < 1 / 32
+  SG.Game.Obstruction.calls : G.Cuts T η
+  SG.Game.Obstruction.gap : G.CostGap T η
+constructor:
+  SG.Game.Obstruction.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {T : Set S} {η : ℝ} (bounded : G.Buffered) (terminals : G.AbsorbingOn T) (live : Tᶜ.Nonempty)
+    (pos : 0 < η) (small : η < 1 / 32) (calls : G.Cuts T η) (gap : G.CostGap T η) : G.Obstruction T η
+SG.Game.uniform_of_obstruction {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] [∀ (i : I), Nonempty (A i)] [Nonempty I] (G : SG.Game S A)
+  (structural : ∀ (H : SG.Game S A) (T : Set S) (η : ℝ), H.Obstruction T η → H.StaysSome T H.level) : G.HasUniform
+'SG.Game.uniform_of_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Game.Offer {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) (T : Set S) (η : ℝ) (s : S) (x : SG.Profile A) (z : SG.Joint A × S → I → ℝ) (v : I → ℝ)
+  (Z : SG.Score A) : Prop
+number of parameters: 15
+fields:
+  SG.Game.Offer.terminal : ∀ (o : SG.Joint A × S), SG.Game.ended T o → z o = G.level o.2
+  SG.Game.Offer.mean : SG.Moment.Mean (G.outcome s x) z v
+  SG.Game.Offer.outside : ∀ (i : I) (b : A i),
+      ¬0 < ↑(x i) b → ((G.outcome s (Function.update x i (SG.Law.dirac b))).avg fun o => G.level o.2 i) ≤ v i + 2 * η
+  SG.Game.Offer.center : ∀ (i : I), (x i).avg (Z i) = 0
+  SG.Game.Offer.size : ∀ (i : I) (b : A i), 0 < ↑(x i) b → |Z i b| ≤ η
+  SG.Game.Offer.second : ∀ (i : I), ((x i).avg fun b => Z i b ^ 2) ≤ η ^ 6 * G.amount T s x z v
+  SG.Game.Offer.bound : ∀ (i : I) (b : A i),
+      0 < ↑(x i) b →
+        ((G.outcome s (Function.update x i (SG.Law.dirac b))).avg fun o => z o i) ≤
+          v i + Z i b + η ^ 3 * (G.hazard T s (Function.update x i (SG.Law.dirac b)) + G.hazard T s x)
+constructor:
+  SG.Game.Offer.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {T : Set S} {η : ℝ} {s : S} {x : SG.Profile A} {z : SG.Joint A × S → I → ℝ} {v : I → ℝ}
+    {Z : SG.Score A} (terminal : ∀ (o : SG.Joint A × S), SG.Game.ended T o → z o = G.level o.2)
+    (mean : SG.Moment.Mean (G.outcome s x) z v)
+    (outside :
+      ∀ (i : I) (b : A i),
+        ¬0 < ↑(x i) b → ((G.outcome s (Function.update x i (SG.Law.dirac b))).avg fun o => G.level o.2 i) ≤ v i + 2 * η)
+    (center : ∀ (i : I), (x i).avg (Z i) = 0) (size : ∀ (i : I) (b : A i), 0 < ↑(x i) b → |Z i b| ≤ η)
+    (second : ∀ (i : I), ((x i).avg fun b => Z i b ^ 2) ≤ η ^ 6 * G.amount T s x z v)
+    (bound :
+      ∀ (i : I) (b : A i),
+        0 < ↑(x i) b →
+          ((G.outcome s (Function.update x i (SG.Law.dirac b))).avg fun o => z o i) ≤
+            v i + Z i b + η ^ 3 * (G.hazard T s (Function.update x i (SG.Law.dirac b)) + G.hazard T s x)) :
+    G.Offer T η s x z v Z
+inductive SG.Game.Tree : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] →
+        [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → Set S → ℝ → S → (I → ℝ) → ℝ → Prop
+number of parameters: 10
+constructors:
+SG.Game.Tree.leaf : ∀ {I S : Type} {A : I → Type} [inst : (i : I) → Fintype (A i)] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] [inst_3 : Fintype S] {G : SG.Game S A} {T : Set S} {η : ℝ} {s : S} {v : I → ℝ},
+  s ∉ T → G.Inside s η v → G.Tree T η s v 1
+SG.Game.Tree.gap : ∀ {I S : Type} {A : I → Type} [inst : (i : I) → Fintype (A i)] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] [inst_3 : Fintype S] {G : SG.Game S A} {T : Set S} {η : ℝ} {s : S} {v z : I → ℝ} {c : ℝ},
+  G.Inside s η v → G.Tree T η s z c → G.Tree T η s v (dist v z + c)
+SG.Game.Tree.call : ∀ {I S : Type} {A : I → Type} [inst : (i : I) → Fintype (A i)] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] [inst_3 : Fintype S] {G : SG.Game S A} {T : Set S} {η : ℝ} {s t : S} {y : I → ℝ}
+  {p : SG.Law S} {z : I → ℝ} {c : ℝ},
+  s ∉ T →
+    G.Call T s t y p →
+      (∀ (i : I), G.level t i ≤ y i + η) →
+        (∀ (i : I), |z i - y i| ≤ η ^ 3) →
+          G.Inside s η (G.output p t z) → G.Tree T η t z c → G.Tree T η s (G.output p t z) (↑p t * c)
+SG.Game.Tree.play : ∀ {I S : Type} {A : I → Type} [inst : (i : I) → Fintype (A i)] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] [inst_3 : Fintype S] {G : SG.Game S A} {T : Set S} {η : ℝ} {s : S} {v : I → ℝ}
+  {x : SG.Profile A} {z : SG.Joint A × S → I → ℝ} {Z : SG.Score A},
+  s ∉ T →
+    G.Inside s η v →
+      G.Offer T η s x z v Z →
+        ∀ (c : SG.Joint A × S → ℝ),
+          (∀ (o : SG.Joint A × S), 0 < ↑(G.outcome s x) o → ¬SG.Game.ended T o → G.Tree T η o.2 (z o) (c o)) →
+            G.Tree T η s v ((G.outcome s x).avg (SG.Moment.keep (SG.Game.ended T) c))
+def SG.Game.Generic : {I S : Type} →
+  [inst : Fintype I] →
+    {η : ℝ} →
+      {A : I → Type} →
+        [inst_1 : (i : I) → Fintype (A i)] →
+          [inst_2 : DecidableEq I] → [inst_3 : Fintype S] → SG.Game S A → Set S → SG.Smoothing I η → Prop :=
+fun {I S} [Fintype I] {η} {A} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype S] G T C =>
+  SG.Tilt.Generic (G.W T C) (G.endpoints η)
+structure SG.Game.Bottom {I S : Type} [Fintype I] {A : I → Type} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (y : I → ℝ) (w : ℝ) : Prop
+number of parameters: 13
+fields:
+  SG.Game.Bottom.member : ∀ s ∉ T, y ∈ G.innerBox s η
+  SG.Game.Bottom.value : ∀ s ∉ T, G.W T C s y = w
+  SG.Game.Bottom.least : ∀ s ∉ T, ∀ v ∈ G.innerBox s η, w ≤ G.W T C s v
+  SG.Game.Bottom.agree : ∀ s ∉ T, ∀ t ∉ T, G.W T C s =ᶠ[nhds y] G.W T C t
+  SG.Game.Bottom.lower : -(η ^ 2 / 8) ≤ w
+constructor:
+  SG.Game.Bottom.mk {I S : Type} [Fintype I] {A : I → Type} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype S]
+    {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {y : I → ℝ} {w : ℝ}
+    (member : ∀ s ∉ T, y ∈ G.innerBox s η) (value : ∀ s ∉ T, G.W T C s y = w)
+    (least : ∀ s ∉ T, ∀ v ∈ G.innerBox s η, w ≤ G.W T C s v) (agree : ∀ s ∉ T, ∀ t ∉ T, G.W T C s =ᶠ[nhds y] G.W T C t)
+    (lower : -(η ^ 2 / 8) ≤ w) : G.Bottom T C y w
+SG.Tilt.choose_tilt {I : Type} [Fintype I] [DecidableEq I] {S R : Type} [Fintype S] [Fintype R] (f : S → (I → ℝ) → ℝ)
+  (hf : ∀ (s : S), ContDiff ℝ 2 (f s)) (c : R → I → ℝ) {r : ℝ} (hr : 0 < r) :
+  ∃ b, ‖b‖ < r ∧ SG.Tilt.Generic (fun s => SG.Tilt.adjust (f s) b) c
+SG.Game.Obstruction.smooth_node {I B S : Type} [Fintype I] [Fintype B] {A : I → Type} [(i : I) → Fintype (A i)]
+  [DecidableEq I] [Fintype S] {G : SG.Game S A} {T : Set S} {η : ℝ} {s : S} {v : I → ℝ} [∀ (i : I), Nonempty (A i)]
+  (H : G.Obstruction T η) (C : SG.Smoothing I η) (hs : s ∉ T) (p : SG.Law B) (F : B → Prop) (t : B → S) (z : B → I → ℝ)
+  (hm : SG.Moment.Mean p z v) (ht : ∀ (a : B), 0 < ↑p a → F a → ∀ (i : I), z a i ∈ Set.Icc 0 1)
+  (hc :
+    ∀ (y : I → ℝ),
+      ‖y‖ ≤ C.φ.rOut →
+        G.cost T η s (v + (1 - SG.Moment.prob p F) • y) ≤
+          p.avg (SG.Moment.keep F fun a => G.cost T η (t a) (z a + y))) :
+  G.W T C s v ≤
+    p.avg (SG.Moment.keep F fun a => G.W T C (t a) (z a)) - η ^ 2 / 2 * SG.Moment.prob p F -
+      C.β / 2 * SG.Moment.variance p z v
+SG.Game.Obstruction.choose {I S : Type} [Fintype I] {η : ℝ} {A : I → Type} [(i : I) → Fintype (A i)] [DecidableEq I]
+  [Fintype S] {G : SG.Game S A} {T : Set S} [∀ (i : I), Nonempty (A i)] (H : G.Obstruction T η) : ∃ C, G.Generic T C
+SG.Game.Obstruction.bottom {I S : Type} [Fintype I] {A : I → Type} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} {η : ℝ} [∀ (i : I), Nonempty (A i)] (H : G.Obstruction T η) (C : SG.Smoothing I η) :
+  ∃ y w, G.Bottom T C y w
+SG.Game.Bottom.floor {I S : Type} [Fintype I] [DecidableEq I] {x : I → ℝ} {A : I → Type} [(i : I) → Fintype (A i)]
+  [Fintype S] {G : SG.Game S A} {T : Set S} {η w : ℝ} {C : SG.Smoothing I η} {s t : S} [∀ (i : I), Nonempty (A i)]
+  (h : G.Bottom T C x w) (H : G.Obstruction T η) (hg : G.Generic T C) (hs : s ∉ T) (ht : t ∉ T) {i : I}
+  (hi : x i = G.level s i - η / 8) : G.level t i = G.level s i
+'SG.Game.Cuts.cost_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Obstruction.smooth_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Obstruction.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Obstruction.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Bottom.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SG.Game.Nash : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] → [inst_3 : Fintype S] → SG.Game S A → S → SG.Profile A → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G s x z =>
+  ∀ (i : I) (b : A i), G.compare s x z i b ≤ G.earn s x z i
+structure SG.Game.Exit {I S : Type} [Fintype S] {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  (G : SG.Game S A) (D : Set S) (s : S) (x : SG.Profile A) (J : Finset I) (a : SG.Joint A) : Prop
+number of parameters: 13
+fields:
+  SG.Game.Exit.nonempty : J.Nonempty
+  SG.Game.Exit.leaves : ¬G.Stays D s (SG.replaceAt x a J)
+  SG.Game.Exit.minimal : ∀ K ⊂ J, G.Stays D s (SG.replaceAt x a K)
+constructor:
+  SG.Game.Exit.mk {I S : Type} [Fintype S] {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+    {G : SG.Game S A} {D : Set S} {s : S} {x : SG.Profile A} {J : Finset I} {a : SG.Joint A} (nonempty : J.Nonempty)
+    (leaves : ¬G.Stays D s (SG.replaceAt x a J)) (minimal : ∀ K ⊂ J, G.Stays D s (SG.replaceAt x a K)) :
+    G.Exit D s x J a
+def SG.Game.Direction : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] →
+        [inst_1 : DecidableEq I] →
+          [inst_2 : Fintype S] →
+            {η : ℝ} → SG.Game S A → Set S → SG.Smoothing I η → S → (I → ℝ) → SG.Law S → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η} G T C s v q z =>
+  (fderiv ℝ (G.W T C s) v) (q.vector z - v) ≤
+    (q.avg fun t => G.charge T C t (z t) - C.β / 2 * SG.Moment.sq (z t - v)) - G.W T C s v
+def SG.Game.Mark : {I S : Type} →
+  [inst : Fintype S] →
+    {A : I → Type} →
+      [inst_1 : (i : I) → Fintype (A i)] →
+        [inst_2 : Fintype I] → [inst_3 : DecidableEq I] → SG.Game S A → Set S → Set S → SG.Law S → Prop :=
+fun {I S} [Fintype S] {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] G T B q =>
+  G.ClassSet T B ∧
+    ∃ s ∈ B,
+      ∃ x,
+        G.Legal B G.level (G.level s) 0 s x ∧
+          ∃ i b h, (G.trans s (SG.force x i b)).Depart B h q ∧ ∀ (j : I), G.level s j ≤ q.vector G.level j
+SG.Game.Nash.transfer {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} {η : ℝ} {s : S} {x : SG.Profile A} {z : S → I → ℝ} [∀ (i : I), Nonempty (A i)]
+  (h : G.Nash s x z) (H : G.Obstruction T η) (C : SG.Smoothing I η) (hs : s ∉ T) (hz : G.Prices T η z) :
+  G.Transfer T C s (G.earn s x z) (G.trans s x) id z
+SG.Game.Exit.at_inner {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {D T : Set S} {s : S} {x : SG.Profile A} {a : SG.Joint A} {J : Finset I} {η h : ℝ} {q : SG.Law S}
+  {v : I → ℝ} {z : S → I → ℝ} [∀ (i : I), Nonempty (A i)] (e : G.Exit D s x J a)
+  (hp : (G.trans s (SG.replaceAt x a J)).Depart D h q) (H : G.Obstruction T η) (C : SG.Smoothing I η) (hD : D ⊆ Tᶜ)
+  (hs : s ∈ D) (hd : ∀ t ∈ D, z t = v) (hz : G.Prices T η z) (ht : G.Test G.level s x v (η / 2))
+  (hm : G.Matches s x J a z v) (hw : ∀ t ∈ D, G.W T C t v = G.W T C s v) : G.Direction T C s v q z
+SG.Game.Mark.transfer {I S : Type} [Fintype S] {q : SG.Law S} {B T : Set S} {z : S → I → ℝ} {A : I → Type}
+  [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] {G : SG.Game S A} {s : S} {η : ℝ} [∀ (i : I), Nonempty (A i)]
+  (m : G.Mark T B q) (H : G.Obstruction T η) (C : SG.Smoothing I η) (hs : s ∈ B) (hz : G.Prices T η z) :
+  G.Transfer T C s (q.vector z) q id z
+SG.Game.Mark.live {I S : Type} [Fintype S] {q : SG.Law S} {B T : Set S} {v : I → ℝ} {A : I → Type}
+  [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] {G : SG.Game S A} {η w : ℝ} {C : SG.Smoothing I η}
+  [∀ (i : I), Nonempty (A i)] (m : G.Mark T B q) (H : G.Obstruction T η) (bottom : G.Bottom T C v w) {t : S}
+  (ht : 0 < ↑q t) : t ∉ T
+'SG.Game.Bottom.nash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Exit.at_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Mark.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Mark.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SG.Part : {X : Type} → [inst : TopologicalSpace X] → (X → Prop) → (X → Prop) → Prop :=
+fun {X} [TopologicalSpace X] q P => ∀ (x : X), q x → ∀ᶠ (y : X) in nhds x, q y → (P y ↔ P x)
+def SG.Embedding.index : {V X : Type} →
+  [inst : Fintype V] → [inst : MetricSpace X] → SG.Embedding X V → (X → X) → (X → Prop) → SG.Counts :=
+fun {V X} [Fintype V] [MetricSpace X] e f A => e.raw f (SG.weight (SG.fixed f) A)
+@[reducible] def SG.Counts : Type :=
+Filter.atTop.Germ ℝ
+SG.Embedding.index_homotopy {V X P : Type} [Fintype V] [MetricSpace X] [MetricSpace P] (e : SG.Embedding X V)
+  {F : P → X → X} [CompactSpace X] [CompactSpace P] [PreconnectedSpace P] (hf : Continuous fun z => F z.1 z.2)
+  {L : P × X → Prop} (hL : SG.Part (SG.graphFix F) L) (p q : P) :
+  (e.index (F p) fun x => L (p, x)) = e.index (F q) fun x => L (q, x)
+SG.Embedding.index_sum {V X B : Type} [Fintype V] [MetricSpace X] [CompactSpace X] {f : X → X} (e : SG.Embedding X V)
+  (hf : Continuous f) (A : B → X → Prop) (s : Finset B) (ha : ∀ i ∈ s, SG.Part (SG.fixed f) (A i))
+  (hd : ∀ i ∈ s, ∀ j ∈ s, ∀ (x : X), f x = x → A i x → A j x → i = j) :
+  (SG.Part (SG.fixed f) fun x => ∃ i ∈ s, A i x) ∧ (e.index f fun x => ∃ i ∈ s, A i x) = ∑ i ∈ s, e.index f (A i)
+SG.Embedding.index_near {V X Z : Type} [Fintype V] [MetricSpace X] {l : Filter Z} {f : X → X} {A U : X → Prop}
+  {g : Z → X → X} (e : SG.Embedding X V) [CompactSpace X] (hf : Continuous f) (ha : SG.Part (SG.fixed f) A)
+  (hU : SG.Fence f A U) (h : SG.Perturb g l f) (hg : ∀ᶠ (z : Z) in l, Continuous (g z)) :
+  ∀ᶠ (z : Z) in l, SG.Part (SG.fixed (g z)) U ∧ e.index (g z) U = e.index f A
+SG.Embedding.index_const {V X : Type} [Fintype V] [MetricSpace X] (e : SG.Embedding X V) {A : X → Prop} [CompactSpace X]
+  (x : X) (h : A x) : e.index (fun x_1 => x) A = 1
+SG.counts_cast_injective : Function.Injective fun n => ↑n
+'SG.Embedding.index_homotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Embedding.index_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Embedding.index_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Embedding.index_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.counts_cast_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.nash_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SG.Game.Cell : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] →
+        [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → Set S → S → Set (SG.Joint A) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G D s C =>
+  ∃ x, G.Stays D s x ∧ C = G.component D s x
+structure SG.Game.Pit {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (s : S) (v : I → ℝ) (z : S → I → ℝ) : Prop
+number of parameters: 15
+parents:
+  SG.Game.Pit.toSite : G.Site T C D s v z
+fields:
+  SG.Game.Site.obs : G.Obstruction T η
+  SG.Game.Site.live : D ⊆ Tᶜ
+  SG.Game.Site.mem : s ∈ D
+  SG.Game.Site.box : G.InAll D η v
+  SG.Game.Site.prices : G.Prices T η z
+  SG.Game.Site.equal : ∀ t ∈ D, G.W T C t v = G.W T C s v
+  SG.Game.Site.cheap : ∀ t ∉ T, t ∉ D → G.W T C t (z t) < G.W T C s v
+  SG.Game.Pit.margin : G.Margin D η z
+  SG.Game.Pit.least : G.LocalMin T C s v
+constructor:
+  SG.Game.Pit.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η : ℝ}
+    {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ}
+    (toSite : G.Site T C D s v z) (margin : G.Margin D η z) (least : G.LocalMin T C s v) : G.Pit T C D s v z
+field notation resolution order:
+  SG.Game.Pit, SG.Game.Site
+structure SG.Game.Candidate {I S Z : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S)
+  (s : S) (v : I → ℝ) (z : S → I → ℝ) (L : Filter Z) (τ : Z → ℝ) (a : Z → I → ℝ) (u : Z → SG.Profile A)
+  (x : SG.Profile A) : Prop
+number of parameters: 22
+fields:
+  SG.Game.Candidate.pit : G.Pit T C D s v z
+  SG.Game.Candidate.tune : G.Approach L τ a
+  SG.Game.Candidate.chosen : ∀ᶠ (k : Z) in L, G.Chooses D s v z η (τ k) (a k) (u k)
+  SG.Game.Candidate.conv : Filter.Tendsto u L (nhds x)
+  SG.Game.Candidate.stays : G.Stays D s x
+constructor:
+  SG.Game.Candidate.mk {I S Z : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {s : S}
+    {v : I → ℝ} {z : S → I → ℝ} {L : Filter Z} {τ : Z → ℝ} {a : Z → I → ℝ} {u : Z → SG.Profile A} {x : SG.Profile A}
+    (pit : G.Pit T C D s v z) (tune : G.Approach L τ a)
+    (chosen : ∀ᶠ (k : Z) in L, G.Chooses D s v z η (τ k) (a k) (u k)) (conv : Filter.Tendsto u L (nhds x))
+    (stays : G.Stays D s x) : G.Candidate T C D s v z L τ a u x
+def SG.Game.Coupled : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : Fintype S] → [inst_3 : DecidableEq I] → SG.Game S A → (ℝ → (S → SG.Profile A) → S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [Fintype S] [DecidableEq I] G a =>
+  ∀ᶠ (t : ℝ) in SG.vanish,
+    (∀ (s : S) (i : I), Continuous fun x => a t x s i) ∧ ∀ (x : S → SG.Profile A) (s : S), G.Parameters t (a t x s)
+def SG.Game.Eligible : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] → [inst_3 : Fintype S] → SG.Game S A → Set S → S → SG.Profile A → I → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G D s x i =>
+  (∀ (b : A i), G.V s (SG.force x i b) i ≤ 0) ∧
+    ∀ (b : A i), ¬G.Stays D s (SG.force x i b) → G.V s (SG.force x i b) i < 0
+def SG.Game.Guarded : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] → [inst_3 : Fintype S] → SG.Game S A → S → SG.Profile A → I → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G s x i =>
+  G.V s x i = 0 ∧ ∀ (j : I), j ≠ i → ∀ (b : A j), 0 ≤ G.V s (SG.force x j b) i
+SG.Game.Cell.restrict {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  {C : Set (SG.Joint A)} {x : SG.Profile A} [Fintype S] {G : SG.Game S A} {D B : Set S} {s : S} (h : G.Cell D s C)
+  (ht : SG.Thin C) (hb : B ⊆ D) (hx : SG.Fits C x) (hs : G.Stays B s x) : G.component B s x = {a | a ∈ C ∧ G.Pure B s a}
+SG.Game.Cell.rect {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {s : S} {D : Set S} {C : Set (SG.Joint A)} (h : G.Cell D s C)
+  (hn : ∀ (x : SG.Profile A), SG.Fits C x → G.NoJoint D s x) : SG.Rectangular C
+SG.Game.expand_exit {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] {x : SG.Profile A}
+  {F : SG.Profile A → ℝ} {U : SG.Joint A → Prop} [Fintype S] {G : SG.Game S A} {D : Set S} {s : S} (hx : G.Stays D s x)
+  (h : SG.Multi F) (hz : ∀ (y : SG.Profile A), G.Stays D s y → F y = 0)
+  (hf : ∀ (a : SG.Joint A), U a → ∀ (J : Finset I), G.Exit D s x J a → 0 < F (SG.replaceAt x a J)) :
+  ∃ c,
+    0 < c ∧ ∀ᶠ (y : SG.Profile A) in nhds x, (∀ (a : SG.Joint A), 0 < ↑(SG.joint y) a → U a) → c * G.leave D s y ≤ F y
+SG.Game.expand_forced {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  {x : SG.Profile A} {F : SG.Profile A → ℝ} {i : I} {b : A i} [Fintype S] {G : SG.Game S A} {D : Set S} {s : S}
+  (hs : G.Stays D s (SG.force x i b)) (h : SG.Multi F) (hz : ∀ (y : SG.Profile A), G.Stays D s y → F y = 0)
+  (hf : ∀ (J : Finset I) (a : SG.Joint A), G.Exit D s x J a → (∀ (j : I), J ≠ {j}) → 0 < F (SG.replaceAt x a J)) :
+  ∃ c M,
+    0 < c ∧
+      0 ≤ M ∧ ∀ᶠ (y : SG.Profile A) in nhds x, c * G.leave D s (SG.force y i b) ≤ F (SG.force y i b) + M * G.leave D s y
+SG.Game.Candidate.deter {I S Z : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {D T : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ} {x : SG.Profile A} {η : ℝ} {C : SG.Smoothing I η}
+  [∀ (i : I), Nonempty (A i)] {L : Filter Z} {τ : Z → ℝ} {a : Z → I → ℝ} {u : Z → SG.Profile A} [L.NeBot]
+  (h : G.Candidate T C D s v z L τ a u x) : G.Deter D s v z x
+SG.Game.Candidate.support_zero {I S Z : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {D T : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ}
+  {x : SG.Profile A} {i : I} {η : ℝ} {C : SG.Smoothing I η} {L : Filter Z} {τ : Z → ℝ} {a : Z → I → ℝ}
+  {u : Z → SG.Profile A} [L.NeBot] (h : G.Candidate T C D s v z L τ a u x) (he : G.Eligible D s x i) :
+  ∀ᶠ (k : Z) in L, ∀ (b : A i), 0 < ↑(u k i) b → G.V s (SG.force x i b) i = 0
+SG.Game.Candidate.guarded {I S Z : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {D T : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ}
+  {x : SG.Profile A} {i : I} {η : ℝ} {C : SG.Smoothing I η} {L : Filter Z} {τ : Z → ℝ} {a : Z → I → ℝ}
+  {u : Z → SG.Profile A} [L.NeBot] (h : G.Candidate T C D s v z L τ a u x) (he : G.Eligible D s x i) : G.Guarded s x i
+SG.Game.Candidate.discount {I S Z : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {D T : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ}
+  {x : SG.Profile A} {i : I} {η : ℝ} {C : SG.Smoothing I η} {L : Filter Z} {τ : Z → ℝ} {a : Z → I → ℝ}
+  {u : Z → SG.Profile A} [L.NeBot] (h : G.Candidate T C D s v z L τ a u x) (he : G.Eligible D s x i) :
+  ∀ᶠ (k : Z) in L, 0 ≤ G.adv i (a k i) s (u k) + G.bonus D s v z η (τ k) i (u k)
+SG.Game.Pit.choose {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {D T : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ} {η : ℝ}
+  {C : SG.Smoothing I η} {B : Set (SG.Joint A)} (h : G.Pit T C D s v z) (hc : G.Cell D s B)
+  (hn : G.count D s v z B ≠ 0) : ∃ x u, SG.Fits B x ∧ G.Candidate T C D s v z SG.vanish id (fun t x => G.schedule t) u x
+SG.Game.Bottom.choose {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] [DecidableEq I] {G : SG.Game S A} {T : Set S} {v : I → ℝ} {η w : ℝ} {C : SG.Smoothing I η}
+  {a : ℝ → (S → SG.Profile A) → S → I → ℝ} (h : G.Bottom T C v w) (H : G.Obstruction T η) (ha : G.Coupled a) :
+  ∃ x u, ∀ s ∉ T, G.Candidate T C Tᶜ s v (G.constant T v) SG.vanish id (fun t => a t (u t) s) (fun t => u t s) (x s)
+SG.Game.Pit.one {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {D T : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ} {B : Set (SG.Joint A)} {η : ℝ}
+  {C : SG.Smoothing I η} [∀ (i : I), Nonempty (A i)] (h : G.Pit T C D s v z) (hc : G.Cell D s B) (hn : SG.Thin B)
+  (hi : G.count D s v z B ≠ 0) : G.count D s v z B = 1
+'SG.Game.Cell.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Cell.rect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.expand_exit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.expand_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Candidate.deter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Candidate.support_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Candidate.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Candidate.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Pit.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Bottom.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Pit.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.count_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SG.Game.Global : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] →
+          [inst_3 : Fintype S] →
+            {η : ℝ} →
+              [inst_4 : ∀ (i : I), Nonempty (A i)] →
+                SG.Game S A → Set S → SG.Smoothing I η → (I → ℝ) → (S → SG.Profile A) → (ℝ → S → SG.Profile A) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η} [∀ (i : I), Nonempty (A i)] G T C v
+    x u =>
+  ∀ s ∉ T, G.Candidate T C Tᶜ s v (G.constant T v) SG.vanish id (fun t => G.adaptive T t (u t) s) (fun t => u t s) (x s)
+structure SG.Game.Pool {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) (T B : Set S) : Prop
+number of parameters: 10
+parents:
+  SG.Game.Pool.toClassSet : G.ClassSet T B
+fields:
+  SG.Game.ClassSet.nonempty : B.Nonempty
+  SG.Game.ClassSet.live : B ⊆ Tᶜ
+  SG.Game.ClassSet.equal : ∀ s ∈ B, ∀ t ∈ B, G.level s = G.level t
+  SG.Game.ClassSet.comm : ∀ s ∈ B, ∀ (e : ℝ), 0 < e → G.Communicates B G.level (G.level s) e
+  SG.Game.Pool.full : ∀ s ∈ B, G.cluster T s = B
+constructor:
+  SG.Game.Pool.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {T B : Set S} (toClassSet : G.ClassSet T B) (full : ∀ s ∈ B, G.cluster T s = B) : G.Pool T B
+field notation resolution order:
+  SG.Game.Pool, SG.Game.ClassSet
+structure SG.Game.Ready {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) (B : Set S) (x : S → SG.Profile A) : Prop
+number of parameters: 10
+fields:
+  SG.Game.Ready.stays : ∀ s ∈ B, G.Stays B s (x s)
+  SG.Game.Ready.eligible : ∀ s ∈ B, ∀ (i : I), G.Eligible B s (x s) i
+constructor:
+  SG.Game.Ready.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {B : Set S} {x : S → SG.Profile A} (stays : ∀ s ∈ B, G.Stays B s (x s))
+    (eligible : ∀ s ∈ B, ∀ (i : I), G.Eligible B s (x s) i) : G.Ready B x
+structure SG.Game.Rates {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) (T : Set S) (δ : ℝ → S → I → ℝ) : Prop
+number of parameters: 10
+fields:
+  SG.Game.Rates.range : ∀ᶠ (t : ℝ) in SG.vanish, ∀ (s : S) (i : I), δ t s i ∈ Set.Ioc 0 (G.schedule t)
+  SG.Game.Rates.common : ∀ (t : ℝ) (s r : S), r ∈ G.cluster T s → ∀ (i : I), δ t r i = δ t s i
+constructor:
+  SG.Game.Rates.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {T : Set S} {δ : ℝ → S → I → ℝ}
+    (range : ∀ᶠ (t : ℝ) in SG.vanish, ∀ (s : S) (i : I), δ t s i ∈ Set.Ioc 0 (G.schedule t))
+    (common : ∀ (t : ℝ) (s r : S), r ∈ G.cluster T s → ∀ (i : I), δ t r i = δ t s i) : G.Rates T δ
+def SG.Game.Ranking : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] → [inst_3 : Fintype S] → SG.Game S A → Set S → Set S → (S → SG.Profile A) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G B D x =>
+  ∃ M w,
+    0 ≤ M ∧
+      (∀ (i : I), 0 ≤ w i) ∧
+        ∀ s ∈ B,
+          ∀ (J : Finset I) (a : SG.Joint A),
+            G.Exit B s (x s) J a →
+              let y := SG.replaceAt (x s) a J;
+              G.leave B s y + ∑ i, w i * G.V s y i ≤ M * G.leave D s y
+def SG.Game.Source : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] →
+          [inst_3 : Fintype S] →
+            {η : ℝ} →
+              [inst_4 : ∀ (i : I), Nonempty (A i)] →
+                SG.Game S A → Set S → SG.Smoothing I η → Set S → (ℝ → S → I → ℝ) → S → SG.Profile A → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η} [∀ (i : I), Nonempty (A i)] G T C D
+    δ s x =>
+  ∃ H v z u a,
+    D ⊆ H ∧
+      G.Candidate T C H s v z SG.vanish id a u x ∧
+        ∀ (i : I), SG.Controller (G.component D s x) i → ∀ (t : ℝ), a t i = δ t s i
+def SG.Game.FinalData : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] →
+          [inst_3 : Fintype S] →
+            [inst_4 : ∀ (i : I), Nonempty (A i)] →
+              {η : ℝ} → SG.Game S A → Set S → SG.Smoothing I η → (S → SG.Profile A) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] [∀ (i : I), Nonempty (A i)] {η} G T C
+    x =>
+  (∃ B, G.Pool T B ∧ G.Ready B x ∧ G.Ranking B Tᶜ x) ∨
+    ∃ B X δ,
+      G.Pool T B ∧
+        G.Ready B X ∧ G.Rates T δ ∧ (∀ s ∈ B, G.Source T C B δ s (X s)) ∧ ∀ s ∈ B, SG.Thin (G.component B s (X s))
+def SG.Game.Continuation : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] →
+        [inst : DecidableEq I] → [inst : Fintype S] → [inst_1 : ∀ (i : I), Nonempty (A i)] → SG.Game S A → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] [∀ (i : I), Nonempty (A i)] G =>
+  ∀ (T : Set S) (η : ℝ) (C : SG.Smoothing I η) (v : I → ℝ) (w : ℝ) (x : S → SG.Profile A) (u : ℝ → S → SG.Profile A),
+    G.Obstruction T η → G.Generic T C → G.Bottom T C v w → G.Global T C v x u → G.FinalData T C x
+SG.Game.Bottom.global {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} {v : I → ℝ} {η w : ℝ} {C : SG.Smoothing I η} [∀ (i : I), Nonempty (A i)]
+  (h : G.Bottom T C v w) (H : G.Obstruction T η) : ∃ x u, G.Global T C v x u
+SG.Game.Ranking.highest {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {B D E : Set S} {x : S → SG.Profile A} {i : I} [∀ (i : I), Nonempty (A i)] (h : G.Ranking B E x)
+  (hb : G.Normal) (he : G.Highest D E i) (hs : B ⊆ E) : G.Ranking B D x
+SG.Game.Ranking.reach {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {B D E : Set S} {x : S → SG.Profile A} (h : G.Ranking B E x)
+  (he :
+    ∀ s ∈ B,
+      ∀ (J : Finset I) (a : SG.Joint A),
+        G.Exit B s (x s) J a → G.Stays D s (SG.replaceAt (x s) a J) → G.Stays E s (SG.replaceAt (x s) a J)) :
+  G.Ranking B D x
+SG.Game.Global.rare {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {B T : Set S} {x : S → SG.Profile A} {v : I → ℝ} {η w : ℝ}
+  {C : SG.Smoothing I η} {u : ℝ → S → SG.Profile A} (g : G.Global T C v x u) (h : G.Bottom T C v w)
+  (H : G.Obstruction T η) (hg : G.Generic T C) (hc : G.Pool T B) (hx : G.Ready B x) (hd : G.Ranking B Tᶜ x) :
+  ∃ e, Filter.Tendsto e SG.vanish (nhds 0) ∧ ∀ᶠ (t : ℝ) in SG.vanish, hc.rate t (u t) ≤ G.schedule t * e t
+SG.Game.Global.collected {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {B T : Set S} {x : S → SG.Profile A} {v : I → ℝ} {η w : ℝ} {C : SG.Smoothing I η}
+  [∀ (i : I), Nonempty (A i)] {u : ℝ → S → SG.Profile A} (g : G.Global T C v x u) (h : G.Bottom T C v w)
+  (H : G.Obstruction T η) (hg : G.Generic T C) (hc : G.Pool T B) (hx : G.Ready B x) (hd : G.Ranking B Tᶜ x) :
+  G.Collected B x
+SG.Game.Ready.merged {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {B T : Set S} {X : S → SG.Profile A} {δ : ℝ → S → I → ℝ} [∀ (i : I), Nonempty (A i)] {η : ℝ}
+  {C : SG.Smoothing I η} (hx : G.Ready B X) (hn : G.Normal) (hr : G.Rates T δ) (hc : G.Pool T B)
+  (hs : ∀ s ∈ B, G.Source T C B δ s (X s)) (ht : ∀ s ∈ B, SG.Thin (G.component B s (X s))) : G.StaysSome T G.level
+SG.Game.uniform_of_continuation {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] [∀ (i : I), Nonempty (A i)] [Nonempty I] (G : SG.Game S A) (h : ∀ (H : SG.Game S A), H.Continuation) :
+  G.HasUniform
+'SG.Game.Bottom.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Ranking.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Ranking.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Global.collected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Ready.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.uniform_of_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Game.Web {S I : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) (T D : Set S) (L : SG.Labels S A) (X : SG.Reps S A) : Prop
+number of parameters: 12
+parents:
+  SG.Game.Web.toListed : G.Listed T D L X
+fields:
+  SG.Game.Domain.nonempty : D.Nonempty
+  SG.Game.Domain.live : D ⊆ Tᶜ
+  SG.Game.Domain.whole : ∀ s ∈ D, G.cluster T s ⊆ D
+  SG.Game.Valid.routes : ∀ s ∈ D, G.Marked T s → (G.route T s).On D
+  SG.Game.Listed.list : ∀ s ∈ D, ¬G.Marked T s → (L s).Nonempty
+  SG.Game.Listed.stays : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T D L s B → G.Stays D s (X s B)
+  SG.Game.Web.strong : SG.Strong (G.Edge T D L X) D
+constructor:
+  SG.Game.Web.mk {S I : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {T D : Set S} {L : SG.Labels S A} {X : SG.Reps S A} (toListed : G.Listed T D L X)
+    (strong : SG.Strong (G.Edge T D L X) D) : G.Web T D L X
+field notation resolution order:
+  SG.Game.Web, SG.Game.Listed, SG.Game.Valid, SG.Game.Domain
+structure SG.Game.Sink {S I : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) (T D : Set S) (L : SG.Labels S A) (X : SG.Reps S A) (E : Set S) : Prop
+number of parameters: 13
+fields:
+  SG.Game.Sink.sub : E ⊆ D
+  SG.Game.Sink.nonempty : E.Nonempty
+  SG.Game.Sink.closed : SG.Sealed (G.Edge T D L X) E
+  SG.Game.Sink.reach : SG.Strong (G.Edge T D L X) E
+constructor:
+  SG.Game.Sink.mk {S I : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {T D : Set S} {L : SG.Labels S A} {X : SG.Reps S A} {E : Set S} (sub : E ⊆ D)
+    (nonempty : E.Nonempty) (closed : SG.Sealed (G.Edge T D L X) E) (reach : SG.Strong (G.Edge T D L X) E) :
+    G.Sink T D L X E
+def SG.Ceiling : {I : Type} → ((I → ℝ) → ℝ) → (I → ℝ) → (I → ℝ) → Prop :=
+fun {I} f y v => ∃ c, ∀ᶠ (t : ℝ) in nhds 0, f (y + t • v) ≤ f y + c * t
+structure SG.Game.UpperLine {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (s : S) (y v : I → ℝ) : Prop
+number of parameters: 15
+fields:
+  SG.Game.UpperLine.obs : G.Obstruction T η
+  SG.Game.UpperLine.live : D ⊆ Tᶜ
+  SG.Game.UpperLine.mem : s ∈ D
+  SG.Game.UpperLine.box : G.InAll D η y
+  SG.Game.UpperLine.agree : G.Agrees T C D y
+  SG.Game.UpperLine.nz : v ≠ 0
+  SG.Game.UpperLine.line : SG.Ceiling (G.W T C s) y v
+constructor:
+  SG.Game.UpperLine.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {s : S} {y v : I → ℝ}
+    (obs : G.Obstruction T η) (live : D ⊆ Tᶜ) (mem : s ∈ D) (box : G.InAll D η y) (agree : G.Agrees T C D y)
+    (nz : v ≠ 0) (line : SG.Ceiling (G.W T C s) y v) : G.UpperLine T C D s y v
+structure SG.Game.Saddle {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (s : S) (v : I → ℝ) : Prop
+number of parameters: 14
+fields:
+  SG.Game.Saddle.critical : G.Critical T C s v
+  SG.Game.Saddle.tangent : ∃ d, G.UpperLine T C D s v d ∧ ∀ (i : I), G.Floor η s v i → d i = 0
+constructor:
+  SG.Game.Saddle.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {s : S} {v : I → ℝ}
+    (critical : G.Critical T C s v) (tangent : ∃ d, G.UpperLine T C D s v d ∧ ∀ (i : I), G.Floor η s v i → d i = 0) :
+    G.Saddle T C D s v
+structure SG.Game.Simple {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  (G : SG.Game S A) (D : Set S) (s : S) (v : I → ℝ) (z : S → I → ℝ) (B : Set (SG.Joint A)) : Prop
+number of parameters: 13
+fields:
+  SG.Game.Simple.cell : G.Cell D s B
+  SG.Game.Simple.thin : SG.Thin B
+  SG.Game.Simple.pure : ∀ a ∈ B, (G.q s a).Deterministic
+  SG.Game.Simple.strict : ∀ (x : SG.Profile A), SG.Fits B x → G.Deter D s v z x
+constructor:
+  SG.Game.Simple.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {G : SG.Game S A} {D : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ} {B : Set (SG.Joint A)} (cell : G.Cell D s B)
+    (thin : SG.Thin B) (pure : ∀ a ∈ B, (G.q s a).Deterministic)
+    (strict : ∀ (x : SG.Profile A), SG.Fits B x → G.Deter D s v z x) : G.Simple D s v z B
+SG.Game.Listed.sink {S : Type} {D : Set S} {I : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I]
+  [DecidableEq I] [Fintype S] {G : SG.Game S A} {T : Set S} {L : SG.Labels S A} {X : SG.Reps S A}
+  (h : G.Listed T D L X) : ∃ E, G.Sink T D L X E
+SG.Game.Web.agrees {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {L : SG.Labels S A} {X : SG.Reps S A} {η : ℝ} {v : I → ℝ} [∀ (i : I), Nonempty (A i)]
+  (h : G.Web T D L X) (H : G.Obstruction T η) (C : SG.Smoothing I η) (hv : G.InAll D η v)
+  (hx : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T D L s B → G.Cap s η v (X s B)) : G.Agrees T C D v
+SG.Game.Web.pool {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {L : SG.Labels S A} {X : SG.Reps S A} (h : G.Web T D L X)
+  (hm : ∀ s ∈ D, ∀ t ∈ D, G.level s = G.level t)
+  (hx : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T D L s B → ∀ (i : I), G.Guard s (X s B) i) : G.Pool T D
+SG.Game.Web.ready {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {L : SG.Labels S A} {X : SG.Reps S A} (h : G.Web T D L X) (hp : G.Pool T D)
+  (hx : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T D L s B → ∀ (i : I), G.Guard s (X s B) i) {y : S → SG.Profile A}
+  (hy : ∀ s ∈ D, ∃ B ∈ L s, X s B = y s) : G.Ready D y
+SG.Game.Mark.deterministic {I S : Type} [Fintype I] {v y : I → ℝ} {A : I → Type} [(i : I) → Fintype (A i)]
+  [DecidableEq I] [Fintype S] {G : SG.Game S A} {T D E : Set S} {η : ℝ} {s : S} {C : SG.Smoothing I η}
+  [∀ (i : I), Nonempty (A i)] {q : SG.Law S} (m : G.Mark T E q) (H : G.Obstruction T η) (hs : s ∈ E) (hb : E ⊆ D)
+  (hd : D ⊆ Tᶜ) (hq : q.On D) (hy : G.InAll D η y) (h : G.Agrees T C D y) (hv : v ≠ 0)
+  (hc : SG.Ceiling (G.W T C s) y v) : q.Deterministic
+SG.Game.UpperLine.successor {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] {G : SG.Game S A} {T D : Set S} {s : S} {x : SG.Profile A} {η : ℝ} {C : SG.Smoothing I η} {v y : I → ℝ}
+  [∀ (i : I), Nonempty (A i)] (h : G.UpperLine T C D s y v) (hx : G.Stays D s x) (ht : G.Cap s η y x) {a : SG.Joint A}
+  (ha : 0 < ↑(SG.joint x) a) : (G.q s a).Deterministic
+SG.Game.UpperLine.alone {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {s : S} {x : SG.Profile A} {η : ℝ} {C : SG.Smoothing I η} {v y : I → ℝ} {i : I}
+  [∀ (i : I), Nonempty (A i)] (h : G.UpperLine T C D s y v) (hx : G.Stays D s x) (ht : G.Cap s η y x) (hi : v i = 0) :
+  G.Alone D s x i
+SG.Game.UpperLine.mixed {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  {x : SG.Profile A} {i j : I} [Fintype S] {G : SG.Game S A} {T D : Set S} {s : S} {η : ℝ} {C : SG.Smoothing I η}
+  {v u : I → ℝ} [∀ (i : I), Nonempty (A i)] (h : G.UpperLine T C D s u v) (hx : G.Stays D s x) (ht : G.Cap s η u x)
+  (hi : ¬(x i).Deterministic) (hj : ¬(x j).Deterministic) : i = j
+SG.Game.Saddle.simple {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {s : S} {x : SG.Profile A} {η : ℝ} {C : SG.Smoothing I η} {v : I → ℝ} {z : S → I → ℝ}
+  {B : Set (SG.Joint A)} [∀ (i : I), Nonempty (A i)] (h : G.Saddle T C D s v) (hs : G.Site T C D s v z)
+  (hm : G.Margin D η z) (hc : G.Cell D s B) (hx : SG.Fits B x) (hf : G.Feasible D s v z x) : G.Simple D s v z B
+SG.Game.Simple.count {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {D : Set S} {s : S} {v : I → ℝ} {z : S → I → ℝ} {B : Set (SG.Joint A)} [∀ (i : I), Nonempty (A i)]
+  (h : G.Simple D s v z B) : SG.Part (SG.fixed (G.stageMap s (SG.fill D v z))) (SG.Fits B) ∧ G.count D s v z B = 1
+'SG.Game.Web.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Web.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Saddle.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Simple.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Well {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (B : Set E) (f : E → ℝ) (a : ℝ) (U : Set E) : Prop
+number of parameters: 7
+fields:
+  SG.Well.convex : Convex ℝ B
+  SG.Well.compact : IsCompact B
+  SG.Well.cont : Continuous f
+  SG.Well.base : ∃ x ∈ SG.sublevel B f a, U = SG.well B f a x
+constructor:
+  SG.Well.mk {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {B : Set E} {f : E → ℝ} {a : ℝ} {U : Set E}
+    (convex : Convex ℝ B) (compact : IsCompact B) (cont : Continuous f)
+    (base : ∃ x ∈ SG.sublevel B f a, U = SG.well B f a x) : SG.Well B f a U
+structure SG.Meeting {I : Type} [Fintype I] (B : Set (I → ℝ)) (f : (I → ℝ) → ℝ) (a : ℝ) (U V : Set (I → ℝ))
+  (x : I → ℝ) : Prop
+number of parameters: 8
+fields:
+  SG.Meeting.left : SG.Well B f a U
+  SG.Meeting.right : SG.Well B f a V
+  SG.Meeting.ne : U ≠ V
+  SG.Meeting.here : x ∈ closure U
+  SG.Meeting.there : x ∈ closure V
+constructor:
+  SG.Meeting.mk {I : Type} [Fintype I] {B : Set (I → ℝ)} {f : (I → ℝ) → ℝ} {a : ℝ} {U V : Set (I → ℝ)} {x : I → ℝ}
+    (left : SG.Well B f a U) (right : SG.Well B f a V) (ne : U ≠ V) (here : x ∈ closure U) (there : x ∈ closure V) :
+    SG.Meeting B f a U V x
+structure SG.Game.Sides {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (a : ℝ) (U : Set (I → ℝ))
+  (V : S → Set (I → ℝ)) (p d : I → ℝ) : Prop
+number of parameters: 17
+fields:
+  SG.Game.Sides.scene : G.Scene T C
+  SG.Game.Sides.live : D ⊆ Tᶜ
+  SG.Game.Sides.box : G.InAll D η p
+  SG.Game.Sides.aligned : G.Aligned D η p
+  SG.Game.Sides.agree : G.Agrees T C D p
+  SG.Game.Sides.down : ∀ s ∈ D, G.Down T C s p d
+  SG.Game.Sides.meet : ∀ s ∈ D, G.Meets T C s a U (V s) p
+  SG.Game.Sides.lower : SG.RayIn U p d
+  SG.Game.Sides.upper : ∀ s ∈ D, SG.RayIn (V s) p (-d)
+constructor:
+  SG.Game.Sides.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η : ℝ}
+    {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {a : ℝ} {U : Set (I → ℝ)} {V : S → Set (I → ℝ)}
+    {p d : I → ℝ} (scene : G.Scene T C) (live : D ⊆ Tᶜ) (box : G.InAll D η p) (aligned : G.Aligned D η p)
+    (agree : G.Agrees T C D p) (down : ∀ s ∈ D, G.Down T C s p d) (meet : ∀ s ∈ D, G.Meets T C s a U (V s) p)
+    (lower : SG.RayIn U p d) (upper : ∀ s ∈ D, SG.RayIn (V s) p (-d)) : G.Sides T C D a U V p d
+structure SG.Game.Island {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (s : S) (a : ℝ) (K : Set (I → ℝ)) : Prop
+number of parameters: 14
+fields:
+  SG.Game.Island.compact : IsCompact K
+  SG.Game.Island.conn : IsPreconnected K
+  SG.Game.Island.box : K ⊆ G.innerBox s η
+  SG.Game.Island.bound : ∀ x ∈ K, G.W T C s x ≤ a
+  SG.Game.Island.near : ∀ x ∈ K, ∀ᶠ (y : I → ℝ) in nhds x, y ∈ G.innerBox s η → G.W T C s y ≤ a → y ∈ K
+constructor:
+  SG.Game.Island.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {s : S} {a : ℝ} {K : Set (I → ℝ)}
+    (compact : IsCompact K) (conn : IsPreconnected K) (box : K ⊆ G.innerBox s η) (bound : ∀ x ∈ K, G.W T C s x ≤ a)
+    (near : ∀ x ∈ K, ∀ᶠ (y : I → ℝ) in nhds x, y ∈ G.innerBox s η → G.W T C s y ≤ a → y ∈ K) : G.Island T C s a K
+structure SG.Game.Grows {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (a b : ℝ) (K U : Set (I → ℝ)) : Prop
+number of parameters: 16
+fields:
+  SG.Game.Grows.lt : a < b
+  SG.Game.Grows.sub : K ⊆ U
+  SG.Game.Grows.basin : ∀ s ∈ D, G.Basin T C s b U
+  SG.Game.Grows.aligned : ∀ x ∈ closure U, G.Aligned D η x
+  SG.Game.Grows.old : ∀ s ∈ D, ∀ x ∈ closure U, G.W T C s x ≤ a → x ∈ K
+constructor:
+  SG.Game.Grows.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η : ℝ}
+    {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {a b : ℝ} {K U : Set (I → ℝ)} (lt : a < b)
+    (sub : K ⊆ U) (basin : ∀ s ∈ D, G.Basin T C s b U) (aligned : ∀ x ∈ closure U, G.Aligned D η x)
+    (old : ∀ s ∈ D, ∀ x ∈ closure U, G.W T C s x ≤ a → x ∈ K) : G.Grows T C D a b K U
+SG.Constrained.negative {I : Type} [Fintype I] [DecidableEq I] {x l u : I → ℝ} {f : (I → ℝ) → ℝ}
+  (hc : SG.Constrained f l u x) (hx : x ∈ Set.Icc l u) (hf : ContDiff ℝ 2 f)
+  (ht : ∀ i ∉ SG.freeAt l u x, SG.grad f x i ≠ 0) (hn : SG.Tilt.Nondegenerate f (SG.freeAt l u x) x)
+  (hl : ¬∀ᶠ (y : I → ℝ) in nhds x, y ∈ Set.Icc l u → f x ≤ f y) :
+  ∃ d, SG.Tilt.Free (SG.freeAt l u x) d ∧ SG.second f x d < 0
+SG.Downslope.cover {I : Type} [Fintype I] [DecidableEq I] {x v l u : I → ℝ} {U V : Set (I → ℝ)} {f : (I → ℝ) → ℝ}
+  (h : SG.Downslope l u f x v) (hu : SG.Well (Set.Icc l u) f (f x) U) (hv : SG.Well (Set.Icc l u) f (f x) V)
+  (hp : SG.RayIn U x v) (hm : SG.RayIn V x (-v)) :
+  ∀ᶠ (y : I → ℝ) in nhds x, y ∈ SG.sublevel (Set.Icc l u) f (f x) → y ∈ U ∪ V
+SG.Game.Scene.sides {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {s : S} {η a : ℝ} {C : SG.Smoothing I η} {p : I → ℝ} {U W : Set (I → ℝ)}
+  [∀ (i : I), Nonempty (A i)] (h : G.Scene T C) (hl : D ⊆ Tᶜ) (hs : s ∈ D) (hb : ∀ t ∈ D, G.Basin T C t a U)
+  (ha : G.Aligned D η p) (he : G.Agrees T C D p) (hm : G.Meets T C s a U W p) : ∃ V d, G.Sides T C D a U V p d
+SG.Game.Sides.saddle {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D E : Set S} {s : S} {η a : ℝ} {C : SG.Smoothing I η} {p d : I → ℝ} {U : Set (I → ℝ)}
+  {V : S → Set (I → ℝ)} (h : G.Sides T C D a U V p d) (he : E ⊆ D) (hs : s ∈ E) : G.Saddle T C E s p
+SG.Game.Sides.island {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {s : S} {η a : ℝ} {C : SG.Smoothing I η} {x d : I → ℝ} {U : Set (I → ℝ)}
+  [∀ (i : I), Nonempty (A i)] {Y : S → Set (I → ℝ)} (h : G.Sides T C D a U Y x d) (hs : s ∈ D) :
+  G.Island T C s a (closure U ∪ closure (Y s))
+SG.Game.Web.above {I S : Type} [Fintype I] {U : Set (I → ℝ)} {p d : I → ℝ} {i : I} {A : I → Type}
+  [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype S] {G : SG.Game S A} {T D : Set S} {s : S} {L : SG.Labels S A}
+  {X : SG.Reps S A} {η a : ℝ} {C : SG.Smoothing I η} {B : Set (SG.Joint A)} [∀ (i : I), Nonempty (A i)]
+  (h : G.Web T D L X) (H : G.Obstruction T η) (hb : G.Uses T D L s B) (hx : ¬G.Alone D s (X s B) i)
+  (hu : G.Basin T C s a U) (he : G.W T C s p = a) (hk : ∀ y ∈ closure U, G.Capped T D L X η y) (hc : G.Critical T C s p)
+  (hr : SG.RayIn U p d) (hd : 0 < d i) (y : I → ℝ) : y ∈ closure U → p i ≤ y i
+SG.Game.Scene.levels {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} {η : ℝ} {C : SG.Smoothing I η} [∀ (i : I), Nonempty (A i)] (h : G.Scene T C) :
+  (G.levels T C).Finite
+SG.Game.Patch.grow {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {η a : ℝ} {C : SG.Smoothing I η} {x : I → ℝ} {K : Set (I → ℝ)}
+  [∀ (i : I), Nonempty (A i)] (h : G.Patch T C D a K) (hd : D.Nonempty) (H : G.Scene T C) (hx : x ∈ K)
+  {P : (I → ℝ) → Prop} (hp : ∀ y ∈ K, ∀ᶠ (z : I → ℝ) in nhds y, P z) :
+  ∀ᶠ (b : ℝ) in nhdsWithin a (Set.Ioi a), ∃ U, G.Grows T C D a b K U ∧ ∀ y ∈ closure U, P y
+'SG.Game.Scene.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Sides.saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Sides.island' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Web.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Scene.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Patch.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Game.First {I : Type} [Fintype I] [DecidableEq I] {S : Type} {A : I → Type} [(j : I) → Fintype (A j)]
+  [Fintype S] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (s : S) (a : ℝ) (U : Set (I → ℝ)) (x : I → ℝ)
+  (i : I) : Prop
+number of parameters: 16
+fields:
+  SG.Game.First.basin : G.Basin T C s a U
+  SG.Game.First.here : x ∈ closure U
+  SG.Game.First.floor : G.Floor η s x i
+  SG.Game.First.fresh : ¬G.Touched η s U i
+constructor:
+  SG.Game.First.mk {I : Type} [Fintype I] [DecidableEq I] {S : Type} {A : I → Type} [(j : I) → Fintype (A j)]
+    [Fintype S] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {s : S} {a : ℝ} {U : Set (I → ℝ)}
+    {x : I → ℝ} {i : I} (basin : G.Basin T C s a U) (here : x ∈ closure U) (floor : G.Floor η s x i)
+    (fresh : ¬G.Touched η s U i) : G.First T C s a U x i
+structure SG.Game.Book {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (s : S) (K : Set (I → ℝ)) (x : SG.Profile A)
+  (Z : SG.Quotes S I) (m : Prop) : Prop
+number of parameters: 17
+fields:
+  SG.Game.Book.stays : G.Stays D s x
+  SG.Game.Book.prices : G.FitsPrices T η Z
+  SG.Game.Book.cost : G.Costed T C D s K Z
+  SG.Game.Book.holds : ∀ y ∈ G.family D s η K x m, G.Holds D η s K Z y
+  SG.Game.Book.fresh : ¬m → G.Fresh D η s K Z x
+  SG.Game.Book.thin : m → SG.Thin (G.component D s x)
+constructor:
+  SG.Game.Book.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η : ℝ}
+    {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {s : S} {K : Set (I → ℝ)} {x : SG.Profile A}
+    {Z : SG.Quotes S I} {m : Prop} (stays : G.Stays D s x) (prices : G.FitsPrices T η Z) (cost : G.Costed T C D s K Z)
+    (holds : ∀ y ∈ G.family D s η K x m, G.Holds D η s K Z y) (fresh : ¬m → G.Fresh D η s K Z x)
+    (thin : m → SG.Thin (G.component D s x)) : G.Book T C D s K x Z m
+structure SG.Game.Rim {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (s : S) (U : Set (I → ℝ)) (x : SG.Profile A)
+  (Z : SG.Quotes S I) (m : Prop) : Prop
+number of parameters: 17
+fields:
+  SG.Game.Rim.stays : G.Stays D s x
+  SG.Game.Rim.prices : G.FitsPrices T η Z
+  SG.Game.Rim.cost : G.Costed T C D s (closure U) Z
+  SG.Game.Rim.best : ∀ y ∈ G.family D s η U x m, ∀ p ∈ closure U, G.BestAt D s p Z y
+  SG.Game.Rim.high : ∀ y ∈ G.family D s η U x m,
+      ∀ (i : I), ¬G.Touched η s U i → ∀ p ∈ closure U, G.Strict D s p (Z i) y i
+  SG.Game.Rim.guards : ∀ y ∈ G.family D s η U x m, ∀ (i : I), G.Touched η s U i → G.Guard s y i
+  SG.Game.Rim.fresh : ¬m → G.Fresh D η s U Z x
+  SG.Game.Rim.thin : m → SG.Thin (G.component D s x)
+constructor:
+  SG.Game.Rim.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η : ℝ}
+    {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {s : S} {U : Set (I → ℝ)} {x : SG.Profile A}
+    {Z : SG.Quotes S I} {m : Prop} (stays : G.Stays D s x) (prices : G.FitsPrices T η Z)
+    (cost : G.Costed T C D s (closure U) Z) (best : ∀ y ∈ G.family D s η U x m, ∀ p ∈ closure U, G.BestAt D s p Z y)
+    (high : ∀ y ∈ G.family D s η U x m, ∀ (i : I), ¬G.Touched η s U i → ∀ p ∈ closure U, G.Strict D s p (Z i) y i)
+    (guards : ∀ y ∈ G.family D s η U x m, ∀ (i : I), G.Touched η s U i → G.Guard s y i)
+    (fresh : ¬m → G.Fresh D η s U Z x) (thin : m → SG.Thin (G.component D s x)) : G.Rim T C D s U x Z m
+SG.Game.First.unique {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {s t : S} {i j : I} {η a : ℝ} {C : SG.Smoothing I η}
+  {x y : I → ℝ} {U V : Set (I → ℝ)} (h : G.First T C s a U x i) (H : G.Scene T C) (h' : G.First T C t a V y j)
+  (he : G.W T C s =ᶠ[nhds x] G.W T C t) : x = y ∧ i = j
+SG.Game.Pit.book {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {s : S} {η : ℝ} {C : SG.Smoothing I η} {x : SG.Profile A} {p : I → ℝ}
+  {δ : ℝ → S → I → ℝ} [∀ (i : I), Nonempty (A i)] {z : S → I → ℝ} (h : G.Pit T C D s p z) (hx : G.Deter D s p z x)
+  (hs : G.Source T C D δ s x) : G.Book T C D s {p} x (fun x => z) False
+SG.Game.Book.bottom {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D E : Set S} {s : S} {η : ℝ} {C : SG.Smoothing I η} {x : SG.Profile A} {P : I → I → ℝ}
+  {K : Set (I → ℝ)} {Z : SG.Quotes S I} {m : Prop} (h : G.Book T C D s K x Z m) (hd : D ⊆ Tᶜ) (hs : s ∈ D)
+  (hp : G.Preserves D E s x) (he : E ⊆ D) (hb : ∀ p ∈ K, G.InAll D η p)
+  (hw : ∀ p ∈ K, ∀ t ∈ D, G.W T C t p = G.W T C s p) (ha : ∀ (i : I), G.Anchor T C s K i (P i)) :
+  G.Book T C E s K x (SG.reprice D P Z) m
+SG.Game.Book.near {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {s : S} {η : ℝ} {C : SG.Smoothing I η} {x : SG.Profile A} {K : Set (I → ℝ)}
+  {Z : SG.Quotes S I} {m : Prop} {p : I → ℝ} (h : G.Book T C D s K x Z m) (hp : p ∈ K) :
+  ∀ᶠ (v : I → ℝ) in nhds p, v ∈ G.innerBox s η → G.Tests D η s K x Z m v
+SG.Game.Book.rim {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T D : Set S} {s : S} {η a c : ℝ} {C : SG.Smoothing I η} {x : SG.Profile A} {K U : Set (I → ℝ)}
+  {Z : SG.Quotes S I} {m : Prop} [∀ (i : I), Nonempty (A i)] (h : G.Book T C D s K x Z m) (hf : G.Front T C D s c U)
+  (hk : K ⊆ U) (ha : ∀ p ∈ K, G.W T C s p ≤ a) (hl : ∀ p ∈ U, G.W T C s p ≤ a → p ∈ K)
+  (ht : ∀ (i : I), G.Touched η s U i → G.Touched η s K i) (hz : ∀ (i : I), G.Cheaper T C D c (Z i))
+  (hb : ∀ p ∈ U, G.Tests D η s K x Z m p) : G.Rim T C D s U x Z m
+SG.Game.Rim.highest {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T D E : Set S} {s : S} {i : I} {η a : ℝ} {C : SG.Smoothing I η}
+  {x : SG.Profile A} {P : I → I → ℝ} {U : Set (I → ℝ)} {Z : SG.Quotes S I} {m : Prop} {p : I → ℝ} {δ : ℝ → S → I → ℝ}
+  (h : G.Rim T C D s U x Z m) (hf : G.Front T C D s a U) (hs : G.Source T C D δ s x) (hi : G.First T C s a U p i)
+  (he : G.Highest D E i) (ht : s ∈ E) (ha : ∀ (j : I), G.Anchor T C s (closure U) j (P j)) :
+  G.Book T C E s (closure U) x (SG.reprice D P Z) m
+SG.Game.Book.widen {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T D : Set S} {s : S} {η a : ℝ} {C : SG.Smoothing I η}
+  {x : SG.Profile A} {U : Set (I → ℝ)} {Z : SG.Quotes S I} {m : Prop} (h : G.Book T C D s (closure U) x Z m)
+  (hf : G.Front T C D s a U) (hz : ∀ (i : I), G.Cheaper T C D a (Z i))
+  (hn : ∀ (i : I), G.Touched η s (closure U) i → G.Touched η s U i) (ht : SG.Thin (G.component D s x)) :
+  G.Book T C D s (closure U) x Z True
+'SG.Game.First.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Book.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Book.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Rim.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Book.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Run (S : Type) {I : Type} (A : I → Type) [(i : I) → Fintype (A i)] : Type
+number of parameters: 4
+fields:
+  SG.Run.H : Set S
+  SG.Run.u : I → ℝ
+  SG.Run.w : ℝ
+  SG.Run.top : ℝ
+  SG.Run.r : S → I → ℝ
+  SG.Run.L : SG.Labels S A
+  SG.Run.X : SG.Reps S A
+  SG.Run.δ : ℝ → S → I → ℝ
+constructor:
+  SG.Run.mk {S I : Type} {A : I → Type} [(i : I) → Fintype (A i)] (H : Set S) (u : I → ℝ) (w top : ℝ) (r : S → I → ℝ)
+    (L : SG.Labels S A) (X : SG.Reps S A) (δ : ℝ → S → I → ℝ) : SG.Run S A
+structure SG.Crew (S : Type) {I : Type} (A : I → Type) [(i : I) → Fintype (A i)] : Type
+number of parameters: 4
+fields:
+  SG.Crew.D : Set S
+  SG.Crew.X : SG.Reps S A
+  SG.Crew.δ : ℝ → S → I → ℝ
+  SG.Crew.Z : S → Set (SG.Joint A) → SG.Quotes S I
+  SG.Crew.merged : Prop
+constructor:
+  SG.Crew.mk {S I : Type} {A : I → Type} [(i : I) → Fintype (A i)] (D : Set S) (X : SG.Reps S A) (δ : ℝ → S → I → ℝ)
+    (Z : S → Set (SG.Joint A) → SG.Quotes S I) (merged : Prop) : SG.Crew S A
+structure SG.Game.Seed {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (R : SG.Run S A) : Prop
+number of parameters: 13
+fields:
+  SG.Game.Seed.scene : G.Scene T C
+  SG.Game.Seed.valid : G.Valid T R.H
+  SG.Game.Seed.lt : R.w < R.top
+  SG.Game.Seed.ref : ∀ s ∈ R.H, R.r s = R.u
+  SG.Game.Seed.value : ∀ s ∈ R.H, G.W T C s R.u = R.w
+  SG.Game.Seed.pit : ∀ s ∈ R.H, G.Pit T C R.H s R.u R.r
+  SG.Game.Seed.min : ∀ s ∈ R.H, ∀ v ∈ G.basin T C s R.top R.u, R.w ≤ G.W T C s v
+  SG.Game.Seed.endLevel : ∀ s ∈ R.H,
+      (∀ v ∈ G.innerBox s η, G.W T C s v < R.top) ∨ ∃ p ∈ G.innerBox s η, G.W T C s p = R.top ∧ G.Critical T C s p
+  SG.Game.Seed.rates : G.Rates T R.δ
+  SG.Game.Seed.list : ∀ s ∈ R.H, ¬G.Marked T s → (R.L s).Nonempty
+  SG.Game.Seed.label : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T R.H R.L s B → G.Cell R.H s B ∧ SG.Fits B (R.X s B)
+  SG.Game.Seed.source : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T R.H R.L s B → G.Source T C R.H R.δ s (R.X s B)
+  SG.Game.Seed.deter : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T R.H R.L s B → G.Deter R.H s R.u R.r (R.X s B)
+constructor:
+  SG.Game.Seed.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {R : SG.Run S A}
+    (scene : G.Scene T C) (valid : G.Valid T R.H) (lt : R.w < R.top) (ref : ∀ s ∈ R.H, R.r s = R.u)
+    (value : ∀ s ∈ R.H, G.W T C s R.u = R.w) (pit : ∀ s ∈ R.H, G.Pit T C R.H s R.u R.r)
+    (min : ∀ s ∈ R.H, ∀ v ∈ G.basin T C s R.top R.u, R.w ≤ G.W T C s v)
+    (endLevel :
+      ∀ s ∈ R.H,
+        (∀ v ∈ G.innerBox s η, G.W T C s v < R.top) ∨ ∃ p ∈ G.innerBox s η, G.W T C s p = R.top ∧ G.Critical T C s p)
+    (rates : G.Rates T R.δ) (list : ∀ s ∈ R.H, ¬G.Marked T s → (R.L s).Nonempty)
+    (label : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T R.H R.L s B → G.Cell R.H s B ∧ SG.Fits B (R.X s B))
+    (source : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T R.H R.L s B → G.Source T C R.H R.δ s (R.X s B))
+    (deter : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T R.H R.L s B → G.Deter R.H s R.u R.r (R.X s B)) : G.Seed T C R
+structure SG.Game.Track {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (R : SG.Run S A)
+  (P : SG.Crew S A) (a : ℝ) (K : Set (I → ℝ)) : Prop
+number of parameters: 16
+parents:
+  SG.Game.Track.toPacket : G.Packet T C R P a K
+fields:
+  SG.Game.Record.sub : P.D ⊆ R.H
+  SG.Game.Record.listed : G.Listed T P.D R.L P.X
+  SG.Game.Record.rates : G.Rates T P.δ
+  SG.Game.Record.fits : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T P.D R.L s B → SG.Fits B (P.X s B)
+  SG.Game.Record.source : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T P.D R.L s B → G.Source T C P.D P.δ s (P.X s B)
+  SG.Game.Record.rank : G.HistoryRank T R P
+  SG.Game.Packet.lt : a < R.top
+  SG.Game.Packet.here : R.u ∈ K
+  SG.Game.Packet.island : ∀ s ∈ P.D, G.Island T C s a K
+  SG.Game.Packet.equal : ∀ v ∈ K, ∀ s ∈ P.D, ∀ t ∈ P.D, G.W T C s v = G.W T C t v
+  SG.Game.Packet.book : ∀ (s : S) (B : Set (SG.Joint A)),
+      G.Uses T P.D R.L s B → G.Book T C P.D s K (P.X s B) (P.Z s B) P.merged
+  SG.Game.Packet.access : ∀ (s : S) (B : Set (SG.Joint A)),
+      G.Uses T P.D R.L s B → ∀ (i : I) (b : ℝ), a < b → G.Access T C R P.D b (P.Z s B i)
+  SG.Game.Track.web : G.Web T P.D R.L P.X
+  SG.Game.Track.aligned : ∀ v ∈ K, G.Aligned P.D η v
+constructor:
+  SG.Game.Track.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {R : SG.Run S A}
+    {P : SG.Crew S A} {a : ℝ} {K : Set (I → ℝ)} (toPacket : G.Packet T C R P a K) (web : G.Web T P.D R.L P.X)
+    (aligned : ∀ v ∈ K, G.Aligned P.D η v) : G.Track T C R P a K
+field notation resolution order:
+  SG.Game.Track, SG.Game.Packet, SG.Game.Record
+structure SG.Game.Band {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (R : SG.Run S A)
+  (P : SG.Crew S A) (a : ℝ) (U : Set (I → ℝ)) : Prop
+number of parameters: 16
+parents:
+  SG.Game.Band.toRecord : G.Record T C R P
+fields:
+  SG.Game.Record.sub : P.D ⊆ R.H
+  SG.Game.Record.listed : G.Listed T P.D R.L P.X
+  SG.Game.Record.rates : G.Rates T P.δ
+  SG.Game.Record.fits : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T P.D R.L s B → SG.Fits B (P.X s B)
+  SG.Game.Record.source : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T P.D R.L s B → G.Source T C P.D P.δ s (P.X s B)
+  SG.Game.Record.rank : G.HistoryRank T R P
+  SG.Game.Band.le : a ≤ R.top
+  SG.Game.Band.here : R.u ∈ U
+  SG.Game.Band.web : G.Web T P.D R.L P.X
+  SG.Game.Band.front : ∀ s ∈ P.D, G.Front T C P.D s a U
+  SG.Game.Band.aligned : ∀ v ∈ closure U, G.Aligned P.D η v
+  SG.Game.Band.touched : ∀ s ∈ P.D, ∀ (i : I), G.Touched η s (closure U) i → G.Touched η s U i
+  SG.Game.Band.book : ∀ (s : S) (B : Set (SG.Joint A)),
+      G.Uses T P.D R.L s B → G.Book T C P.D s (closure U) (P.X s B) (P.Z s B) P.merged
+  SG.Game.Band.access : ∀ (s : S) (B : Set (SG.Joint A)),
+      G.Uses T P.D R.L s B → ∀ (i : I), G.Access T C R P.D a (P.Z s B i)
+constructor:
+  SG.Game.Band.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {R : SG.Run S A}
+    {P : SG.Crew S A} {a : ℝ} {U : Set (I → ℝ)} (toRecord : G.Record T C R P) (le : a ≤ R.top) (here : R.u ∈ U)
+    (web : G.Web T P.D R.L P.X) (front : ∀ s ∈ P.D, G.Front T C P.D s a U)
+    (aligned : ∀ v ∈ closure U, G.Aligned P.D η v)
+    (touched : ∀ s ∈ P.D, ∀ (i : I), G.Touched η s (closure U) i → G.Touched η s U i)
+    (book :
+      ∀ (s : S) (B : Set (SG.Joint A)),
+        G.Uses T P.D R.L s B → G.Book T C P.D s (closure U) (P.X s B) (P.Z s B) P.merged)
+    (access : ∀ (s : S) (B : Set (SG.Joint A)), G.Uses T P.D R.L s B → ∀ (i : I), G.Access T C R P.D a (P.Z s B i)) :
+    G.Band T C R P a U
+field notation resolution order:
+  SG.Game.Band, SG.Game.Record
+def SG.Game.Crossing : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] →
+        [inst_1 : DecidableEq I] →
+          [inst_2 : Fintype S] →
+            [inst_3 : ∀ (i : I), Nonempty (A i)] → {η : ℝ} → SG.Game S A → Set S → SG.Smoothing I η → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] [∀ (i : I), Nonempty (A i)] {η} G T C =>
+  ∀ (R : SG.Run S A) (P : SG.Crew S A) (a : ℝ) (U : Set (I → ℝ)) (Y : S → Set (I → ℝ)) (p d : I → ℝ),
+    G.Seed T C R →
+      G.Band T C R P a U →
+        G.Sides T C P.D a U Y p d →
+          a < R.top → (∀ (R' : SG.Run S A), G.Seed T C R' → R'.top = a → G.Finished T C R') → ∃ Q K, G.Track T C R Q a K
+SG.Game.Seed.start {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {η : ℝ} {C : SG.Smoothing I η} {R : SG.Run S A}
+  (h : G.Seed T C R) : ∃ P, G.Track T C R P R.w {R.u}
+SG.Game.Track.maximum {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {η a : ℝ} {C : SG.Smoothing I η} {K : Set (I → ℝ)}
+  {R : SG.Run S A} {P : SG.Crew S A} (h : G.Track T C R P a K) (H : G.Seed T C R) :
+  ∃ b U, G.Accept T C R P a K b U ∧ ∀ (c : ℝ) (V : Set (I → ℝ)), G.Accept T C R P a K c V → c ≤ b
+SG.Game.Accept.cut {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {i : I} {η a b : ℝ} {C : SG.Smoothing I η} {p : I → ℝ}
+  {K U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} (g : G.Accept T C R P a K b U) (h : G.Track T C R P a K)
+  (H : G.Seed T C R) (he : G.Highest P.D E i) (hn : E.Nonempty) (hf : ∀ s ∈ E, G.First T C s b U p i) :
+  ∃ Q, Q.D ⊆ E ∧ G.Track T C R Q b (closure U)
+SG.Game.Track.advance {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {η : ℝ} {C : SG.Smoothing I η} {R : SG.Run S A}
+  {P : SG.Crew S A} {a : ℝ} {K : Set (I → ℝ)} (h : G.Track T C R P a K) (H : G.Seed T C R) :
+  G.Finished T C R ∨ ∃ Q b U Y p d, a < b ∧ b < R.top ∧ G.Band T C R Q b U ∧ G.Sides T C Q.D b U Y p d
+SG.Game.Seed.finish {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {η : ℝ} {C : SG.Smoothing I η} (hx : G.Crossing T C)
+  {R : SG.Run S A} (H : G.Seed T C R) : G.Finished T C R
+SG.Game.Band.final {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {η : ℝ} {C : SG.Smoothing I η} {U : Set (I → ℝ)}
+  {R : SG.Run S A} {P : SG.Crew S A} {x : S → SG.Profile A} (h : G.Band T C R P R.top U) (hr : R.H = Tᶜ)
+  (hx : ∀ (s : S) (B : Set (SG.Joint A)), R.X s B = x s) (ha : ∀ (s : S), ∀ v ∈ G.innerBox s η, G.W T C s v < R.top) :
+  G.FinalData T C x
+SG.Game.uniform_of_crossing {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I]
+  [Fintype S] [∀ (i : I), Nonempty (A i)] [Nonempty I] (G : SG.Game S A)
+  (hc : ∀ (F : SG.Game S A) (T : Set S) (η : ℝ) (C : SG.Smoothing I η), F.Crossing T C) : G.HasUniform
+'SG.Game.Seed.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Track.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Accept.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Track.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Seed.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Band.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.uniform_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Game.Junction {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (R : SG.Run S A)
+  (P : SG.Crew S A) (a : ℝ) (U : Set (I → ℝ)) (Y : S → Set (I → ℝ)) (p d : I → ℝ) : Prop
+number of parameters: 19
+fields:
+  SG.Game.Junction.seed : G.Seed T C R
+  SG.Game.Junction.band : G.Band T C R P a U
+  SG.Game.Junction.sides : G.Sides T C P.D a U Y p d
+  SG.Game.Junction.lt : a < R.top
+constructor:
+  SG.Game.Junction.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {R : SG.Run S A}
+    {P : SG.Crew S A} {a : ℝ} {U : Set (I → ℝ)} {Y : S → Set (I → ℝ)} {p d : I → ℝ} (seed : G.Seed T C R)
+    (band : G.Band T C R P a U) (sides : G.Sides T C P.D a U Y p d) (lt : a < R.top) : G.Junction T C R P a U Y p d
+structure SG.Game.Peak {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (D : Set S) (Y : S → Set (I → ℝ)) (E : Set S) (v : I → ℝ)
+  (b : ℝ) : Prop
+number of parameters: 16
+fields:
+  SG.Game.Peak.sub : E ⊆ D
+  SG.Game.Peak.nonempty : E.Nonempty
+  SG.Game.Peak.mem : ∀ s ∈ E, v ∈ Y s
+  SG.Game.Peak.value : ∀ s ∈ E, G.W T C s v = b
+  SG.Game.Peak.min : ∀ s ∈ E, ∀ y ∈ Y s, b ≤ G.W T C s y
+  SG.Game.Peak.smaller : ∀ t ∈ D, t ∉ E → ∃ y ∈ Y t, G.W T C t y < b
+constructor:
+  SG.Game.Peak.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] {η : ℝ}
+    {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {D : Set S} {Y : S → Set (I → ℝ)} {E : Set S} {v : I → ℝ}
+    {b : ℝ} (sub : E ⊆ D) (nonempty : E.Nonempty) (mem : ∀ s ∈ E, v ∈ Y s) (value : ∀ s ∈ E, G.W T C s v = b)
+    (min : ∀ s ∈ E, ∀ y ∈ Y s, b ≤ G.W T C s y) (smaller : ∀ t ∈ D, t ∉ E → ∃ y ∈ Y t, G.W T C t y < b) :
+    G.Peak T C D Y E v b
+structure SG.Game.Launch {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (R : SG.Run S A)
+  (P : SG.Crew S A) (a : ℝ) (U : Set (I → ℝ)) (Y : S → Set (I → ℝ)) (p d : I → ℝ) (E : Set S) (v : I → ℝ) (b : ℝ)
+  (z : S → I → ℝ) : Prop
+number of parameters: 23
+parents:
+  SG.Game.Launch.toJunction : G.Junction T C R P a U Y p d
+fields:
+  SG.Game.Junction.seed : G.Seed T C R
+  SG.Game.Junction.band : G.Band T C R P a U
+  SG.Game.Junction.sides : G.Sides T C P.D a U Y p d
+  SG.Game.Junction.lt : a < R.top
+  SG.Game.Launch.peak : G.Peak T C P.D Y E v b
+  SG.Game.Launch.prices : G.Prices T η z
+  SG.Game.Launch.access : G.Access T C R P.D a z
+  SG.Game.Launch.margin : G.Margin E η z
+  SG.Game.Launch.cheaper : G.Cheaper T C E b z
+  SG.Game.Launch.upper : ∀ s ∈ P.D, z s ∈ Y s
+  SG.Game.Launch.ref : ∀ s ∈ E, z s = v
+constructor:
+  SG.Game.Launch.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {R : SG.Run S A}
+    {P : SG.Crew S A} {a : ℝ} {U : Set (I → ℝ)} {Y : S → Set (I → ℝ)} {p d : I → ℝ} {E : Set S} {v : I → ℝ} {b : ℝ}
+    {z : S → I → ℝ} (toJunction : G.Junction T C R P a U Y p d) (peak : G.Peak T C P.D Y E v b)
+    (prices : G.Prices T η z) (access : G.Access T C R P.D a z) (margin : G.Margin E η z)
+    (cheaper : G.Cheaper T C E b z) (upper : ∀ s ∈ P.D, z s ∈ Y s) (ref : ∀ s ∈ E, z s = v) :
+    G.Launch T C R P a U Y p d E v b z
+field notation resolution order:
+  SG.Game.Launch, SG.Game.Junction
+structure SG.Game.Return {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (R : SG.Run S A)
+  (P : SG.Crew S A) (a : ℝ) (U : Set (I → ℝ)) (Y : S → Set (I → ℝ)) (p d : I → ℝ) (E : Set S) (v : I → ℝ) (b : ℝ)
+  (z : S → I → ℝ) (X : SG.Reps S A) (Q : SG.Crew S A) (V : Set (I → ℝ)) : Prop
+number of parameters: 26
+parents:
+  SG.Game.Return.toLaunch : G.Launch T C R P a U Y p d E v b z
+fields:
+  SG.Game.Junction.seed : G.Seed T C R
+  SG.Game.Junction.band : G.Band T C R P a U
+  SG.Game.Junction.sides : G.Sides T C P.D a U Y p d
+  SG.Game.Junction.lt : a < R.top
+  SG.Game.Launch.peak : G.Peak T C P.D Y E v b
+  SG.Game.Launch.prices : G.Prices T η z
+  SG.Game.Launch.access : G.Access T C R P.D a z
+  SG.Game.Launch.margin : G.Margin E η z
+  SG.Game.Launch.cheaper : G.Cheaper T C E b z
+  SG.Game.Launch.upper : ∀ s ∈ P.D, z s ∈ Y s
+  SG.Game.Launch.ref : ∀ s ∈ E, z s = v
+  SG.Game.Return.start : G.Seed T C (G.child E v b a z X)
+  SG.Game.Return.finish : G.Band T C (G.child E v b a z X) Q a V
+constructor:
+  SG.Game.Return.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {R : SG.Run S A}
+    {P : SG.Crew S A} {a : ℝ} {U : Set (I → ℝ)} {Y : S → Set (I → ℝ)} {p d : I → ℝ} {E : Set S} {v : I → ℝ} {b : ℝ}
+    {z : S → I → ℝ} {X : SG.Reps S A} {Q : SG.Crew S A} {V : Set (I → ℝ)}
+    (toLaunch : G.Launch T C R P a U Y p d E v b z) (start : G.Seed T C (G.child E v b a z X))
+    (finish : G.Band T C (G.child E v b a z X) Q a V) : G.Return T C R P a U Y p d E v b z X Q V
+field notation resolution order:
+  SG.Game.Return, SG.Game.Launch, SG.Game.Junction
+SG.Game.Band.move {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {s : S} {η a : ℝ} {C : SG.Smoothing I η} {p : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {B : Set (SG.Joint A)} {z : S → I → ℝ} (h : G.Band T C R P a U)
+  (H : G.Seed T C R) (hu : G.Uses T P.D R.L s B) (hp : p ∈ closure U) (he : G.W T C s p = a) (hc : G.Critical T C s p)
+  (hz : G.Prices T η z) (ha : G.Access T C R P.D a z) : G.Deter P.D s p z (P.X s B)
+SG.Game.Junction.peak {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {η a : ℝ} {C : SG.Smoothing I η} {p : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  (h : G.Junction T C R P a U Y p d) : ∃ E v b, G.Peak T C P.D Y E v b
+SG.Game.Junction.valid {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  (h : G.Junction T C R P a U Y p d) (k : G.Peak T C P.D Y E v b) : G.Valid T E
+SG.Game.Junction.launch {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  (h : G.Junction T C R P a U Y p d) (k : G.Peak T C P.D Y E v b) : ∃ z, G.Launch T C R P a U Y p d E v b z
+SG.Game.into_path {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T : Set S} {s : S} {η a : ℝ} {C : SG.Smoothing I η} {U : Set (I → ℝ)}
+  {z w : S → I → ℝ} (H : G.Scene T C) (hs : s ∉ T) (ha : -(η ^ 2 / 8) ≤ a) (hu : G.Basin T C s a U)
+  (hz : G.Prices T η z) (hw : G.Prices T η w) (hj : ∀ t ∉ T, JoinedIn (G.below T C t a) (z t) (w t)) :
+  G.intoCount s U z = G.intoCount s U w
+SG.Game.Launch.turn {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ} {Z : Type}
+  {l : Filter Z} {f : Z → I → ℝ} {k : Prop} (h : G.Launch T C R P a U Y p d E v b z) (hs : s ∈ P.D)
+  (hf : Filter.Tendsto f l (nhds p)) (hb : ∀ᶠ (r : Z) in l, G.InAll P.D η (f r)) (hk : ∀ᶠ (r : Z) in l, f r ∈ Y s ↔ k) :
+  ∀ᶠ (r : Z) in l,
+    G.intoCount s (Y s) (SG.fill P.D (f r) z) =
+      (if k then G.stayingCount P.D s p z else 0) + G.leavingCount P.D s p z (Y s)
+SG.Game.Launch.count_eq {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  (h : G.Launch T C R P a U Y p d E v b z) (hs : s ∈ E) : G.stayingCount E s v z = G.stayingCount P.D s p z
+SG.Game.Launch.card {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  (h : G.Launch T C R P a U Y p d E v b z) (hs : s ∈ P.D) : G.stayingCount P.D s p z = ↑(G.activeCells P.D s p z).card
+SG.Game.Launch.positive {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  (h : G.Launch T C R P a U Y p d E v b z) (hs : s ∈ E) (hn : ¬G.Marked T s) : (G.activeCells E s v z).Nonempty
+SG.Game.Launch.recurse {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  (h : G.Launch T C R P a U Y p d E v b z) (ih : ∀ (R' : SG.Run S A), G.Seed T C R' → R'.top = a → G.Finished T C R') :
+  ∃ X Q V, G.Return T C R P a U Y p d E v b z X Q V
+'SG.Game.Band.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Junction.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Junction.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Launch.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Launch.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Launch.recurse' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure SG.Game.Pairing {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {η : ℝ} (G : SG.Game S A) (T : Set S) (C : SG.Smoothing I η) (R : SG.Run S A)
+  (P : SG.Crew S A) (a : ℝ) (U : Set (I → ℝ)) (Y : S → Set (I → ℝ)) (p d : I → ℝ) (E : Set S) (v : I → ℝ) (b : ℝ)
+  (z : S → I → ℝ) (X : SG.Reps S A) (Q : SG.Crew S A) (V : Set (I → ℝ)) (s : S) (B J L : Set (SG.Joint A)) : Prop
+number of parameters: 30
+parents:
+  SG.Game.Pairing.toReturn : G.Return T C R P a U Y p d E v b z X Q V
+fields:
+  SG.Game.Junction.seed : G.Seed T C R
+  SG.Game.Junction.band : G.Band T C R P a U
+  SG.Game.Junction.sides : G.Sides T C P.D a U Y p d
+  SG.Game.Junction.lt : a < R.top
+  SG.Game.Launch.peak : G.Peak T C P.D Y E v b
+  SG.Game.Launch.prices : G.Prices T η z
+  SG.Game.Launch.access : G.Access T C R P.D a z
+  SG.Game.Launch.margin : G.Margin E η z
+  SG.Game.Launch.cheaper : G.Cheaper T C E b z
+  SG.Game.Launch.upper : ∀ s ∈ P.D, z s ∈ Y s
+  SG.Game.Launch.ref : ∀ s ∈ E, z s = v
+  SG.Game.Return.start : G.Seed T C (G.child E v b a z X)
+  SG.Game.Return.finish : G.Band T C (G.child E v b a z X) Q a V
+  SG.Game.Pairing.old : G.Uses T Q.D R.L s B
+  SG.Game.Pairing.new : G.Uses T Q.D (G.child E v b a z X).L s J
+  SG.Game.Pairing.shape : G.Simple P.D s p z L
+  SG.Game.Pairing.lowFits : SG.Fits L (P.X s B)
+  SG.Game.Pairing.highFits : SG.Fits L (Q.X s J)
+constructor:
+  SG.Game.Pairing.mk {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+    [∀ (i : I), Nonempty (A i)] {η : ℝ} {G : SG.Game S A} {T : Set S} {C : SG.Smoothing I η} {R : SG.Run S A}
+    {P : SG.Crew S A} {a : ℝ} {U : Set (I → ℝ)} {Y : S → Set (I → ℝ)} {p d : I → ℝ} {E : Set S} {v : I → ℝ} {b : ℝ}
+    {z : S → I → ℝ} {X : SG.Reps S A} {Q : SG.Crew S A} {V : Set (I → ℝ)} {s : S} {B J L : Set (SG.Joint A)}
+    (toReturn : G.Return T C R P a U Y p d E v b z X Q V) (old : G.Uses T Q.D R.L s B)
+    (new : G.Uses T Q.D (G.child E v b a z X).L s J) (shape : G.Simple P.D s p z L) (lowFits : SG.Fits L (P.X s B))
+    (highFits : SG.Fits L (Q.X s J)) : G.Pairing T C R P a U Y p d E v b z X Q V s B J L
+field notation resolution order:
+  SG.Game.Pairing, SG.Game.Return, SG.Game.Launch, SG.Game.Junction
+SG.Game.Return.lift {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U V : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  {Q : SG.Crew S A} {X : SG.Reps S A} {J : Set (SG.Joint A)} (h : G.Return T C R P a U Y p d E v b z X Q V)
+  (hu : G.Uses T Q.D (G.child E v b a z X).L s J) : G.Feasible P.D s p z (Q.X s J)
+SG.Game.Return.bijection {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U V : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  {Q : SG.Crew S A} {X : SG.Reps S A} (h : G.Return T C R P a U Y p d E v b z X Q V) (hs : s ∈ Q.D)
+  (hn : ¬G.Marked T s) :
+  Finset.image (fun J => G.component P.D s (Q.X s J)) (G.activeCells E s v z) = G.activeCells P.D s p z
+SG.Game.Pairing.choose {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U V : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {B : Set (SG.Joint A)} {z : S → I → ℝ} {Y : S → Set (I → ℝ)}
+  {d : I → ℝ} {Q : SG.Crew S A} {X : SG.Reps S A} {J L : Set (SG.Joint A)}
+  (h : G.Pairing T C R P a U Y p d E v b z X Q V s B J L) :
+  ∃ x ∈ G.family P.D s η (closure U) (P.X s B) True,
+    x ∈ G.family Q.D s η (closure V) (Q.X s J) True ∧
+      G.Source T C Q.D (SG.Game.switchRates Q.δ P.δ fun i => 0 < d i) s x
+SG.Game.Pairing.combine {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {s : S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U V : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {B : Set (SG.Joint A)} {z : S → I → ℝ} {Y : S → Set (I → ℝ)}
+  {d : I → ℝ} {Q : SG.Crew S A} {X : SG.Reps S A} {J L : Set (SG.Joint A)}
+  (h : G.Pairing T C R P a U Y p d E v b z X Q V s B J L) :
+  ∃ x Z,
+    SG.Fits B x ∧
+      G.Source T C Q.D (SG.Game.switchRates Q.δ P.δ fun i => 0 < d i) s x ∧
+        G.Book T C Q.D s (closure U ∪ closure V) x Z True ∧ ∀ (i : I) (c : ℝ), a < c → G.Access T C R Q.D c (Z i)
+SG.Game.Return.merge {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] {G : SG.Game S A} {T E : Set S} {η a b : ℝ} {C : SG.Smoothing I η} {p v : I → ℝ}
+  {U V : Set (I → ℝ)} {R : SG.Run S A} {P : SG.Crew S A} {z : S → I → ℝ} {Y : S → Set (I → ℝ)} {d : I → ℝ}
+  {Q : SG.Crew S A} {X : SG.Reps S A} (h : G.Return T C R P a U Y p d E v b z X Q V) :
+  ∃ W, G.Track T C R W a (closure U ∪ closure V)
+SG.Game.crossing {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] (G : SG.Game S A) (T : Set S) {η : ℝ} (C : SG.Smoothing I η) : G.Crossing T C
+SG.Game.uniform {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] (G : SG.Game S A) : G.HasUniform
+SG.Game.uniform_explicit {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] (G : SG.Game S A) :
+  ∃ g,
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ σ K,
+          0 < K ∧
+            ∀ (k : ℕ),
+              K ≤ k →
+                ∀ (z : S) (i : I),
+                  |G.total k z σ i / ↑k - g z i| ≤ ε ∧
+                    ∀ (π : SG.History S A → S → SG.Law (A i)),
+                      G.total k z (fun h s => Function.update (σ h s) i (π h s)) i / ↑k ≤ g z i + ε
+'SG.Game.Return.bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Pairing.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.Pairing.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.uniform_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

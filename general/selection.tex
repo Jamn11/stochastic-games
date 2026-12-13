@@ -1,0 +1,161 @@
+\section{Selection at minima}\label{sec:choose}
+
+We give the details for a general local minimum $y$ on $H$ as in Section~\ref{sec:descent}, as well as the common global minimum $u$ with $H=L$. At the global minimum every ordinary state admits only equilibria staying in $L$, by \eqref{eq:stage}. We will choose one equilibrium at each ordinary state simultaneously. At a local minimum we can choose a representative in each of the ordinary components with nonzero index. The auxiliary comparisons in this section are used only to select limits.
+
+\subsection{Discounts depending on the candidate play}
+
+The following rule for adapting the discounts is used at the global selection only. At a local selection use a common $\lambda$ for all states and players.
+
+Let $x=(x_s)_{s\in L}$ be a candidate profile of products. For $B\in\mathcal P$ and $0<\lambda<1$ define $\pi_B^\lambda(x)$ as the invariant distribution of the following chain on $B$. With probability $1-\lambda$ try the transition at $x_s$, keeping the result if in $B$. In all other cases restart uniformly in $B$. Every entry of the resulting matrix is positive, giving a unique invariant distribution which depends continuously on $x$ by compactness and invariance. Set
+\[
+  a_i^B(x)=\sum_{s\in B}\pi_B^\lambda(x)_s\,\ri^i(s,x_s).
+\]
+Choose $\lambda_i^B(x)\in[\lambda^2,\lambda]$ equal to $\lambda$ for $a_i^B\le m_i(B)-\sqrt\lambda$, equal to $\lambda^2$ for $a_i^B\ge m_i(B)$, and interpolate linearly between. Hence
+\begin{equation}\label{eq:discountchoice}
+         \lambda_i^B(a_i^B-m_i(B))\le\lambda^2 .
+\end{equation}
+This choice prevents a live surplus from offsetting an unfavorable exit in the later estimate. It retains weight $\lambda$ when there is a substantial live shortfall.
+
+In the global selection perform the comparison procedure below at all states, using the original one-stage games even at states of marked classes. Those states' selected products are not used to prescribe any transitions in the argument. In a local selection only one ordinary state at a time is considered. We use \emph{global} only for the first simultaneous choice, even if a later local selection has $H=L$ as well.
+
+At $s\in B$ use $\alpha=\lambda_i^B(x)$ for player $i$ in the global selection, and $\alpha=\lambda$ in a local selection. Compute the discounted advantage
+\[
+ D_{si}^{\alpha}(a)=
+      \alpha(\ri^i(s,a)-u_\alpha(s))+
+      (1-\alpha)\left(g_s^i(a)+\sum_{t\in L}Q_s(t\mid a)u_\alpha(t)-u_\alpha(s)\right),
+\]
+where $u_\alpha$ is the vector for $i$ in \eqref{eq:discount}. For fixed $\alpha$ the maximum against any rival product is nonnegative. Choose $\Delta=\Delta(\lambda)>0$ tending to zero that bounds both $\norm{u_\alpha-m_i}$ and $|D_{si}^\alpha(a)-V_{si}(a)|$ for all players, states, profiles and $\alpha\in[\lambda^2,\lambda]$. Put $t=\sqrt{\Delta}$. The parameter $t$ in this selection is a real number, separate from the use of $t$ for a successor state.
+
+\subsection{Protecting against one rival's change}
+
+Fix a state $s\in H$ and put $I_s=\{i:y_i=m_i(s)-d\}$. When $y=u$ and $H=L$ these sets all equal $I$ by Lemma~\ref{lm:global}. Suppress the state index except in $I_s$. In the following comparison keep the current rivals and $\alpha$ fixed. On alternative mixed actions $z_i$ form the list
+\[
+           L_0(z_i)=0,\qquad
+ L_{j,b}(z_i)=V_i(z_i,b,x_{-\{i,j\}})\quad(j\ne i,\ b\in A_j).
+\]
+In $L_{j,b}$ the action $b$ is that of $j$. Let $\mathcal E$ index the list and $h_i=-\min_e L_e(x_i)\ge0$. Define the scale
+\[
+  T_i=\begin{cases}
+       t,& i\in I_s,\\[2pt]
+       \max\big\{t,\sqrt{\max_b V_i(b,x_{-i})}\big\},&i\notin I_s .
+       \end{cases}
+\]
+The square root exists by \eqref{eq:V}. The scale for $i\notin I_s$ accounts for possible small gains in $V_i$ from reaching other live states. Let $c_i$ be zero for $h_i\le\sqrt{T_i}$, equal to $T_i$ for $h_i\ge 2\sqrt{T_i}$, with linear interpolation. Take the unique minimizer $w$ over $\Delta(\mathcal E)$ of
+\[
+                      \sum_e w_e L_e(x_i)+t^2|w|^2.
+\]
+It depends continuously on the candidate by uniqueness, strict convexity and compactness. Define the comparison, linear in the alternative $z_i$, by
+\[
+       J_i(z_i)=D_i^\alpha(z_i,x_{-i})+c_i\sum_e w_e L_e(z_i).
+\]
+The use of a penalty that switches off when the inequalities nearly hold is important for the next bound.
+
+\begin{lemma}[Discounted advantage after perturbation]\label{lm:guard}
+If $x_i$ maximizes $J_i(z_i)+B(z_i)$, where $B$ is any nonnegative linear function on the simplex, then whenever $T_i$ is sufficiently small, uniformly in the candidate,
+\[
+                  D_i^\alpha(x)+B(x_i)\ge0 .
+\]
+When $h_i\ge 2\sqrt{T_i}$ the left hand side is at least $T_i h_i/2$.
+\end{lemma}
+\begin{proof}
+Against the candidate rivals, make additional independent substitutions. Rival $j$ substitutes $b$ with probability $c_i w_{j,b}$ for each $b$, and otherwise uses the given mixture. Against these rivals some action obtains discounted advantage at least zero. Expand by no substitutions, one substitution and multiple substitutions. The no-substitution probability is $1-c_i\sum_{j,b}w_{j,b}+O(c_i^2)$. The probability of just $(j,b)$ is $c_i w_{j,b}+O(c_i^2)$, and the rest total $O(c_i^2)$. Divide by the no-substitution probability, which tends uniformly to one. Since all advantages are bounded and replacing a substituted $D_i^\alpha$ by $V_i$ costs at most $\Delta$, we obtain
+\[
+             \max_{z_i} J_i(z_i)\ \ge\ -C(c_i^2+c_i\Delta)
+\]
+for a fixed constant $C$. By comparison to a point mass on a minimizing $e$, $\sum_e w_e L_e(x_i)\le-h_i+t^2$. Thus
+\[
+ D_i^\alpha(x)+B(x_i)\ \ge\
+                    c_i\big(h_i-t^2-C(c_i+\Delta)\big).
+\]
+For $c_i>0$ we have $h_i>\sqrt{T_i}$, $c_i\le T_i$ and $\Delta=t^2\le T_i^2$, so the factor in parentheses is at least $h_i/2$ for sufficiently small $T_i$. This proves both assertions.
+\end{proof}
+
+
+\subsection{Selecting representatives}\label{sec:reps}
+
+At state $s$ write $p=p_H$ and
+\[
+  H_i(a)=g_s^i(a)+\sum_{v\in L\setminus H}Q_s(v\mid a)z_v^i-p(a)y_i .
+\]
+Thus $H_i$ is the one-stage comparison minus $y_i$. For $i\in I_s$, $m_i(s)$ is maximal in $H$ and
+\begin{equation}\label{eq:dominate}
+             H_i(a)\ge V_{si}(a)+\epsilon_0 p(a)
+\end{equation}
+for some $\epsilon_0>0$. Indeed by \eqref{eq:pricegap} the difference is the sum of the internal terms $Q_s(v\mid a)(m_i(s)-m_i(v))$, the terms $Q_s(v\mid a)(z_v^i-m_i(v)+d)$ outside $H$ in $L$, and $d p_s(a)$ for true terminals. The coefficients on exits are positive by interior prices.
+
+Use $\sigma=t^{1/4}$ and the following comparison vectors at the current candidate, extending the formulas linearly in the alternative action:
+\begin{itemize}
+\item For $i\in I_s$ use
+\[
+             K_i=J_i+(1-\sigma)(H_i-V_{si}).
+\]
+\item For $i\notin I_s$ use $tJ_i$ on actions with departure rate $p\le t^{1/4}$ and $H_i$ on actions with $p\ge 2t^{1/4}$, interpolating with weight on $H_i$ varying linearly from zero to one in between.
+\end{itemize}
+These comparisons are continuous and converge uniformly to $H_i$. For the first case use $c_i\le t$, and for the second use $|H_i|\le 2t^{1/4}$ whenever the score has a nonzero weight on $tJ_i$. At each $\lambda$ choose a fixed point with supported actions maximizing all modified comparisons. In the global selection, use Brouwer's theorem on the product of simplices for the entire list of states, with projection as in Section~\ref{sec:descent}. In a local selection for a component of nonzero index, fixed points exist near its isolated part for every sufficiently small $\lambda$, by uniform convergence and straight homotopy with no fixed points on an isolating boundary. Use such points and take a convergent subsequence. Their limit belongs to the chosen part by isolation. Each subsequent application can take a further subsequence of the preceding sequence of $\lambda$'s. More explicitly, keep the preceding sequence together with all earlier choices. For each new component choose points at its sufficiently late indices, then pass to a subsequence along which these new points converge. Earlier limits and eventual inequalities are preserved. There are only finitely many applications, as will follow from Section~\ref{sec:recursion}.
+
+Write $x^\lambda\to x$ at a state under consideration, suppressing its state index. The limit is an equilibrium in the indicated one-stage game, staying in $H$ and feasible at $y$. For the global choice this follows from \eqref{eq:stage} at the common minimum. For a local choice it follows from the isolating neighborhood. Recall that $V_i$ below always uses the original vector $m$.
+
+\begin{proposition}[Properties of a selection]\label{prop:select}
+All unilateral exits from $H$ at the selected $x$ are strictly deterred, meaning $R_e^i<y_i$ for an exit of $i$. For a player satisfying
+\begin{equation}\label{eq:eligible}
+        \max_b V_i(b,x_{-i})=0,\qquad
+         V_i(b,x_{-i})<0\ \text{if}\ p(b,x_{-i})>0 ,
+\end{equation}
+we have
+\begin{equation}\label{eq:guard}
+       V_i(x)=0,\qquad V_i(b_j,x_{-j})\ge0
+                   \quad (j\ne i,\ b_j\in A_j).
+\end{equation}
+Every $i\in I_s$ satisfies \eqref{eq:eligible}. Furthermore, for each player satisfying \eqref{eq:eligible}, eventually all supported actions of $x_i^\lambda$ have $V_i(b,x_{-i})=0$, and
+\begin{equation}\label{eq:Dsel}
+  D_i^\alpha(x^\lambda)
+    +\one_{\{i\in I_s\}}(1-\sigma)(H_i-V_i)(x^\lambda)\ \ge0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $i\in I_s$ every action staying in $H$ against the limiting rivals has $V_i\le0$ by maximality of $m_i(s)$. Others have $V_i<0$ by feasibility and \eqref{eq:dominate}. Thus \eqref{eq:V} gives \eqref{eq:eligible}. For such $i$, \eqref{eq:Dsel} follows from Lemma~\ref{lm:guard} with the nonnegative added comparison $(1-\sigma)(H_i-V_i)$, since $T_i=t$. The left hand side of \eqref{eq:Dsel} is at most $H_i(x^\lambda)+\Delta$.
+
+First $P_\lambda=p(x^\lambda)=O(\Delta)$. Otherwise pass to a subsequence with $P_\lambda/\Delta\to\infty$ and convergent conditional departure rewards. By the last bound the limiting reward $R$ has $R_i\ge y_i$ on $I_s$. It is a combination of binding or joint exit rewards by Section~\ref{sec:expand}. Lemma~\ref{lm:dir} gives $\nabla W_s(y)\cdot(R-y)<0$, since genuine terminals or destinations of strictly lower cost account for every exit. But at a local minimum on $C_s$, the gradient is nonnegative on $I_s$, nonpositive on the upper faces and zero in free coordinates. The upper bound $R_i\le1-r$ gives the opposite weak inequality.
+
+Consequently the left hand side of \eqref{eq:Dsel} for $i\in I_s$ is at most $O(\Delta)$. By the second bound of Lemma~\ref{lm:guard} we have $h_i\le2\sqrt t$ for large indices since $\Delta=t^2$. Thus all rival changes satisfy the second inequality of \eqref{eq:guard} at the limit. Also $\sigma (H_i-V_i)(x^\lambda)\le H_i(x^\lambda)+\Delta=O(\Delta)$, so $V_i(x)=0$. This gives \eqref{eq:guard} for $I_s$.
+
+No unilateral exit can be binding. Its reward would pay each player $i\in I_s$ at least $y_i$, by binding for the exiting player if in $I_s$, and by \eqref{eq:guard} and \eqref{eq:dominate} for the others. This again contradicts the gradient inequality. Therefore all actions of positive limiting departure rate are eventually unsupported by uniform convergence of comparisons.
+
+For a fixed action $b$ with $p(b,x_{-i})=0$ we next prove
+\begin{equation}\label{eq:force}
+                       p(b,x^\lambda_{-i})=O(\sqrt t)
+\end{equation}
+if $i\notin I_s$, or along any subsequence where $b$ is supported if $i\in I_s$. Otherwise pass to indices where the rate divided by $\sqrt t$ tends to infinity. This rate then dominates $P_\lambda$. By Section~\ref{sec:expand} a limit of the conditional reward after forcing $b$ is a combination of joint exit rewards. For every $j\in I_s$ other than $i$, $V_j(b,x^\lambda_{-i})\ge-2\sqrt t$ by the bound on $h_j$. By \eqref{eq:dominate} this gives limiting reward at least $y_j$. If $i\in I_s$ and $b$ is supported, $K_i(b)$ is at least its mean under the current mixture, which is at least $-t$ by \eqref{eq:Dsel} and $|L_e|\le1$. Also $K_i(b)\le H_i(b)+\Delta+t$. The limiting reward to $i$ in this case is therefore at least $y_i$ too. As before this contradicts Lemma~\ref{lm:dir}.
+
+For $i\in I_s$, if $b$ is supported, $K_i(b)\ge-t$ also yields
+\[
+       \sigma (H_i-V_i)(b,x^\lambda_{-i})
+                \le H_i(b,x^\lambda_{-i})+\Delta+2t=O(\sqrt t).
+\]
+By \eqref{eq:force} and $\sigma=t^{1/4}$, any action supported infinitely often has limiting $V_i=0$.
+
+It remains to treat $i\notin I_s$ satisfying \eqref{eq:eligible}. Now $T_i\to0$, so $J_i$ converges to the comparison by $V_i$ against the limiting rivals. For large indices its maximum can only be attained on actions with zero limiting departure rate. Every one of these actions is assigned comparison $tJ_i$ by \eqref{eq:force}. As all supported actions also have zero limiting rate, they maximize $J_i$ over all actions. Hence they eventually have limiting $V_i=0$, and Lemma~\ref{lm:guard} gives \eqref{eq:Dsel}. Finally
+\[
+     D_i^\alpha(x^\lambda)\le\Delta+\max_b V_i(b,x^\lambda_{-i})\le 2T_i^2 .
+\]
+By the second part of the lemma this implies $h_i\le2\sqrt{T_i}$ eventually. This proves \eqref{eq:guard} and the result.
+\end{proof}
+
+\subsection{The index of a component with at most one controller}
+
+\begin{lemma}[Index at a local minimum]\label{lm:oneindex}
+In a local selection as above, if a component with at most one controller has nonzero index, that index is one.
+\end{lemma}
+\begin{proof}
+Write $B=\prod_i B_i$ for the rectangular component of pure profiles. Let $\bar x$ denote the representative just selected, which has strict exit inequalities. Perturb the comparison $H_i$ on each inside action $b\in B_i$ by adding $\epsilon(\bar x_i(b)-z_i(b))$ at a candidate $z$, leaving other actions unchanged. We work only on a small isolating neighborhood of the equilibria in $B$.
+
+We claim that fixed points for this perturbation with positive departure probability cannot approach the isolated part as $\epsilon\downarrow0$. Otherwise let $z^\epsilon\to z$ be such a sequence, with $z$ feasible in the component. Its limiting conditional departure reward along a subsequence is a combination of binding unilateral exits at $z$, by Section~\ref{sec:expand} and rectangularity. We show that it pays at least $y_i$ to each $i\in I_s$.
+
+For a player with one inside action the conclusion follows from the following elementary observation. Whenever $y$ is feasible, prices are interior and $i\in I_s$, all actions leaving $H$ have $V_i<0$ against the limiting rivals by \eqref{eq:dominate}. If there is just one remaining action it has $V_i=0$ by \eqref{eq:V} and maximality of $m_i(s)$ on $H$. For all sufficiently small changes of the rivals' distributions it is the only action that can give nonnegative $V_i$. Perturbing one rival toward any pure action, \eqref{eq:V} and linearity imply $V_i(b_j,z_{-j})\ge0$ for that change. By \eqref{eq:dominate} this suffices for every rival exit, and own binding gives equality.
+
+For the controller $i$ if in $I_s$, consider the alternative $\bar x_i$ against the current rivals. Its unmodified $H_i$ is nonnegative for sufficiently small $\epsilon$. If the rivals all stay inside, it is zero. Otherwise, conditional on exactly one outside action by a rival, the comparisons use the other rivals' unique inside actions. By \eqref{eq:guard} at $\bar x$ and \eqref{eq:dominate}, $H_i$ on each such profile with $\bar x_i$ is bounded below by a positive constant, using the uniform lower bound on departure rates. The probability of multiple outside actions is of smaller order than that of a single one by independence and convergence to inside play. The assertion follows. At a fixed point the controller's unmodified comparison under $z^\epsilon_i$ is at least the comparison with $\bar x_i$. Indeed, removing the perturbation adds
+$\epsilon\sum_{b\in B_i}(z^\epsilon_i(b)-\bar x_i(b))^2$
+to the comparison difference. This gives the required conditional reward bound. As in Proposition~\ref{prop:select} the combined bound for $I_s$ contradicts Lemma~\ref{lm:dir}.
+
+Within the component all unmodified inside actions tie. At a fixed point that stays in the component, comparing to $\bar x$ in each simplex forces the squared distances above to vanish. Thus $\bar x$ is the only remaining fixed point in the isolating neighborhood for all small $\epsilon>0$, by compactness and the claim. Its index is one. In a smaller neighborhood, all outside actions are projected to zero by strictness. Deform the map by straight lines to the constant $\bar x$. Any local fixed point of the homotopy must be inside, and there the projected mixtures are $(1-\epsilon)z+\epsilon\bar x$, since the bonus sums to zero on each factor. The homotopy has just the fixed point $\bar x$ there. Uniform convergence of the initial perturbation, and the index rules, prove the result.
+\end{proof}

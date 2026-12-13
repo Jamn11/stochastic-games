@@ -1,0 +1,55 @@
+\section{One-step tests for the smooth costs}\label{sec:exits}
+
+First, at each state $s$ consider the ordinary finite game with comparison rewards $g_s^i(a)+(1-p_s(a))u_i$. Every Nash equilibrium $x$ in this game has $p_s(x)=0$. Indeed take a one-step node with live credit $u$ for every live outcome. The output $v$ belongs to $C_s$ because a best response gives at least $m_i(s)-d$ by \eqref{eq:V} and $u_i\ge m_i(t)-d$ for all $t$. An unsupported action with interruption credit on survival gives at most $v_i+d$ by the same lower bound on $u$. For supported actions the scores are zero before shifting. Shifting all live credits by $h$ changes their conditional gains by at most $l(p_i(b)+p)$, and moves $v$ by $(1-p)h$. Unsupported actions still satisfy their requirement. Lemma~\ref{lm:smooth} gives
+\[
+                    W_s(v)\le(1-p)w-p\delta/2.
+\]
+Since $w\ge-\delta/8$, minimality precludes $p>0$.
+
+\subsection{Local exits and prices}
+
+Let $\varnothing\ne D\subset L$, $s\in D$. An action profile at $s$ \emph{stays in $D$} if $q(D\mid s,a)=1$. Write $p_D(a)=1-q(D\mid s,a)$, temporarily omitting $s$. A product $x$ stays in $D$ precisely when all pure profiles of its support do. At such an $x$ an exit is a nonempty set $J$ of players with specified replacement actions $b_J$ satisfying
+\[
+ p_D(b_J,x_{-J})>0,\qquad p_D(b_K,x_{-K})=0\quad(K\subsetneq J).
+\]
+Each replacement is outside the corresponding support, by conditioning on a supported action and using minimality. Call the exit unilateral if $|J|=1$ and joint otherwise.
+
+Assign vectors $z_t\in C_t$ to $t\in L\setminus D$. They are called prices. The conditional exit reward is
+\begin{equation}\label{eq:R}
+ R_e=\frac{g_s(b_J,x_{-J})+\sum_{t\in L\setminus D}Q_s(t\mid b_J,x_{-J})z_t}
+             {p_D(b_J,x_{-J})}.
+\end{equation}
+Here $e=(J,b_J)$. Different exits may use different prices. Given $y\in C_D$, call $x$ feasible if $R_e^i\le y_i$ at every unilateral exit by $i$. Call such an exit binding if there is equality. When $D=L$ the prices are absent. For every feasible $x$,
+\begin{equation}\label{eq:cap}
+          m_i(s)+V_{si}(b,x_{-i})\le y_i+d
+                   \qquad(i\in N,\ b\in A_i).
+\end{equation}
+In fact for any replacement the right hand side with $d$ removed is an upper bound on the payoff using $y$ for all returns to $D$ and the exit's prices outside. The credit $m$ in a live state exceeds the relevant valuation by at most $d$.
+
+\begin{lemma}[Exit direction]\label{lm:dir}
+Suppose $x$ is feasible at $y\in C_D$, and $W_t(y)=W_s(y)$ for $t\in D$. For a binding or joint exit $e$ suppose $W_t(z_t)<W_s(y)$ for all its live destinations outside $D$. Then
+\[
+                       \nabla W_s(y)\cdot(R_e-y)<0.
+\]
+For $D=L$ the left hand side is at most $-(\delta/2+W_s(y))$.
+\end{lemma}
+\begin{proof}
+At $s$ have each member of $J$ independently substitute the specified action with probability $\alpha>0$, using the original draw otherwise. Let $k=|J|$ and $p_*=p_D(b_J,x_{-J})$. The probability of leaving $D$ is $h=\alpha^k p_*$, and the conditional reward with the indicated prices is $R_e$. With live credits $y$ inside $D$, the output is $v=y+h(R_e-y)$.
+
+For sufficiently small $\alpha$, the output is interior to the larger box with room for every common shift in Lemma~\ref{lm:smooth}. All unsupported actions satisfy their requirement by \eqref{eq:cap}, continuity and the bounds on $d,l$. Use the unshifted conditional gains as the scores. These have mean zero. For an original supported action, exit requires all $k$ substitutions, so the score is $O(\alpha^k)$. For a substituting action it is $O(\alpha^{k-1})$ since all the other substitutions are necessary. When $k=1$ the substituting player's score is identically zero on every supported action by the binding condition. These statements follow by conditioning a zero-probability exit on any action in the original support. Consequently all scores tend to zero and their second moments are $o(h)$. If some original terminal has positive conditional probability on the exit, $M$ in \eqref{eq:variance} is at least a fixed positive multiple of $h$. The same is true if any live destination of the exit has a price different from $y$, since $v\to y$. In the remaining case every credit is $y$ and all scores vanish. The common shift affects conditional gains by at most $l(p_i(b)+p)$. This verifies the rule for all sufficiently small $\alpha$.
+
+Write $a_F$ and $a_t$ for the conditional probabilities of true absorption and of live destinations outside $D$ given departure, so $a_F+\sum_t a_t=1$. By \eqref{eq:smooth},
+\[
+ \frac{W_s(v)-W_s(y)}h
+ \le -a_F(\delta/2+W_s(y))+
+       \sum_{t\in L\setminus D}a_t\big(W_t(z_t)-W_s(y)\big).
+\]
+Letting $\alpha\downarrow0$ gives the result since $W_s(y)\ge-\delta/8$.
+\end{proof}
+
+\subsection{Expansions for small absorption probabilities}\label{sec:expand}
+Use $D=L$ in this subsection. Suppose products $x^j$ at a fixed state converge to a safe $x$. Along subsequences with $p(x^j)>0$, any limit of $g(x^j)/p(x^j)$ is a convex combination of the exit rewards at $x$. To see this, group the pure profiles according to the set $J$ of players choosing actions outside the limiting supports and the specific outside actions $b_J$. On a group the other players' conditional mixtures converge to $x_{-J}$, with those same supports eventually. If the rate at the limit conditional profile is zero, that group contributes no absorption. If it is positive and $J$ nonminimal, use a proper subset $K$ giving positive rate with those outside actions. The probability of the group $J,b_J$ is $o(1)$ times the probability of the group $K,b_K$, because extra outside actions have probabilities going to zero. The latter group has rate bounded below. Thus only minimal groups can have nonzero limiting conditional absorption weights. Passing to limits of the finitely many weights proves the assertion.
+
+If $x^j$ are equilibria for comparisons converging uniformly to $g_i+(1-p)u_i$ in the sense that all their supported actions maximize the modified comparisons, then $x$ is an equilibrium for the limit. Any unilateral exit in this combination with positive weight is binding at $u$. Its outside action was supported along the sequence, and at the limit its comparison must equal $u_i$ since original supported actions yield $u_i$.
+
+We will also use a forced action $b$ of player $i$ with $p(b,x_{-i})=0$. Suppose $p_j'=p(b,x^j_{-i})>0$ and $p(x^j)=o(p_j')$. Then any limit of $g(b,x^j_{-i})/p_j'$ is a combination of joint exit rewards at $x$. If $b$ were in the limiting support, $p(x^j)\ge x_i^j(b)p_j'$ would be impossible. Group the rivals as before. Any contributing group contains at least one rival outside action. If a proper subset with $b$ has positive limiting rate, the same ratio argument makes the group negligible. If a subset without $b$ gives positive limiting rate, the corresponding unforced group using original support actions for $i$ has probability at least a fixed positive multiple of that of the forced group. Thus its forced contribution divided by $p_j'$ tends to zero by $p(x^j)=o(p_j')$. The remaining contributing groups give joint exits as claimed.

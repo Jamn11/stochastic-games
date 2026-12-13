@@ -1,0 +1,25 @@
+{"meta":{"lean":{"version":"4.19.0","githash":"6caaee842e9495688c1567e78c0e68dbb96942aa"},"format":{"version":"3.1.0"},"exporter":{"version":"3.1.0","name":"lean4export"}}}
+SG.Game.uniform   type 5970299   proof 5970553
+SG.Game.uniform_explicit   type 5970614   proof 5971017
+SG.Absorbing.uniform_single_safe   type 6079708   proof 6082056
+SG.Quitting.uniform   type 6082949   proof 6082972
+PublicGame.weights   type 6085652   proof 6086587
+PublicGame.value   type 6088901   proof 6088991
+PublicGame.reply_value   type 6089451   proof 6089566
+PublicGame.same_payoff   type 6089634   proof 6091064
+PublicGame.existence   type 6091094   proof 6091204
+PublicGame.uniform   type 6091259   proof 6091282
+PublicGame.OneLive.uniform   type 6092774   proof 6093810
+PublicGame.Quitting.uniform   type 6095351   proof 6095511
+PublicGame.Quitting.immediate   type 6095530   proof 6095549
+SG.FTV.no_stationary   type 6135081   proof 6135111
+SG.FTV.cyclic   type 6146758   proof 6148338
+SG.FTV.payoff   type 6151895   proof 6151950
+SG.FTV.no_stationary_payoff   type 6152023   proof 6152444
+SG.Game.full_continuation   type 6152462   proof 6152496
+SG.Plan.best_iff   type 6154330   proof 6154470
+SG.Game.finite_alternative   type 6160839   proof 6160966
+SG.Game.finite_live   type 6160984   proof 6161299
+The input contains all 21 requested theorems.
+Axioms Classical.choice Quot.sound propext
+Input SHA-256 7f8d3b7d077e018be1a8cdcb3855ec02967aee754da090b42076b103158cd4bf

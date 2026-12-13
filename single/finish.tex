@@ -1,0 +1,10 @@
+\subsection{From credits to long averages}
+
+Apply Lemma~\ref{lm:identify} to failure, with $\delta=d$. At failure, the other players switch to the stationary punishment of the assigned player with accuracy $d$, available from Section~1. Complete prescriptions arbitrarily wherever immaterial. For every sufficiently large $k$, honest expected averages thus differ from $v$ by at most $3d+T/k$, since the first $T$ stages may cost $T/k$ and failure costs at most its probability. For each unilateral behavior deviation of player $i$, the average is at most
+\[
+       v_i+3d+\tau(2+\log(1/d))+2\binom n2\sqrt d+T/k.
+\]
+In fact conditional on failure with correct assignment, the remaining expected average is at most $m_i+d$ provided $k-T$ exceeds the uniform punishment threshold. On a wrong assignment the error is at most one, multiplied in expectation by the identification bound. At absorption the credit is exact for all later stages. This proves the estimates uniformly in the deviation.
+
+Choose a sequence $d\downarrow0$ and a corresponding $\tau\le d$ each time. The errors apart from $T/k$ vanish. Along a subsequence the starting promises converge to some $G\in[0,1]^n$. For a given tolerance choose one sufficiently late element of the subsequence, then let $K$ be large enough for the two estimates, including $T/K$, at that element. Undo the affine change of payoffs. This proves Theorem~\ref{thm:main}.\hfill$\square$
+

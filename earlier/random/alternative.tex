@@ -1,0 +1,53 @@
+
+The identification lemma also holds on a countable tree for a set of stopping histories of total probability at most $\delta$, with no stopping history a proper prefix of another. Apply the finite result up to each finite depth, then pass to a diagonal subsequence with eventually constant assignments at every fixed history. Against any behavior deviation the bound holds up to each fixed depth and hence on the full stopping event by monotone convergence.
+
+\section{An inductive alternative}\label{sec:alt}
+
+Here and below, a solution from a particular state means the uniform inequalities from that initial state. We need two types of approximation. The target may vary with the approximation. Compactness allows passage to a limiting target in the uniform inequalities.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item\label{alt:stay} From some live state there is a sequence of profiles and targets with errors in the two uniform inequalities tending to zero, each valid beyond its own horizon threshold, and with honest probability of \emph{ever} reaching $F$ tending to zero.
+\item\label{alt:exit} From every live state there is a sequence of finite plans with honest probability of failing to reach $F$ tending to zero. Play stops on reaching $F$ or on a declared failure in a live state. The credit is $R(b)$ at $b\in F$ or $m(s)=(m_i(s))_i$ at a failure in $s\in L$. Each plan has a finite depth bound. If $w$ is its expected credit, every unilateral deviation gives expected credit at most $w_i+o(1)$, uniformly over the deviation.
+\end{enumerate}
+We prove that at least one of \ref{alt:stay} and \ref{alt:exit} holds, and that a uniform equilibrium payoff exists. The proof is by induction on $|L|$. With no live states \ref{alt:exit} is vacuous and the assertion follows from the fixed terminal rewards.
+
+Here are some elementary comparisons used in the induction. The discounted vector $u_\lambda$ in \eqref{eq:discount} is a lower bound on what player $i$ can obtain against \emph{any} prescribed behavior strategies of the rivals. At each history take a maximizing action in the discounted formula against their current mixtures and iterate the inequalities. Taking the limit in the one-step comparison gives
+\begin{equation}\label{eq:V}
+ V_{si}(a)=g_s^i(a)+\sum_{t\in L}Q_s(t\mid a)m_i(t)-m_i(s),
+ \qquad \max_{a_i} V_{si}(a_i,x_{-i})\ge0
+\end{equation}
+for every rival profile. In any finite plan with the above credits, by maximizing in \eqref{eq:V} a deviator gets at least $m_i(s)$ from $s$, by iteration. Thus the limiting targets in \ref{alt:exit} dominate $m(s)$.
+
+Treating a set of live states $D$ as additional terminals with fixed rewards $y(t)\ge m(t)-e\one$ changes the punishment levels in the remaining states to $m'(s)\ge m(s)-e\one$ for $e\ge0$. Indeed for every $\xi>0$ and all small $\lambda$, the modified rewards dominate $u_\lambda(t)-e-\xi$ for the player under consideration. On the remaining states, subtracting $e+\xi$ from the original discounted vector gives a subsolution of the modified contraction by monotonicity and the factor $1-\lambda$. Iteration and then the limit give the claim.
+
+\paragraph{Using the induction hypothesis.}
+Fix a game with $|L|>0$. Assume both assertions have been proved with fewer live states. Replacing any nonempty subset of live states with terminals preserves acyclicity among the remaining live states.
+
+If \ref{alt:stay} holds, choose a solution from the specified live state $s$ by compactness. Treat $s$ as a terminal with reward equal to this solution's target and take a uniform equilibrium payoff in the reduced game. The two solutions can be combined. At a first visit to $s$ start its original solution, remembering no previous history. To justify the comparison, fix an accuracy $\xi$ in both solutions. If $l$ stages remain starting with that visit, the honest expected total over those stages differs from $l$ times the specified target by at most $l\xi+K_s$, where $K_s$ is the uniform horizon threshold of the solution from $s$. The analogous upper estimate holds for any continuation deviation after any entering history. Until then an arbitrary deviation induces one in the reduced game. Averaging the bounds and using its uniform inequalities gives errors at most $2\xi+K_s/k$ for large $k$. Taking $\xi$ small proves existence in this case.
+
+If \ref{alt:exit} holds, a finite plan with failure probability at most $\delta$ and deviation error at most $\xi$ gives a uniform approximation. At each failure assign a player by Lemma~\ref{lm:identify} and use Lemma~\ref{lm:minmax} to cap that player with accuracy $\xi$ from the current state. For a plan of depth at most $T$, the honest average differs from its expected credit by at most $\delta+T/k$. For all sufficiently large $k$, every deviation yields at most
+\[
+                  w_i+2\xi+2\binom{n}{2}\sqrt\delta+T/k.
+\]
+Indeed the initial stages cost at most $T/k$, a correctly assigned punishment caps the remaining expected average, and an incorrect assignment costs at most one on the event in the identification bound. Take common convergent subsequences of the targets over the finitely many starting states and condition prescriptions on the observed starting state. This gives a uniform equilibrium payoff.
+
+\paragraph{Consequences if \ref{alt:stay} fails.}
+Assume from now on that \ref{alt:stay} fails in the given game. For some $e_0>0$, whenever a nonempty set $D\subset L$ of states is made terminal with rewards $y(t)\in[0,1]^N$ dominating $m(t)-e_0\one$, alternative \ref{alt:exit} holds in the reduced game. Here and below $\subset$ permits equality.
+
+Suppose otherwise. For a sequence $e\downarrow0$ take reductions with \ref{alt:exit} false, so \ref{alt:stay} holds there by induction. Take approximations with errors and honest hitting probability at most $e$. Pass to a subsequence with a fixed initial live state. In the original game play the prescribed profile up to the first visit to any old or new terminal. On newly terminal histories, assign a deviator by the countable version of Lemma~\ref{lm:identify} and punish from there at accuracy $e$. Honest expected averages change by at most $e$. For any deviation the excess in expected average relative to the reduced play is bounded by
+\[
+            2e+2\binom n2\sqrt e+K_e/k,
+\]
+where $K_e$ bounds the horizon thresholds for the punishments. This follows by conditioning on the first hit as in the preceding comparisons. The result is \ref{alt:stay} in the original game, a contradiction.
+
+It suffices now to obtain the plans of \ref{alt:exit} from \emph{one} state $t$. Indeed take a sequence there with honest failure and deviation errors bounded by $e\downarrow0$, $e<e_0$, and expected credits $y(t)\ge m(t)-e\one$. From each other live state take a plan with errors and failure at most $e$ in the reduction with additional terminal $t$ at $y(t)$. If the reduced plan fails, replacing its credit $m'$ with $m$ raises a deviator's payoff by at most $e$, and changes the honest expectation by at most $e$ since honest failure is rare. At a hit of $t$, appending its chosen plan preserves honest expectation and adds at most $e$ to a deviation bound. These are finite plans with honest failure at most $2e$ and deviation error at most $4e$. This proves the sufficiency claim.
+
+\paragraph{Moving to a specified live state.}
+Here is a further consequence that we use throughout the proof. Fix $s\ne t$ in $L$, and $y\in[0,1]^N$ with $y\ge m(t)-e\one$, $0\le e\le e_0$. Apply \ref{alt:exit} from $s$ in the game with added terminal $t$ at $y$. Take a subsequential limit of the terminal distributions in the finite plans. Call $p$ the limiting probability of an original terminal, and $G$ the limiting expectation of $R$ times its indicator. Put
+\begin{equation}\label{eq:elim}
+                      v=G+(1-p)y\ \ge\ m(s)-e\one .
+\end{equation}
+The inequality follows from the finite-plan lower bound and the comparison with $m'$. Interpret a hit of $t$ as a \emph{call} with credit $y$ and a failure as an interruption with credit $m$ at the current state. Honest expected credits converge to $v$, honest interruption probability tends to zero, and any behavior deviation gets at most
+\[
+                    v_i+o(1)+e\,\PP'(\text{interruption}).
+\]
+Indeed the only change to the reduced plan's deviation payoff occurs at failure, where $m\le m'+e\one$. Here $\PP'$ denotes the probability with the deviation in force. This bound charges $e$ only when the plan terminates without a call.

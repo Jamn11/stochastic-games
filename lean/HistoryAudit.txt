@@ -1,0 +1,75 @@
+@[reducible] def Dated.Rule : Type → {I : Type} → (I → Type) → I → Type :=
+fun S {I} A i => (t : ℕ) → (Fin (t + 1) → S) → (Fin t → Dated.Move A) → A i → ℝ
+def Dated.Legal : {I S : Type} →
+  {A : I → Type} → [inst : (i : I) → Fintype (A i)] → (i : I) → Dated.Rule S A i → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] i π =>
+  ∀ (t : ℕ) (states : Fin (t + 1) → S) (actions : Fin t → Dated.Move A),
+    (∀ (b : A i), 0 ≤ π t states actions b) ∧ ∑ b, π t states actions b = 1
+def Dated.states : {S : Type} → {k : ℕ} → S → (Fin k → S) → Fin (k + 1) → S :=
+fun {S} {k} z y => Fin.cons z y
+def Dated.chance : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      (S → Dated.Move A → S → ℝ) → Dated.Profile S A → {k : ℕ} → S → (Fin k → S) → (Fin k → Dated.Move A) → ℝ :=
+fun {I S} {A} [Fintype I] q σ {k} z y a =>
+  ∏ t,
+    q (Dated.states z y t.castSucc) (a t) (y t) *
+      ∏ i, σ i (↑t) (fun j => Dated.states z y (Fin.castLE ⋯ j)) (fun j => a (Fin.castLE ⋯ j)) (a t i)
+def Dated.gamma : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      [inst : DecidableEq I] →
+        [inst : Fintype S] →
+          [inst : (i : I) → Fintype (A i)] →
+            (S → Dated.Move A → I → ℝ) → (S → Dated.Move A → S → ℝ) → ℕ → S → Dated.Profile S A → I → ℝ :=
+fun {I S} {A} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)] r q k z σ i =>
+  (∑ y, ∑ a, Dated.chance q σ z y a * ∑ t, r (Dated.states z y t.castSucc) (a t) i) / ↑k
+def Dated.Payoff : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      [inst : DecidableEq I] →
+        [inst : Fintype S] →
+          [inst : (i : I) → Fintype (A i)] →
+            (S → Dated.Move A → I → ℝ) → (S → Dated.Move A → S → ℝ) → (S → I → ℝ) → Prop :=
+fun {I S} {A} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)] r q g =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ σ K,
+        0 < K ∧
+          (∀ (i : I), Dated.Legal i (σ i)) ∧
+            ∀ (z : S) (i : I) (k : ℕ),
+              K ≤ k →
+                |Dated.gamma r q k z σ i - g z i| ≤ ε ∧
+                  ∀ (π : Dated.Rule S A i), Dated.Legal i π → Dated.gamma r q k z (update σ i π) i ≤ g z i + ε
+Dated.bijective {I S : Type} {A : I → Type} : Bijective Dated.encode
+Dated.same_mass {I S : Type} {A : I → Type} {k : ℕ} [Fintype I] (q : S → Dated.Move A → S → ℝ)
+  (σ : PublicGame.Strategies S A) (z : S) (y : Fin k → S) (a : Fin k → Dated.Move A) :
+  PublicGame.weight q σ z ((Dated.paths S A k) (y, a)) = Dated.chance q (Dated.convert σ) z y a
+Dated.same_average {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  (r : S → Dated.Move A → I → ℝ) (q : S → Dated.Move A → S → ℝ) (k : ℕ) (z : S) (σ : PublicGame.Strategies S A)
+  (i : I) : PublicGame.average r q k z σ i = Dated.gamma r q k z (Dated.convert σ) i
+Dated.same_deviation {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  (r : S → Dated.Move A → I → ℝ) (q : S → Dated.Move A → S → ℝ) (k : ℕ) (z : S) (σ : PublicGame.Strategies S A) (i : I)
+  (π : PublicGame.Rule S A i) :
+  PublicGame.average r q k z (update σ i π) i = Dated.gamma r q k z (update (Dated.convert σ) i (Dated.timed π)) i
+Dated.same_target {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  (r : S → Dated.Move A → I → ℝ) (q : S → Dated.Move A → S → ℝ) (g : S → I → ℝ) :
+  PublicGame.UniformPayoff r q g ↔ Dated.Payoff r q g
+Dated.general (n : ℕ) (_hn : 3 ≤ n) (Z : Type) [Fintype Z] (B : Fin n → Type) [(j : Fin n) → Fintype (B j)]
+  [∀ (j : Fin n), Nonempty (B j)] (r : Z → ((j : Fin n) → B j) → Fin n → ℝ) (q : Z → ((j : Fin n) → B j) → Z → ℝ)
+  (hq : ∀ (s : Z) (a : (j : Fin n) → B j), (∀ (u : Z), 0 ≤ q s a u) ∧ ∑ u, q s a u = 1) :
+  ∃ g,
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ σ K,
+          0 < K ∧
+            (∀ (j : Fin n), Dated.Legal j (σ j)) ∧
+              ∀ (z : Z) (i : Fin n) (k : ℕ),
+                K ≤ k →
+                  |Dated.gamma r q k z σ i - g z i| ≤ ε ∧
+                    ∀ (π : Dated.Rule Z B i), Dated.Legal i π → Dated.gamma r q k z (update σ i π) i ≤ g z i + ε
+Dated.quitting {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (r R : (I → Bool) → I → ℝ) :
+  ∃ g, Dated.Payoff (PublicGame.Quitting.reward r R) PublicGame.Quitting.q g
+'Dated.same_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dated.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dated.quitting' depends on axioms: [propext, Classical.choice, Quot.sound]

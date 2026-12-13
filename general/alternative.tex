@@ -1,0 +1,64 @@
+\section{An alternative involving finite data}\label{sec:alt}
+
+Write $m(s)=(m_i(s))_{i\in N}$ and $m(b)=R(b)$ for $b\in F$. For $s\in L$ put
+\begin{equation}\label{eq:V}
+ V_{si}(a)=g_s^i(a)+\sum_{t\in L}Q_s(t\mid a)m_i(t)-m_i(s),
+ \qquad \max_{a_i} V_{si}(a_i,x_{-i})\ge0 .
+\end{equation}
+The inequality holds for all rival products, by taking the limit of the corresponding one-step inequality from \eqref{eq:discount}. In words, the expectation of the next punishment level can always be made at least the current one against a prescribed product of rivals. For a product $x$ at $s$ define
+\begin{equation}\label{eq:onecap}
+        P_{si}(x)=m_i(s)+\max_{b\in A_i} V_{si}(b,x_{-i}).
+\end{equation}
+This is a one-step test using $m$ for every live successor, regardless of how play is actually to continue.
+
+For $B\subset L$ say that a product at $s$ stays in $B$ if the next state is in $B$ with probability one. Throughout, $\subset$ allows equality. Lists of products on $B$ give a directed graph on $B$ by including $s\to t$ for every positive transition to $t$ of a product listed at $s$. The graph is strongly connected if it has a path between any two vertices, allowing length zero.
+
+A finite plan consists of public stopping rules and behavior prescriptions before stopping, with a finite bound on the number of stages. No additional random draw is available to a plan. We call play \emph{honest} when all players use the prescriptions. In the following theorem a plan stops on reaching $F$ or on a declared failure in a live state. Its vector credit is $R(b)$ at $b\in F$ and $m(s)$ at a failure in $s\in L$.
+
+\begin{theorem}[Alternative]\label{thm:alt}
+At least one of the following assertions holds.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item\label{alt:stay} There are a nonempty $B\subset L$, products $x_s$ at $s\in B$ staying in $B$, and an invariant probability $\pi^*$ on $B$ for their transition matrix. For $v^*=\sum_{s\in B}\pi_s^*\ri(s,x_s)$, one has
+\begin{equation}\label{eq:AX}
+   P_{si}(x_s)\le v_i^* \qquad(s\in B,\ i\in N).
+\end{equation}
+Moreover, for every $\xi>0$ there are finite lists of products on $B$, each product $z$ at $s$ staying in $B$ and satisfying
+\begin{equation}\label{eq:AL}
+                P_{si}(z)\le v_i^*+\xi\qquad(i\in N),
+\end{equation}
+whose graph on $B$ is strongly connected.
+\item\label{alt:exit} From every $s\in L$ there is a sequence of finite plans with honest probability of failure tending to zero. If $w$ is a plan's honest expected credit, any unilateral behavior deviation by $i$ gives expected credit at most $w_i+o(1)$, uniformly over the deviation.
+\end{enumerate}
+\end{theorem}
+
+When $F=\varnothing$ and $L\ne\varnothing$, \ref{alt:exit} is impossible, so the assertion gives \ref{alt:stay} outright. The products $x_s$ of \ref{alt:stay} need not themselves constitute a stationary uniform equilibrium. Section~\ref{sec:play} shows how either conclusion yields the strategies in Theorem~\ref{thm:main}. The proof of the alternative uses no assumption that a uniform equilibrium exists.
+
+\subsection{Beginning the induction}
+
+We prove Theorem~\ref{thm:alt} by induction on $|L|$. With no live states \ref{alt:exit} is vacuous. Fix $|L|>0$ and assume the alternative for all games with fewer live states. Both assertions are invariant under a common increasing affine transformation of rewards, since $u_\lambda$ and $m$ transform by the same rule. We can therefore use the induction hypothesis for arbitrary new terminal rewards, making comparisons in the units of the present game.
+
+Two elementary observations will be useful. In any finite plan a deviator can guarantee expected credit at least $m_i(s)$ against the prescribed rivals, by maximizing in \eqref{eq:V} at each history and iterating. Thus the limiting targets in \ref{alt:exit} dominate $m(s)$.
+
+Treating a set of live states $D$ as additional terminals with fixed rewards $y(t)\ge m(t)-e\one$ changes the punishment levels in the remaining states to $m'(s)\ge m(s)-e\one$ for $e\ge0$. Indeed for every $\xi>0$ and all small $\lambda$, the modified rewards dominate $u_\lambda(t)-e-\xi$ for the player under consideration. On the remaining states, subtracting $e+\xi$ from the original discounted vector gives a subsolution of the modified contraction by monotonicity and the factor $1-\lambda$. Iteration and then the limit give the claim. In particular, the one-step tests in the two games satisfy
+\begin{equation}\label{eq:testcompare}
+         P_{si}(x)\le P'_{si}(x)+e\qquad(s\in L\setminus D)
+\end{equation}
+for every $x$, since all next-state credits in the modified test are at least the original ones minus $e$.
+
+\paragraph{Consequences if \ref{alt:stay} fails.}
+Assume from now on that \ref{alt:stay} fails in the given game. For some $e_0>0$, whenever a nonempty set $D\subset L$ of states is made terminal with rewards $y(t)\in[0,1]^N$ dominating $m(t)-e_0\one$, alternative \ref{alt:exit} holds in the reduced game.
+
+Suppose otherwise. For a sequence $e\downarrow0$ take such reductions with tolerance $e$ in which \ref{alt:exit} is false. By induction they satisfy \ref{alt:stay}. Pass to a subsequence with the same $B$ and with products $x_s^e$ and invariant probabilities $\pi^e$ converging to $x_s$ and $\pi^*$. Their transitions stay in $B$ in the original game as well, since $B$ contains no new terminal of the reduction in question. The limit also stays there, and invariance passes to the limit. Live rewards have not changed at these states, so the corresponding means $v^e$ converge to $v^*=\sum_s\pi_s^*\ri(s,x_s)$. By \eqref{eq:testcompare}, $P_{si}(x_s^e)\le v_i^e+e$, giving \eqref{eq:AX} by continuity. Given $\xi>0$, take one of these reductions with $e<\xi/3$ and $\norm{v^e-v^*}<\xi/3$. Its lists at accuracy $\xi/3$ satisfy \eqref{eq:AL} by \eqref{eq:testcompare}. Their transitions and hence their graph are unchanged. This proves \ref{alt:stay} in the original game, a contradiction. We have used no passage of a connectivity assertion to a limit.
+
+It suffices now to obtain the plans of \ref{alt:exit} from \emph{one} state $t$. Indeed take a sequence there with honest failure and deviation errors bounded by $e\downarrow0$, $e<e_0$, and expected credits $y(t)\ge m(t)-e\one$. From each other live state take a plan with errors and failure at most $e$ in the reduction with additional terminal $t$ at $y(t)$. If the reduced plan fails, replacing its credit $m'$ with $m$ raises a deviator's payoff by at most $e$, and changes the honest expectation by at most $e$ since honest failure is rare. At a hit of $t$, appending its chosen plan preserves honest expectation and adds at most $e$ to a deviation bound. These are finite plans with honest failure at most $2e$ and deviation error at most $4e$. This proves the sufficiency claim.
+
+\paragraph{Moving to a specified live state.}
+Here is a further consequence that we use throughout the proof. Fix $s\ne t$ in $L$, and $y\in[0,1]^N$ with $y\ge m(t)-e\one$, $0\le e\le e_0$. Apply \ref{alt:exit} from $s$ in the game with added terminal $t$ at $y$. Take a subsequential limit of the terminal distributions in the finite plans. Call $p$ the limiting probability of an original terminal, and $G$ the limiting expectation of $R$ times its indicator. Put
+\begin{equation}\label{eq:elim}
+                      v=G+(1-p)y\ \ge\ m(s)-e\one .
+\end{equation}
+The inequality follows from the finite-plan lower bound and the comparison with $m'$. Interpret a hit of $t$ as a \emph{call} with credit $y$ and a failure as an interruption with credit $m$ at the current state. Honest expected credits converge to $v$, honest interruption probability tends to zero, and any behavior deviation gets at most
+\[
+                    v_i+o(1)+e\,\PP'(\text{interruption}).
+\]
+Indeed the only change to the reduced plan's deviation payoff occurs at failure, where $m\le m'+e\one$. Here $\PP'$ denotes the probability with the deviation in force. This bound charges $e$ only when the plan terminates without a call.

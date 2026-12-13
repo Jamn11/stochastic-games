@@ -1,0 +1,20 @@
+Cyclic three, rewards divided by 3
+Exact tolerance 1/1000
+Plan length 24
+Sufficient horizon 25258
+Target, rounded (0.333333313, 0.666666627, 0.333333313)
+Honest survival, rounded 5.960464477539063e-08
+Honest error bound at cutoff, rounded 0.0009502536025860217
+Largest deviation bound above target at cutoff, rounded 0.0009999778087787234
+Player attaining that bound (one-based) 3
+
+Cyclic five, rewards in [0,1]
+Exact tolerance 1/1000
+Plan length 60
+Sufficient horizon 62506
+Target, rounded (0.499999404, 0.603149331, 0.581869525, 0.564979744, 0.499999373)
+Honest survival, rounded 9.536363972387022e-07
+Honest error bound at cutoff, rounded 0.0009608614852437494
+Largest deviation bound above target at cutoff, rounded 0.0009999904320927185
+Player attaining that bound (one-based) 5
+

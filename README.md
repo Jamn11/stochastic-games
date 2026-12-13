@@ -1,0 +1,1 @@
+This is a potential general solution to stochastic games, formalized in Lean. I am still working to understand the proof, but wanted to get it online as soon as possible. More to come. The proof was generated using GPT-6.3 Astra on the Persistent reasoning mode. I have not reviewed the paper or Lean code yet, but the Lean code does compile.

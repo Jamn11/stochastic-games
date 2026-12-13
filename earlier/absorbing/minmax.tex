@@ -1,0 +1,170 @@
+\section{Punishment levels and feasible safe play}\label{sec:punishment}
+
+We give the details of uniform punishment that we need. The argument follows the principles of Mertens and Neyman and of Neyman's minmax theorem \cite{MN,Neyman}. Fix a player $i$. For $0<\lambda<1$ let $u_\lambda$ be the unique vector on $S$ satisfying
+\begin{equation}\label{eq:discount}
+ u_\lambda(s)=
+ \min_{z_{-i}\in\prod_{j\ne i}\Delta(A_j)}\ \max_{a_i\in A_i}
+ \left(\lambda r_{\rm stage}^i(s,a_i,z_{-i})+
+ (1-\lambda)\sum_{t\in S}q(t\mid s,a_i,z_{-i})u_\lambda(t)\right).
+\end{equation}
+The minimum exists by compactness. The operator is a contraction of modulus $1-\lambda$ in the sup norm, so the solution exists, is in $[2r,1-2r]^S$ and is continuous in $\lambda$ on $(0,1)$. Against any prescribed stationary rivals, some deterministic stationary response achieves at least $u_\lambda$ in normalized discounted payoff from every state. Indeed use a maximizing action against those rivals in the comparison with $u_\lambda$, and iterate the resulting inequalities with the discounted tail tending to zero.
+
+\begin{lemma}\label{lm:minmax}
+The limit $m_i(s)=\lim_{\lambda\downarrow0}u_\lambda(s)$ exists. For every $\epsilon>0$ the opponents have one behavior profile, choosing actions independently given the history, that caps $i$'s expected average at $m_i(s)+\epsilon$ from every $s$ for all sufficiently long horizons and all behavior responses.
+\end{lemma}
+\begin{proof}
+We give details of the regularity used in the proof. The graph of $u_\lambda$ is semialgebraic by the Tarski--Seidenberg theorem (quantifier elimination over the reals), since \eqref{eq:discount} can be written with polynomial equations, inequalities and quantifiers over the simplices. Thus each coordinate $v(\lambda)$ satisfies a nonzero polynomial equation $P(\lambda,v(\lambda))=0$. Indeed in a finite description of its graph by polynomial signs, some nonzero polynomial must vanish at each point, since the graph has empty interior. Take the product. On a sufficiently small positive interval a single irreducible factor involving $v$ can be used, since the sets where each factor vanishes are semialgebraic subsets of the line, hence finite unions of intervals and points. For this factor $P(0,\cdot)$ is not the zero polynomial. The cluster set of the bounded continuous $v$ at zero is connected and contained in its finite root set, giving a limit $v_0$. If $k$ is the multiplicity of that root, $|v-v_0|^k=O(\lambda)$ by comparing $P(0,v)$ with $P(\lambda,v)$. The polynomial and its derivative in the second variable are relatively prime over $\R(\lambda)$, so for small positive $\lambda$ the derivative does not vanish at the root, by the polynomial Bézout identity after clearing denominators. Implicit differentiation now gives semialgebraic first and second derivatives. Each has constant weak sign on a sufficiently small interval. Thus $|v'|$ is monotone there, and the difference quotients on $[\lambda/2,\lambda]$ and $[\lambda,2\lambda]$ give $|v'(\lambda)|=O(\lambda^{1/k-1})$. Taking a common exponent gives
+\[
+                    \norm{u'_\lambda}=O(\lambda^{\alpha-1})
+                    \quad\text{for some }\alpha>0 .
+\]
+
+For a fixed $0<\epsilon<1$ choose $p>1$ so close to one that $p(1-\alpha)<1$. For a large constant $D$ and $x\le1$ put
+\[
+ \lambda(x)=(D-x)^{-p},\qquad a(x)=\frac{\lambda(x)}{1-\lambda(x)},\qquad
+ B(x)=\int_{-\infty}^x a(w)\,dw .
+\]
+Here $B(0)\to0$ as $D\to\infty$. Start $X_1=0$ and at stage $t$ use a minimizing tuple of \eqref{eq:discount} at the current state $z_t$ for $\lambda_t=\lambda(X_t)$. All players can compute $X_t$ from public history. After the realized reward $r_t$ of player $i$, set
+\[
+ d_t=r_t-u_{\lambda_t}(z_t)-\epsilon,\qquad
+ H_t=\max\{0,X_t+d_t\},\qquad X_{t+1}=X_t+d_t-H_t .
+\]
+Thus $X_t\le0$ and $-2\le d_t\le1$. Write $\E_t$ for conditional expectation given the history before the stage. By \eqref{eq:discount},
+\[
+ \E_t[u_{\lambda_t}(z_{t+1})-u_{\lambda_t}(z_t)]
+       \le -a(X_t)\E_t[r_t-u_{\lambda_t}(z_t)] .
+\]
+For any $x\le0$ and $|x'-x|\le2$, $x'\le1$, the derivative estimate bounds
+$\norm{u_{\lambda(x')}-u_{\lambda(x)}}$ by $O((D-x)^{-p\alpha-1})=o(a(x))$ uniformly as $D\to\infty$. Also $|a'(x')|=O((D-x)^{-p-1})=o(a(x))$. Taylor expansion up to $X_t+d_t$ and then removal of the positive excess give
+\[
+ B(X_{t+1})-B(X_t)\le a(X_t)d_t-a(0)H_t+o(a(X_t)).
+\]
+Consequently for $D$ sufficiently large,
+\[
+ Y_t=u_{\lambda_t}(z_t)+B(X_t)
+ \quad\text{satisfies}\quad
+ \E_t[Y_{t+1}-Y_t]\le -\tfrac{\epsilon}{2}a(X_t)-a(0)\E_t H_t .
+\]
+Since $Y_t\ge0$, $\E\sum_{t\le k}H_t\le Y_1/a(0)$ and $\E u_{\lambda_t}(z_t)\le Y_1$. Sum the recursion for $X_t$ and use $X_{k+1}\le0$ to bound the expected average by
+$Y_1+\epsilon+Y_1/(k a(0))$. Choose $D$ so $Y_1\le m_i(z_1)+\epsilon$ for every starting state. Taking $k$ sufficiently large and starting with one third the desired tolerance proves the assertion.
+\end{proof}
+
+Write $M_i=\max_{s\in L}m_i(s)$ and $D_x=\{i:\rho_i(x)<M_i\}$ for $x\in X$. Put $J_0=\bigcup_{x\in X} D_x$.
+
+\begin{lemma}\label{lm:low}
+If $i\in J_0$, then $m_i(s)=M_i$ throughout $L$. For \emph{every} $i$ and any fixed stationary rivals, the best expected reward on one excursion with return credit $y_i$ is at least $\min\{m_i(o),y_i\}$.
+\end{lemma}
+\begin{proof}
+Take $x$ with $\rho_i(x)<M_i$. At a state attaining $M_i$, the limit in \eqref{eq:discount} implies that against $x_{s,-i}$ some action gives expected successor value at least $M_i$, using $m_i$ also on terminal states where it equals the permanent reward. An absorbing action gives strictly less, by the threshold inequality. The maximizing action must therefore be safe and stay in the set of maximizing live states with probability one. Select such actions and pure supported rival actions in that set, completing with safe actions elsewhere. Irreducibility implies that the set is all of $L$.
+
+For the second assertion take deterministic stationary responses to the fixed rivals achieving at least $u_\lambda$ as above. Along a subsequence as $\lambda\downarrow0$ one response is constant. If its excursion absorption probability is zero, the credited reward is $y_i$. Otherwise repeating the excursion absorbs almost surely and the conditional absorption reward in one excursion is the expected eventual reward. That expectation is also the limit of the normalized discounted payoffs by bounded convergence, hence at least $m_i(o)$. The excursion gives a convex combination of this conditional mean and $y_i$, proving the bound.
+\end{proof}
+
+\subsection{Responses protecting against every unilateral exit}\label{sec:robust}
+For a stationary safe $x$ let $\pi(x)$ be the invariant probability vector on $L$. Irreducibility gives uniqueness, strict positivity and continuity, the last by compactness and the invariance equations. Write
+$\bar r_i(x)=\sum_{s\in L}\pi_s(x)r_{\rm stage}^i(s,x_s)$.
+
+\begin{lemma}\label{lm:robust}
+Fix a rectangular selection $B$, a player $j$, and stationary rivals $x_{-j}$ in its factors. If $\rho_j(x)<M_j$ (independent of $j$'s own inside policy), there is an inside stationary response $w_j$ such that
+\begin{equation}\label{eq:protect}
+ \bar r_j(w_j,x_{-j})\ge M_j,\qquad
+ R_e^j(w_j,x_{-j})\ge M_j\quad\text{for every exit by a rival}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use variables $\nu(s,a_j)$ for $s\in L$, $a_j\in B_{sj}$, nonnegative and summing to one. Impose the balance equations
+\[
+ \sum_{a_j}\nu(t,a_j)=
+   \sum_{s,a_j}\nu(s,a_j)q(t\mid s,a_j,x_{s,-j})\quad(t\in L).
+\]
+This compact convex set consists exactly of invariant state-action frequencies of inside stationary responses. Indeed normalize each row by its mass, choosing any inside action on a zero row. Balance makes the row sums invariant for the resulting irreducible chain, so all row sums are positive.
+
+The first inequality in \eqref{eq:protect} is the nonnegativity of the linear form
+\[ L_0(\nu)=\sum_{s,a_j}\nu(s,a_j)(r_{\rm stage}^j(s,a_j,x_{s,-j})-M_j). \]
+For a rival exit $e=(s,\{i\},a_i)$ the other inequality is nonnegativity of
+\[
+ L_e(\nu)=
+ \sum_{a_j}\nu(s,a_j)
+   (g_s^j-M_jp_s)(a_i,a_j,x_{s,-\{i,j\}}).
+\]
+Here rectangularity makes the conditional denominator strictly positive. If no response works, strict separation of the compact convex image from the nonnegative orthant gives nonnegative weights with a strictly negative weighted sum for every $\nu$. By compactness the coefficient on $L_0$ may be made positive by adding a sufficiently small positive number. Normalize it to one and denote the other weights by $c_e$.
+
+Perturb the stationary rivals by having each $i\ne j$ at each state $s$ substitute an outside action $a_i$ with probability $\lambda c_e$ for each corresponding $e$, otherwise using the original mixture. Use small $\lambda>0$. As in Lemma~\ref{lm:low}, along a sequence $\lambda\downarrow0$ a single deterministic response attains at least $u_\lambda$ for player $j$ from every state against these rivals. A response using an outside action somewhere absorbs almost surely at the limit. Indeed any closed live class would use only safe profiles, hence be all of $L$ by irreducibility, impossible at the outside state. Absorption then has a uniform geometric tail nearby, using finite positive-probability paths to absorption from all states. The limit discounted reward would be at most $\rho_j(x)<M_j$, since at the limit only that player's unilateral exits absorb. This contradicts Lemma~\ref{lm:low}. So the response is inside.
+
+Write $Q^0$ for its live transition matrix against the original rivals, $\pi$ for its invariant distribution and $\nu$ for its frequencies. Against the perturbed rivals let $Q^\lambda$ be its live submatrix, $g^\lambda$ the vector of one-stage expected terminal rewards times absorption indicators, and $r^\lambda$ the live stage payoff vector. Its discounted value on $L$ satisfies
+\[
+ w^\lambda=\lambda r^\lambda+
+     (1-\lambda)(g^\lambda+Q^\lambda w^\lambda).
+\]
+Take a converging subsequence. The limit is constant, say $w\one$, since it is $Q^0$-harmonic. It has $w\ge M_j$. Multiply the equality by $\pi$ on the left, use $\pi Q^0=\pi$, and divide by $\lambda$. This gives
+\[
+ \pi w^\lambda=\pi r^\lambda+
+ \frac{1-\lambda}{\lambda}\,\pi
+   \big(g^\lambda+(Q^\lambda-Q^0)w^\lambda\big).
+\]
+Both $g^\lambda$ and $Q^\lambda-Q^0$ are $O(\lambda)$, and their first-order terms come from one outside action since the probability of two is $O(\lambda^2)$. The sum of the entries of a changed live row decreases by that action's absorption rate. Replacing $w^\lambda$ on the right by $w\one$ thus gives, in the limit,
+\[
+ w=\bar r_j+\sum_e c_e\pi_{s(e)}
+       (g^j_{s(e)}-w p_{s(e)})(e),
+\]
+where $s(e)$ is the exit state, the arguments $(e)$ use the exit against the original rivals and this response, and $\bar r_j$ refers to the unperturbed policy. As $w\ge M_j$, this implies $L_0(\nu)+\sum_e c_eL_e(\nu)\ge0$, a contradiction.
+\end{proof}
+
+\subsection{Choosing protective responses continuously}\label{sec:selectors}
+
+Fix $0<\eta<\min\{r,1/4\}$. We use the following cutoffs at the reference state $o$,
+\[
+ b_i=m_i(o)-\eta,\qquad c_i=m_i(o)-\eta/2,\qquad
+ \mu_i=m_i(o)-\eta/3 .
+\]
+A player $i$ for whom $\rho_i(x)\le\mu_i$ necessarily has $m_i(s)=M_i$ throughout $L$ by Lemma~\ref{lm:low}.
+
+Call a rectangular selection a \emph{selection with a lottery} if at some state two players each have at least two actions in the respective factors, or some safe profile of the selection has at least two possible successor states. The meaning of this terminology is justified in Section~\ref{sec:implementation}. For any rectangular selection $B$, write $X_{B,-j}$ for the space of its stationary rival profiles.
+
+\begin{lemma}\label{lm:select}
+For each rectangular $B$ there is a continuous map $f^B:X_B\to X_B$, each component $f^B_j$ depending only on the rivals, with the following properties.
+\begin{enumerate}
+\item Whenever $\rho_j(x)\le\mu_j$, the response $f^B_j(x_{-j})$ gives conditional reward at least $M_j-\eta/8$ to $j$ at every exit by a rival against the given inside mixtures.
+\item At every fixed point $x$ of $f^B$, $\bar r_j(x)\ge M_j-\eta/8$ for every $j$ with $\rho_j(x)\le\mu_j$.
+\item When $B$ has no lottery the map can be taken constant.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First construct responses with the first two properties. For given $j$, let $H$ be the compact subset of $X_{B,-j}$ with $\rho_j\le\mu_j$. At each point of $H$ choose a response by Lemma~\ref{lm:robust}. It continues to satisfy both inequalities of \eqref{eq:protect} with lower bound $M_j-\eta/8$ on a neighborhood by continuity of the rewards and invariant distribution. Use a finite subcover of $H$ together with its open complement, assigning any inside response on the complement. Use continuous nonnegative weights summing to one, each positive only on the corresponding open set. These are obtained by normalizing distances to the complements, using the constant one as the unnormalized weight for a whole-space set.
+
+At the current rival profile, compute each listed response's invariant frequencies against these current rivals and take the weighted sum. By the balance equations, normalizing rows yields a continuous inside response policy. Both guarantees hold at points of $H$, by linearity in the frequencies after clearing the positive denominators as in Lemma~\ref{lm:robust}. This defines a continuous map into $X_B$.
+
+If the selection has no lottery, do the construction with the following extra requirement. Whenever $H$ is nonempty, at each state with at least two inside actions for $j$ impose that all rival exits there pay $j$ at least $M_j$. Indeed the rivals' inside actions at such a state are unique, so these linear inequalities after clearing denominators are independent of the rival profile. Each listed response obtained from Lemma~\ref{lm:robust} satisfies them, and we can use one such response also on the complement. They persist under the row normalizations because the resulting action at each state is a convex combination of the listed actions.
+
+Choose a fixed point $\bar x$ of this continuous map by Brouwer's theorem. For a selection without a lottery, now replace the map by the constant $\bar x$. At a state with several choices for $j$ the extra requirement preserves the first property. At other states $j$ has only one inside action, so the first property there holds as before. The only fixed point is $\bar x$, which has the second property by construction.
+\end{proof}
+
+\subsection{Implementing perpetual safe play when it suffices}\label{sec:safe}
+
+Suppose for some $x\in X$ that
+\[
+             \rho_i(x)\le\mu_i,\qquad \bar r_i(x)\ge M_i-\eta/4
+                         \quad\text{for every }i .
+\]
+We can attain $\bar r(x)$ up to $O(\eta)$ in the two uniform inequalities from $o$. We include the proof since an inside action can improve the live reward.
+
+Let $Q$ be the live transition matrix of $x$. For each $i$ choose a vector $d_i$ on $L$ satisfying
+\[
+ \bar r_i(x)\one+d_i=r^i_{\rm stage}(\cdot,x)+Qd_i .
+\]
+Such a vector exists because the nullspace of $\mathrm{Id}-Q$ consists of constants by irreducibility and the right hand side after subtracting the mean is orthogonal to the invariant distribution. At each supported action $a_i$ use the score
+\[
+ D_i(s,a_i)=r^i_{\rm stage}(s,a_i,x_{s,-i})-\bar r_i(x)
+       +\sum_{u\in L}q(u\mid s,a_i,x_{s,-i})d_i(u)-d_i(s).
+\]
+It has mean zero under $x_{si}$. Prescribe $x$ until an unsupported action is played or a cumulative score exceeds $B+\eta t$ at stage $t$. On survival, punish the first player playing an unsupported action, or if none the first player crossing the score threshold, using a fixed tie rule. Use Lemma~\ref{lm:minmax} with tolerance $\eta$. Define all other prescriptions arbitrarily where choices are immaterial.
+
+For each compliant player the scores before stopping, extended by zeros afterwards, are martingale differences even if another player deviates, since they depend only on the state and that player's action. A bound $D$ on their absolute values gives probability at most $T D^2/u^2$ of ever crossing $u>0$ by time $T$, by stopping the sum and taking second moments. Thus the crossing probability at any time is at most
+\[
+         \sum_{l=0}^{\infty}\frac{2^{l+1}D^2}{(B+\eta 2^l)^2}.
+\]
+This tends to zero as $B$ increases by dominated convergence. Make the union bound over all compliant players at most $\eta$. Without alarms, honest expected averages tend to $\bar r(x)$ by the displayed bias equations. Coupling with untested play shows that testing changes the honest averages by at most $\eta$.
+
+Against a deviator, sum the expected reward minus $\bar r_i(x)$ over supported stages through the horizon or the stopping stage, excluding an unsupported own move. Its expectation is the expectation of the sum of the player's scores up to an error at most $2\norm{d_i}$, by conditioning on the chosen action before the rival draw and telescoping the state terms. The sum is at most $B+\eta k+D$ pathwise. An unsupported move costs at most one stage, and conditional on absorption on that move the mean permanent reward is at most $\rho_i(x)$. If play survives and the deviator is punished, the expected remaining total for any remaining length $l$ is at most $l(M_i+\eta)+O_\eta(1)$, including short horizons. An incorrect assignment costs at most $k$ on an event of probability at most $\eta$. Combining these bounds and $M_i\le\bar r_i(x)+\eta/4$ gives the desired upper bound $\bar r_i(x)+4\eta+O_\eta(1/k)$. Hence for fixed $\eta$ this case is settled.
+
+From now on we may assume that every fixed point $x$ in Lemma~\ref{lm:select} has some $i$ with $\rho_i(x)>\mu_i$.

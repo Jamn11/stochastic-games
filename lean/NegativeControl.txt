@@ -1,0 +1,12 @@
+Negative control on a copy of the export
+The input contains all 21 requested theorems.
+Axioms Classical.choice Quot.sound propext
+Input SHA-256 7f8d3b7d077e018be1a8cdcb3855ec02967aee754da090b42076b103158cd4bf
+Negative control replaces only the proof of PublicGame.existence by its type.
+Decompressor exit 0
+Generator exit 0
+Checker exit 101
+
+thread 'thread_0' (152900) panicked at src/tc.rs:1006:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

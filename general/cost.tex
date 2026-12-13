@@ -1,0 +1,46 @@
+\section{Smooth costs and their common minimum}\label{sec:cost}
+
+Suppose now, toward a contradiction, that both alternatives fail. By Lemma~\ref{lm:small} fix a sufficiently small $\eta$ as above with
+\[
+                     \delta=\min_{s\in L,\ v\in\widehat C_s} U_s(v)>0.
+\]
+The choice of $\eta$ is now fixed until the end of the contradiction. The smooth functions constructed below also stay fixed while the strategy selection parameters tend to zero. We will obtain exact inequalities for certain limiting products. This will let us implement live play to arbitrarily small tolerance despite the fixed $\eta$.
+
+Extend each $U_s$ by clipping coordinates to $\widehat C_s$. Take a common smooth nonnegative probability density supported on $\norm{h}\le l$ with
+\[
+               0<l<\min\{\delta/8,\tau,\eta/16\}.
+\]
+Define
+\[
+  W_s(y)=\int U_s(y+h)\,d\mu(h)+f(y)-\delta,\qquad
+       f(y)=\tfrac{\beta}{2}|y|^2+b\cdot y
+\]
+with $\mu$ this probability measure. Choose $\beta>0$ and $b$ so small that $|f|\le\delta/8$ on $[0,1]^N$. We impose one genericity convention. Consider all boxes $C_D=\bigcap_{s\in D}C_s$ for nonempty $D\subset L$, including the singletons, and all their faces, including the boxes themselves. For a restriction to a face call a point stationary if derivatives along its free coordinates vanish. Require stationary points to be nondegenerate on the face, meaning the Hessian on free coordinates is invertible, with the empty matrix allowed. At such a point require all partial derivatives along the fixed coordinates to be nonzero. Require also that stationary points on these faces, including comparisons between different functions, have distinct values whenever the points differ. The common $b$ can be chosen with these properties by Appendix~\ref{app:tilt}.
+
+\begin{lemma}[Smoothing inequality]\label{lm:smooth}
+Suppose a weighted node with output $(s,v)$ and live children $(t_j,z_j)$ of probabilities $a_j$ has original terminal probability $p$, and all child promises are in their respective smaller boxes. The output need only lie in its larger box. Suppose for every $\norm h\le l$ it is allowed after shifting each child promise by $h$, with the same terminal law and probabilities, and output shifted by $(1-p)h$. Then
+\begin{equation}\label{eq:smooth}
+ W_s(v)\ \le\ \sum_j a_j W_{t_j}(z_j)-\tfrac{\delta}{2}p
+                     -\tfrac{\beta}{2}\sum_j a_j|z_j-v|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The shifted inequality for the $U$'s has left side $U_s(v+(1-p)h)$. Replacing it by $U_s(v+h)$ costs at most $lp$ by the Lipschitz bound. Integrate. For the quadratic use the identity for the mean of $f$ at children and terminal outcomes, which is $f(v)$ plus $\beta/2$ times the mean squared distance from $v$. The terminal part of the mean of $f$ is bounded above by $p\delta/8$.
+
+The offset $-\delta$ in $W_s$ gives a term $-\delta p$ because the child probabilities sum to $1-p$. This more than covers the two errors and proves \eqref{eq:smooth}.
+\end{proof}
+
+Exactly the same proof gives \eqref{eq:smooth} for children just outside the smaller boxes provided the unshifted promises are in $[0,1]^N$ and all nodes with shifts are allowed in the larger boxes. We will use this observation to take derivatives at the boundaries of the smaller boxes.
+
+\begin{lemma}[Common minimum]\label{lm:global}
+There is a common minimizer $u$ of the $W_s$ on their respective $C_s$, with the same minimum $w$. All $W_s$ coincide in a neighborhood of $u$. If $u_i=\max_{s\in L} m_i(s)-d$, then $m_i$ is constant on $L$.
+\end{lemma}
+\begin{proof}
+Choose $t,u$ minimizing $W_t(u)$ among all states and their smaller boxes. For every $s\ne t$ use the limiting call \eqref{eq:elim} at $u$ with $e=d$. The output $v$ lies in $C_s$, also at the upper end by the reward bound. This call is allowed for every common shift in Lemma~\ref{lm:smooth}. The shifted promises stay in the larger boxes. If $p>0$ then \eqref{eq:smooth} gives a value strictly below the minimum since $W_t(u)\ge-\delta/8$. Therefore $p=0$ and $v=u$, with $W_s(u)=W_t(u)$.
+
+For each ordered pair $s,t$ of distinct states use the limiting call computed at $u$ from $s$ to $t$. It has $p=0$. For all $y$ close enough to $u$, even if $y$ is just outside a smaller box, this call is allowed with child and output both $y+h$, for every shift in the smoothing support. All these promises lie in the larger boxes. Thus $U_s(y+h)\le U_t(y+h)$. Reverse the two states and integrate to get equality on a neighborhood.
+
+Finally if $m_i$ varied on $L$ and $u_i=\max_s m_i(s)-d$, the common gradient in coordinate $i$ would vanish by minimality in the box of a state with lower $m_i$. This contradicts the genericity convention at the minimum in a state with maximal $m_i$, since the partial derivatives in free coordinates vanish there.
+\end{proof}
+
+Put $I=\{i:u_i=\max_{s\in L}m_i(s)-d\}$. The common gradient $\nabla W_s(u)=\omega$ has nonnegative coordinates on $I$, nonpositive coordinates where $u_i=1-r$, and zero elsewhere. For $i\in I$ write $m_i^*$ for the common $m_i(s)$.

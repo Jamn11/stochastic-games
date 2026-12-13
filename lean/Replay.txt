@@ -1,0 +1,26 @@
+Lean 4.19.0
+Base modules 3659, project modules 233
+Replaying 4147 declarations. Skipping 1098 unsafe or partial auxiliary declarations.
+Kernel replay succeeded.
+SG.Game.uniform uses [propext, Quot.sound, Classical.choice]
+SG.Game.uniform_explicit uses [propext, Quot.sound, Classical.choice]
+SG.Absorbing.uniform_single_safe uses [propext, Quot.sound, Classical.choice]
+SG.Quitting.uniform uses [propext, Quot.sound, Classical.choice]
+PublicGame.same_payoff uses [propext, Quot.sound, Classical.choice]
+PublicGame.existence uses [propext, Quot.sound, Classical.choice]
+PublicGame.uniform uses [propext, Quot.sound, Classical.choice]
+PublicGame.OneLive.uniform uses [propext, Quot.sound, Classical.choice]
+PublicGame.Quitting.uniform uses [propext, Quot.sound, Classical.choice]
+PublicGame.Quitting.immediate uses [propext, Quot.sound, Classical.choice]
+SG.FTV.no_stationary uses [propext, Quot.sound, Classical.choice]
+SG.FTV.cyclic uses [propext, Quot.sound, Classical.choice]
+SG.FTV.payoff uses [propext, Quot.sound, Classical.choice]
+SG.FTV.no_stationary_payoff uses [propext, Quot.sound, Classical.choice]
+PublicGame.weights uses [Quot.sound, propext, Classical.choice]
+PublicGame.value uses [propext, Quot.sound, Classical.choice]
+PublicGame.reply_value uses [propext, Quot.sound, Classical.choice]
+SG.Game.full_continuation uses [propext, Quot.sound, Classical.choice]
+SG.Plan.best_iff uses [propext, Quot.sound, Classical.choice]
+SG.Game.finite_alternative uses [propext, Quot.sound, Classical.choice]
+SG.Game.finite_live uses [propext, Quot.sound, Classical.choice]
+All endpoint declarations and axiom checks passed.

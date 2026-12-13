@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage{xcolor,booktabs,array,tikz,fancyhdr,needspace,etoolbox}
+\definecolor{rust}{HTML}{94452A}
+\definecolor{teal}{HTML}{086B67}
+\definecolor{navy}{HTML}{144663}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Uniform equilibrium payoffs in finite stochastic games}]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\setcounter{tocdepth}{1}
+\makeatletter
+\patchcmd{\l@section}{1.0em}{.55em}{}{}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{navy}\small\itshape Uniform equilibrium payoffs}
+\fancyhead[R]{\color{navy}\small\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ri}{r_{\rm stage}}
+\newcommand{\UC}{\mathcal U}
+\title{\vspace{-1.8em}\color{navy}Uniform equilibrium payoffs in finite stochastic games\\[3pt]\large A proposed existence proof for any number of players}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.8em}
+\begin{abstract}
+\noindent We study existence of uniform equilibrium payoffs in finite stochastic games with observable actions and states. A failure of existence would give smooth functions of continuation payoffs, one for each state. We use communication, conditional exit rewards and the fixed point index of the one-stage equilibrium correspondence to track sublevel sets of those functions. The main intermediate result is an alternative between two types of finite data, a group of states supporting live play or finite plans reaching terminal states with high probability. All strategies use independent randomization conditional on the public history.
+\end{abstract}
+
+\section{Statement and route of the proof}
+Let $N=\{1,\ldots,n\}$ be a finite set of players, $S$ a finite set of states and $A_i$ a finite nonempty set of actions for each $i$. Let $A=\prod_i A_i$. In state $s$, an action profile $a$ yields rewards $\ri(s,a)\in\R^N$ and the next state has distribution $q(\cdot\mid s,a)$ on $S$. States and actions are observed. A behavior strategy assigns a distribution over actions at every finite history including the present state. Randomizations at a given history are independent between players. Write
+\[
+ \gamma_k(s,\sigma)=\E_{s,\sigma}\left[\frac{1}{k}\sum_{l=1}^k
+          \ri(z_l,a_l)\right]
+\]
+for the expected average from $z_1=s$ under profile $\sigma$. A uniform equilibrium payoff is a vector $(G(s))_{s\in S}$ such that, for every $\eps>0$, one profile $\sigma$ and integer $K$ satisfy
+\[
+ \big|\gamma_k^i(s,\sigma)-G_i(s)\big|\le\eps,\qquad
+ \gamma_k^i(s,\sigma_i',\sigma_{-i})\le G_i(s)+\eps
+\]
+for all $s,i$, every behavior deviation $\sigma_i'$ and every $k\ge K$.
+
+Write $S=L\sqcup F$. States in $F$ are terminal, each repeating forever with fixed payoff $R(b)$ in terminal state $b$. A state in $L$ is called live. Either set may be empty.
+
+\begin{theorem}\label{thm:main}
+Every finite stochastic game as above has a uniform equilibrium payoff.
+\end{theorem}
+Taking $F=\varnothing$ gives the unrestricted statement. Keeping a terminal set is useful for the induction.
+
+\paragraph{Outline.}
+We prove an alternative by induction. There may be a group of live states that players can move between while respecting one-step bounds on deviations. For this group we require an invariant distribution whose reward vector supports those bounds. In the absence of such a group, every live state admits finite plans leading to a terminal with high probability. In these plans a failure is valued at the current punishment levels. A rare failure can later be handled by identifying and punishing a deviator.
+
+If both alternatives fail, we construct smooth functions $W_s$ of the promised payoff, one for each live state. They have a common minimum. At a one-stage equilibrium, the cost at the starting payoff is bounded by the mean cost at the successor payoffs, with strict savings for absorption or dispersion. Directional inequalities hold also for rare departures from sets of states.
+
+We select safe play at minima and study how far one can move away from them in a sublevel set while maintaining the incentives to continue. As a level increases, a state with a lower punishment level may have to be discarded. The principal topological issue is that sublevel components can also merge. A fixed point count on the side with the higher minimum allows us to change the selected play at a merger. Special attention is needed when a continuation at the lower bound of a payoff box makes a player indifferent. Finally we use the profiles selected at minima to verify the live reward inequalities needed for perpetual play.
+
+\paragraph{Notation.}
+Apply a common positive affine transformation of payoffs so that all coordinates lie in $[2r,1-2r]$ for some $0<r<1/4$. The final result is invariant by rescaling the tolerance. A product of mixed actions at a single state is denoted by $x$, with $x_{-i}$ omitting player $i$ and $x_{-J}$ omitting a subset $J$. Extend functions of pure profiles by expectation. Write $\Delta(D)$ for the probability simplex on $D$, $\supp$ for support, $|\cdot|$ for Euclidean norm on vectors, $\norm\cdot$ for the largest absolute coordinate, and $\one$ for the vector of ones. For $s\in L$ put
+\[
+ p_s(a)=\sum_{b\in F}q(b\mid s,a),\qquad
+ g_s(a)=\sum_{b\in F}q(b\mid s,a)R(b),\qquad
+ Q_s(t\mid a)=q(t\mid s,a)\quad (t\in L).
+\]
+We suppress $s$ in these expressions when working at a single state. A profile with $p_s(x)=0$ is called safe. Nonnegative bounds in the proof hold coordinatewise unless a norm or scalar product is specified.
+
+\input{road}
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+\input{punishments}
+\input{identify}
+\input{alternative}
+\input{trees}
+\input{cost}
+\input{exits}
+\input{marked}
+\input{indices}
+\input{selection}
+\input{comm}
+\input{track}
+\input{advance}
+\input{glue}
+\input{recursion}
+\input{endgame}
+\input{occupation}
+\input{play}
+\input{ftv}
+\input{tilt}
+\input{indexappendix}
+\input{effective}
+\input{notation}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{AGHSS} N. Alon, B. Gunby, X. He, E. Shmaya and E. Solan.
+\href{https://doi.org/10.1214/24-AAP2077}{Identifying the deviator}.
+\emph{Annals of Applied Probability} 34 (2024), 4694--4708.
+\bibitem{MN} J.-F. Mertens and A. Neyman.
+\href{https://doi.org/10.1007/BF01769259}{Stochastic games}.
+\emph{International Journal of Game Theory} 10 (1981), 53--66.
+\bibitem{Neyman} A. Neyman.
+\href{https://doi.org/10.1007/978-94-010-0189-2}{Stochastic games: Existence of the minmax}.
+In A. Neyman and S. Sorin (eds.), \emph{Stochastic Games and Applications} (2003), 173--193.
+\bibitem{FTV} J. Flesch, F. Thuijsman and K. Vrieze.
+\href{https://doi.org/10.1007/BF01263273}{Cyclic Markov equilibria in stochastic games}.
+\emph{International Journal of Game Theory} 26 (1997), 303--314.
+\bibitem{SV} E. Solan and N. Vieille.
+\href{https://doi.org/10.1287/moor.26.2.265.10549}{Quitting games}.
+\emph{Mathematics of Operations Research} 26 (2001), 265--285.
+\bibitem{SVnew} E. Solan and N. Vieille.
+\href{https://arxiv.org/abs/2512.04306}{Undiscounted equilibrium in positive recursive absorbing games with non-rectangular absorption structure}.
+arXiv:2512.04306 (2025), especially Section~5.
+\bibitem{SS} E. Solan and O. N. Solan.
+\href{https://doi.org/10.1287/moor.2019.0996}{Quitting games and linear complementarity problems}.
+\emph{Mathematics of Operations Research} 45 (2020), 434--454.
+\bibitem{SSS} E. Solan, O. N. Solan and R. Solan.
+\href{https://doi.org/10.1016/j.geb.2018.11.008}{Jointly controlled lotteries with biased coins}.
+\emph{Games and Economic Behavior} 119 (2020), 383--391.
+\bibitem{Simon} R. S. Simon.
+\href{https://doi.org/10.1287/moor.1110.0524}{A topological approach to quitting games}.
+\emph{Mathematics of Operations Research} 37 (2012), 180--195.
+\bibitem{FT} A. M. Fink. Equilibrium in a stochastic $n$-person game. M. Takahashi. Equilibrium points of stochastic non-cooperative $n$-person games. \emph{Journal of Science of the Hiroshima University, Series A-I} 28 (1964), 89--93 and 95--99.
+\bibitem{Vieille} N. Vieille.
+\href{https://doi.org/10.1007/BF02810663}{Two-player stochastic games I: A reduction} and
+\href{https://doi.org/10.1007/BF02810664}{Two-player stochastic games II: The case of recursive games}.
+\emph{Israel Journal of Mathematics} 119 (2000), 55--91 and 93--126.
+\bibitem{Solan} E. Solan.
+\href{https://doi.org/10.1287/moor.24.3.669}{Three-player absorbing games}.
+\emph{Mathematics of Operations Research} 24 (1999), 669--698.
+\end{thebibliography}
+\end{document}

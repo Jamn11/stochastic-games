@@ -1,0 +1,103 @@
+General.lean
+All direct imports are Init or mathlib.
+Matching endpoint type and proof term SG.Game.uniform
+Matching definition SG.Game.HasUniform
+Matching definition SG.Game.Uniform
+Matching definition SG.deviate
+Matching definition SG.History
+Matching definition SG.Joint
+Matching definition SG.Behavior
+Matching definition SG.Profile
+Matching definition SG.Law
+Matching definition SG.simplex
+Matching definition SG.Reply
+Matching definition SG.Game.gamma
+Matching definition SG.Game.total
+Matching definition SG.Law.avg
+Matching definition SG.Game.total.match_1
+Matching definition SG.Game.q
+Matching definition SG.after
+Matching definition SG.Game.r
+Matching definition SG.joint
+Matching helper type and proof SG.joint._proof_3 / SG.joint._proof_5
+Matching endpoint type and proof term SG.Game.uniform_explicit
+Matching endpoint type and proof term PublicGame.same_payoff
+Matching definition PublicGame.UniformPayoff
+Matching definition PublicGame.Allowed
+Matching definition PublicGame.Probability
+Matching definition PublicGame.Rule
+Matching definition PublicGame.Actions
+Matching definition PublicGame.Strategies
+Matching definition PublicGame.average
+Matching definition PublicGame.rewards
+Matching definition PublicGame.current
+Matching definition PublicGame.Play
+Matching definition PublicGame.weight
+Matching definition PublicGame.past
+Matching definition PublicGame.draw
+Matching endpoint type and proof term PublicGame.existence
+Matching definition PublicGame.Existence
+Matching definition PublicGame.Transitions
+Matching endpoint type and proof term PublicGame.uniform
+Matched 43 declaration types and 33 defining expressions.
+The alternative proof endpoint SG.Absorbing.uniform_single_safe is absent.
+Quitting.lean
+All direct imports are Init or mathlib.
+Matching endpoint type and proof term SG.Absorbing.uniform_single_safe
+Matching definition SG.Absorbing.SingleSafe
+Matching definition SG.Joint
+Matching definition SG.Absorbing.q
+Matching definition SG.Law
+Matching definition SG.simplex
+Matching definition SG.Game.HasUniform
+Matching definition SG.Game.Uniform
+Matching definition SG.deviate
+Matching definition SG.History
+Matching definition SG.Behavior
+Matching definition SG.Profile
+Matching definition SG.Reply
+Matching definition SG.Game.gamma
+Matching definition SG.Game.total
+Matching definition SG.Law.avg
+Matching definition SG.Game.total.match_1
+Matching definition SG.Game.q
+Matching definition SG.after
+Matching definition SG.Game.r
+Matching definition SG.joint
+Matching helper type and proof SG.joint._proof_3 / SG.joint._proof_5
+Matching definition SG.Absorbing.game
+Matching definition SG.Absorbing.r
+Matching definition SG.Law.dirac
+Matching helper type and proof SG.Law.dirac._proof_1 / SG.Law.dirac._proof_3
+Matching definition SG.Absorbing.R
+Matching endpoint type and proof term SG.Quitting.uniform
+Matching definition SG.Quitting.model
+Matching definition SG.Quitting.Exit
+Matching endpoint type and proof term PublicGame.same_payoff
+Matching definition PublicGame.UniformPayoff
+Matching definition PublicGame.Allowed
+Matching definition PublicGame.Probability
+Matching definition PublicGame.Rule
+Matching definition PublicGame.Actions
+Matching definition PublicGame.Strategies
+Matching definition PublicGame.average
+Matching definition PublicGame.rewards
+Matching definition PublicGame.current
+Matching definition PublicGame.Play
+Matching definition PublicGame.weight
+Matching definition PublicGame.past
+Matching definition PublicGame.draw
+Matching endpoint type and proof term PublicGame.OneLive.uniform
+Matching definition PublicGame.OneLive.reward
+Matching definition PublicGame.OneLive.q
+Matching definition PublicGame.OneLive.q.match_1
+Matching endpoint type and proof term PublicGame.Quitting.uniform
+Matching definition PublicGame.Quitting.State
+Matching definition PublicGame.Quitting.Terminal
+Matching definition PublicGame.Quitting.q
+Matching definition PublicGame.Quitting.next
+Matching definition PublicGame.Quitting.next.match_1
+Matching definition PublicGame.Quitting.reward
+Matching endpoint type and proof term PublicGame.Quitting.immediate
+Matched 62 declaration types and 48 defining expressions.
+The alternative proof endpoint SG.Game.uniform is absent.

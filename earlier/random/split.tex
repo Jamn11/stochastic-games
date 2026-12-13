@@ -1,0 +1,52 @@
+\section{Reducing the communicating set}\label{sec:split}
+
+Call a coordinate $i$ varying on $D$ if $m_i$ is not constant there. We will retain the following conditions.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $D$ is a nonempty union of classes of $\mathcal P$, $x_s$ stays in $D$ for $s\in D$, and $\mathcal G_D$ is strongly connected.
+\item $u\in K_D$. For some $a>w$ all prices used in the unilateral exit inequalities have cost $W_t(z_t)<a$. Throughout
+\[
+                  \{y\in K_D:W(y)\le a\}
+\]
+every exit inequality is strict, and $y_i>b_i^D$ for every varying coordinate.
+\end{enumerate}
+To start, take a bottom component of $\mathcal G_L$. For states retained no unilateral change that stayed in $L$ can leave the bottom component. Use $u$ at discarded states initially. Any unilateral exit is still strictly deterred at $u$ by Proposition~\ref{prop:select}, because the expected reward including $u$ on all live returns is unchanged. The varying coordinates are above their floors at $u$ by Lemma~\ref{lm:global}. Perturb prices slightly into the interiors to preserve strictness. One can arrange (ii) with these prices. Indeed, with unperturbed prices the compact box $K_D$ has unique minimum $u$ by strict convexity and global minimality. Thus on the compact part of $K_D$ where some indicated equality holds the value is bounded strictly above $w$, if this part is nonempty. Take $a>w$ strictly below that bound. By compactness these equalities remain absent at levels at most $a$ after small price changes, while the prices can have cost below $a$. This initialization also covers $D=L$.
+
+\begin{lemma}\label{lm:shrink}
+Under (i)--(ii), either no exit inequality or varying-coordinate lower bound has an equality anywhere in $K_D$, or we can pass to a proper subset satisfying (i)--(ii).
+\end{lemma}
+\begin{proof}
+Suppose there is an equality. Let $c>a$ be the smallest value of $W$ at such a point and take a minimizing point $p\in K_D$. We use the following observation about a direction $v$ with $p+hv\in C_D$ for small positive $h$ and $\nabla W(p)\cdot v<0$. All exit inequalities and all varying lower bounds must be strict at $p+hv$ for those small $h$. In fact $W$ is strictly convex on $K_D$ and is smooth with positive definite Hessian on a neighborhood by Lemma~\ref{lm:communication} and compactness. Use one retained $W_s$ on that neighborhood. The segment from $u$ to $p+hv$ stays in it for small $h$, because the segment from $u$ to $p$ lies in $K_D$. All its values are below $c$ by convexity. Starting with strict inequalities at $u$, a first equality along this segment would contradict the choice of $c$.
+
+We first prove that some varying lower bound binds at $p$. If none does, take a binding unilateral exit $e$ at a state $s\in D$, and put $v=R_e-p$. At an upper coordinate of $p$ this points weakly inward. At any lower coordinate of $p$, $m_i$ is constant on $D$, so the direction is feasible there by Lemma~\ref{lm:faceguard} or the exiting player's equality. Hence $p+hv\in C_D$ for small $h>0$. Lemma~\ref{lm:dir} gives strict decrease, since the prices have cost below $a<c$. But the exiting player's coordinate stays fixed, contradicting the observation.
+
+Take a varying coordinate $j$ with $p_j=b_j^D$. Every small feasible step at $p$ in $C_D$ leaving $j$ fixed has weakly nonnegative directional derivative, by the same observation. Thus in all coordinates other than $j$ the partials are zero in free coordinates, nonnegative at lower bounds and nonpositive at upper bounds. Since
+\[
+                 \nabla W(p)\cdot(u-p)\le W(u)-W(p)<0
+\]
+and $u_j>p_j$, we must have $\partial_j W(p)<0$. No other varying lower bound binds, since fixing it would have given $\partial_j W(p)\ge0$.
+
+There is also no binding exit at $p$. For such an exit the derivative along $R_e-p$ is negative by Lemma~\ref{lm:dir}, and all contributions except the $j$th are nonnegative by the partial derivative signs and Lemma~\ref{lm:faceguard}. Hence $R_e^j>p_j$. The direction stays in $C_D$ to first order and indeed for small steps, while keeping the exiting player's coordinate fixed. This is the same contradiction as before.
+
+The point $p$ is the unique point at level $c$ with any of the indicated equalities. Any other such point is also a minimizer of the same kind, so the argument gives a varying lower bound there and vanishing partials in all free coordinates of its face of $C_D$. Distinct stationary values for a single retained $W_s$ on those faces, by the genericity convention, give uniqueness.
+
+\paragraph{Choosing the smaller group.}
+Let $H=\{s\in D:m_j(s)=\max_D m_j\}$. It is a proper nonempty subset and a union of classes of $\mathcal P$. By Lemma~\ref{lm:faceguard}, player $j$ satisfies \eqref{eq:eligible} at every $s\in H$. By \eqref{eq:guard}, $x_s$ stays in $H$, since it stays in $D$ and has mean successor level $m_j(s)$ for player $j$. The same reasoning shows that any unilateral change by a player other than $j$ which stays in $D$ also stays in $H$. Take a bottom component $E$ of $\mathcal G_H$. This gives (i) for $E$. For $s\in E$, a unilateral action staying in $H$ must stay in $E$. Thus every new unilateral exit at $s$ which was not already an exit from $D$ is by $j$ and has positive probability of reaching $D\setminus H$.
+
+\paragraph{Choosing prices and a new level.}
+Write $P=\{y\in K_D:W(y)\le c\}$. All old exit inequalities are strict on $P$ and every old varying lower bound other than $j$ is strict on $P$. For each exit from $D$ by $i$ at a retained state, keep its old prices outside $D$. For the newly discarded states $t\in D\setminus E$, provisionally set their prices for this exit equal to a point of $P$ minimizing coordinate $i$ on $P$. Such a point has cost at most $c$ for $W_t$ and belongs to $C_t$. With these prices the inequality for this exit, now counted on leaving $E$, is strict throughout $P$. Indeed it still has positive probability of leaving $D$ with a strictly smaller conditional reward than $y_i$ and any additional departures to $D\setminus E$ have price at most $y_i$ for each $y\in P$.
+
+By compactness, choose $c'>c$ close enough to $c$ that all these strict inequalities persist on
+$P'=\{y\in K_D: W(y)\le c'\}$, even after sufficiently small perturbations of the provisional prices. Choose $c'$ also so that all old exit inequalities and all old varying lower bounds except $j$ are still strict on $P'$. Perturb the provisional prices into $\operatorname{int}C_t$ keeping cost below $c'$.
+
+For each new unilateral exit staying in $D$ use prices close to $p$ on $D\setminus E$. They can be taken interior, of cost below $c'$ and with conditional reward to $j$ strictly below $b_j^D$. Indeed at states of $D\setminus H$ the $j$-coordinate can be decreased strictly below $p_j=b_j^D$ while staying interior in that coordinate. At states of $H\setminus E$ increase it by an arbitrarily small positive amount. The exit has positive probability to the first set, so the decrease in its mean can be made strict. Perturb other coordinates slightly into the interiors as needed. In particular this exit inequality holds strictly for \emph{all} $y\in C_E$ since $b_j^E=b_j^D$. We may set arbitrary prices of cost less than $c'$ near $u$ at destinations of zero probability if needed.
+
+It remains to verify that enlarging the box from $C_D$ to $C_E$ creates no unaccounted points of low cost. We have $u\in K_E$. For any $y\in K_E$ with $W_s(y)\le c'$ at a retained $s\in E$, the segment from $u$ to $y$ lies in $K_E$ at costs at most $c'$ by Lemma~\ref{lm:communication}. If it left $K_D$, a first point of departure would be in $P'$ with equality in an old exit inequality or a lower bound that was decreased in passing to $C_E$. The latter coordinate had to be varying in $D$ and different from $j$. All these equalities have been excluded. The segment therefore stays in $K_D$, so $y\in P'$. There the new exit inequalities are strict. Any coordinate varying in $E$ was varying in $D$ and different from $j$, so its new lower bound is strict too. This proves (ii) with $a=c'$.
+\end{proof}
+
+After finitely many reductions the first alternative of Lemma~\ref{lm:shrink} holds in a nonempty $D$. Thus $K_D=C_D$ and $m$ is constant on $D$. Indeed, on the segment from $u$ to the lower corner of $C_D$ a first binding of an exit inequality would be an equality in $K_D$. Having reached that corner we also exclude all varying coordinates. In particular at every state in $D$, \eqref{eq:eligible}, \eqref{eq:guard} and \eqref{eq:Dsel} hold for every player, by Lemma~\ref{lm:faceguard} at the lower corner. We have
+\begin{equation}\label{eq:lowfinal}
+        V_{si}(b,x_{s,-i})\le0\text{ for all }i,b,\qquad
+                x_s\text{ stays in }D\quad(s\in D).
+\end{equation}
+
+This $D$ is exactly one class $B$ of $\mathcal P$. Indeed, in the lists providing the arrows of $\mathcal G_D$, use products sufficiently close to $x_s$ to satisfy \eqref{eq:mcomm} for an arbitrary prescribed $\xi>0$, by \eqref{eq:lowfinal}. For the within-class arrows take the defining lists with that same bound. They give strong connectivity, so $D$ communicates at $m$. Being a union of maximal classes it must be one of them.

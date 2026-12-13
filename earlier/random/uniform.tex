@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{144663}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Uniform equilibria with random transitions}]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\de}{\delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rh}{\rho}
+\newcommand{\al}{\alpha}
+\newcommand{\La}{\Lambda}
+\newcommand{\ri}{r_{\rm stage}}
+\newcommand{\ml}{m_i}
+\newcommand{\ord}{\mathcal O}
+\title{\vspace{-1.8em}\color{navy}Uniform equilibria with random transitions\\[3pt]\large Several recurrent classes, arbitrary rewards and any number of players}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.8em}
+\begin{abstract}
+\noindent\textbf{Outcome (c).} We prove existence of a uniform equilibrium payoff in finite stochastic games in which the deterministic transitions between live states form an acyclic directed graph. This allows arbitrary branching, multiple classes of states, and closed sets of states controlled by the players. In particular, every finite stochastic game has such a payoff if a fresh public fair bit is available after each stage. We work with independent behavior strategies. The proof uses a family of functions on payoff vectors. Communication between states makes these functions locally equal, and a random transition makes the common function locally strictly convex. We also give a criterion for converting a limit of discounted state occupations to a uniform solution, including when the stationary profiles used to obtain the limit have vanishing transition probabilities.
+\end{abstract}
+
+\section{Statement and route of the proof}
+Let $N=\{1,\ldots,n\}$ be a finite set of players, $S$ a finite set of states and $A_i$ a finite nonempty set of actions for each $i$. Let $A=\prod_i A_i$. In state $s$, an action profile $a$ yields rewards $\ri(s,a)\in\R^N$ and the next state has distribution $q(\cdot\mid s,a)$ on $S$. States and actions are observed. A behavior strategy assigns a distribution over actions at every finite history including the present state. Randomizations at a given history are independent between players. Write
+\[
+ \gamma_k(s,\sigma)=\E_{s,\sigma}\left[\frac{1}{k}\sum_{l=1}^k
+          \ri(z_l,a_l)\right]
+\]
+for the expected average from $z_1=s$ under profile $\sigma$. A uniform equilibrium payoff is a vector $(G(s))_{s\in S}$ such that, for every $\eps>0$, one profile $\sigma$ and integer $K$ satisfy
+\[
+ \big|\gamma_k^i(s,\sigma)-G_i(s)\big|\le\eps,\qquad
+ \gamma_k^i(s,\sigma_i',\sigma_{-i})\le G_i(s)+\eps
+\]
+for all $s,i$, every behavior deviation $\sigma_i'$ and every $k\ge K$.
+
+Write $S=L\sqcup F$. States in $F$ are terminal, each repeating forever with fixed payoff $R(b)$ in terminal state $b$. A state in $L$ is called live. Either set may be empty. Draw an arrow $s\to t$ on $L$ if there exists a pure action profile $a$ with $q(t\mid s,a)=1$.
+\begin{theorem}\label{thm:main}
+If this directed graph is acyclic, a uniform equilibrium payoff exists.
+\end{theorem}
+\begin{corollary}\label{cor:bit}
+In every finite stochastic game augmented with an independent public fair bit after each stage, a uniform equilibrium payoff exists.
+\end{corollary}
+\begin{proof}
+Replace every state $s$ by $(s,0),(s,1)$ with the same rewards. From either copy the probability of $(t,b)$ is $q(t\mid s,a)/2$ for each $b$. Take all copies live. No arrow as above exists. Start in copy zero and identify the successive bits with the observed copies. This identifies histories and all deviations for the chosen initial copies.
+\end{proof}
+
+For example the theorem allows the players to decide, at any of several different groups of states, whether to keep play in that group indefinitely. It suffices that, on every possible cycle of live states and actions, at least one of the transition laws is nondegenerate. The public bit in Corollary~\ref{cor:bit} is an extra observation. Its availability cannot be assumed in the original question.
+
+\paragraph{Outline.}
+We prove a stronger alternative by induction. Either there is a uniform solution from some live state with negligible probability of ever reaching a terminal, or every live state admits finite plans leading to a terminal with high probability. In the latter plans a failure is valued at the current punishment levels. A rare failure can later be handled by identifying and punishing a deviator.
+
+The hard case is when neither possibility seems available. We measure the minimum cost of finite trees promising each possible payoff from each live state and smooth these costs. The induction hypothesis for the game up to a visit to a designated state gives all the smoothed costs a common minimizer. At this minimizer we select safe profiles and use them to define groups of communicating states. A random transition gives a convexity property on each such group. This lets us enlarge the set of payoffs at which safe play is possible until some states have to be discarded because their punishment levels are lower. At the end, the selected profiles on a remaining group support indefinitely continued play. To establish the live reward inequalities we use the selection procedure itself, with discounts depending on the candidate profiles.
+
+\paragraph{Notation.}
+Apply a common positive affine transformation of payoffs so that all coordinates lie in $[2r,1-2r]$ for some $0<r<1/4$. The final result is invariant by rescaling the tolerance. A product of mixed actions at a single state is denoted by $x$, with $x_{-i}$ omitting player $i$ and $x_{-J}$ omitting a subset $J$. Extend functions of pure profiles by expectation. Write $\Delta(D)$ for the probability simplex on $D$, $\supp$ for support, $|\cdot|$ for Euclidean norm on vectors, $\norm\cdot$ for the largest absolute coordinate, and $\one$ for the vector of ones. For $s\in L$ put
+\[
+ p_s(a)=\sum_{b\in F}q(b\mid s,a),\qquad
+ g_s(a)=\sum_{b\in F}q(b\mid s,a)R(b),\qquad
+ Q_s(t\mid a)=q(t\mid s,a)\quad (t\in L).
+\]
+We suppress $s$ in these expressions when working at a single state. A profile with $p_s(x)=0$ is called safe. Nonnegative bounds in the proof hold coordinatewise unless a norm or scalar product is specified.
+
+\input{punishments}
+\input{identify}
+\input{alternative}
+\input{trees}
+\input{cost}
+\input{exits}
+\input{selection}
+\input{comm}
+\input{split}
+\input{occupation}
+\input{play}
+\input{tilt}
+
+\begin{thebibliography}{9}
+\bibitem{AGHSS} N. Alon, B. Gunby, X. He, E. Shmaya and E. Solan.
+\href{https://doi.org/10.1214/24-AAP2077}{Identifying the deviator}.
+\emph{Annals of Applied Probability} 34 (2024), 4694--4708.
+\bibitem{MN} J.-F. Mertens and A. Neyman.
+\href{https://doi.org/10.1007/BF01769259}{Stochastic games}.
+\emph{International Journal of Game Theory} 10 (1981), 53--66.
+\bibitem{Neyman} A. Neyman.
+\href{https://doi.org/10.1007/978-94-010-0189-2}{Stochastic games: Existence of the minmax}.
+In A. Neyman and S. Sorin (eds.), \emph{Stochastic Games and Applications} (2003), 173--193.
+\end{thebibliography}
+\end{document}

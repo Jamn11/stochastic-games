@@ -1,0 +1,37 @@
+\clearpage
+\section{Guide to the notation}\label{app:notation}
+
+\noindent The sections indicated below give the definitions. A price is a continuation payoff vector at a live state outside the set being considered. We use $s,t$ for live states and $i,j$ for players unless specified otherwise.
+\medskip
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.22}
+\noindent\begin{tabular}{@{}p{.25\linewidth}>{\raggedright\arraybackslash}p{.61\linewidth}r@{}}
+\toprule
+Symbol & Meaning & Section\\
+\midrule
+$L,F$ & Live states and true terminal states & 1\\
+$p_s,g_s,Q_s$ & True terminal probability, probability-weighted terminal reward, and transition weights to live states & 1\\
+$u_\lambda(s),m_i(s)$ & Discounted punishment level for a fixed player $i$ and its limit & \ref{sec:punishment}\\
+$V_{si}$ & Expected next punishment level including true terminals, less $m_i(s)$ & \ref{sec:alt}\\
+$\widehat C_s,C_s,C_D$ & Promise box, smaller box, and intersection of the smaller boxes over a nonempty set $D$ & \ref{sec:trees}, \ref{sec:cost}\\
+$P_{si}(x)$ & Maximum expected next punishment level against $x_{-i}$ & \ref{sec:alt}\\
+$U_s(v),W_s(v)$ & Infimum of tree costs and its smoothed modification & \ref{sec:trees}, \ref{sec:cost}\\
+$\delta,\beta$ & Positive lower bound on tree cost under the contradiction hypothesis, and quadratic coefficient & \ref{sec:cost}\\
+$u,w,\omega,I$ & Common global minimizer of the smooth costs, their value, gradient and active lower coordinates there & \ref{sec:cost}\\
+$p_D,R_e$ & Probability of leaving $D$ and conditional reward for an exit $e$ from $D$ & \ref{sec:exits}\\
+$\mathcal P,\nu_B$ & Partition into maximal sets communicating at $m$, and destination law of a marked class $B$ & \ref{sec:mark}\\
+$D_{si}^\alpha$ & Discounted one-step advantage compared to $u_\alpha(s)$ for player $i$ & \ref{sec:choose}\\
+$H_i,J_i,K_i$ & Comparisons in a one-stage game, with protection against rival changes, and in the final perturbation & \ref{sec:choose}\\
+$\mathcal G_D$ & Graph of retained transitions including support extensions & \ref{sec:comm}\\
+$H,D,A$ & Starting states, currently retained states and end level in one use of the continuation argument & \ref{sec:track}\\
+$u^0,w_0,\UC_s(a)$ & Reference minimum, its cost, and the open sublevel component of the reference point & \ref{sec:track}\\
+$b_i^D,\ell_i$ & Lower bound in $C_D$ and coordinate minimum on the retained component closure & \ref{sec:track}\\
+$f_i,y(i)$ & Minimum cost on the lower face for a low player $i$, and its attaining point & \ref{sec:track}\\
+$p,\UC^0,\UC_s^1$ & Meeting point, retained component, and component on the second side & \ref{sec:recursion}\\
+$k_s,H',E$ & Count of staying components at a meeting, states maximizing the second minimum cost and states returned by recursion & \ref{sec:recursion}\\
+$B,\pi^*,v^*$ & Final class, invariant distribution in it and live reward to implement & \ref{sec:terminalgroup}\\
+\bottomrule
+\end{tabular}
+\endgroup
+

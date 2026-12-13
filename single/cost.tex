@@ -1,0 +1,50 @@
+\section{The cost of a finite plan}
+
+Fix $0<d<1/8$. Set $C=\prod_i[m_i-d,1]$. Define the minimum slack
+\[
+                 s(y)=\min_i(y_i-\rho_i),\qquad y\in C .
+\]
+Choose $0<\tau\le d$ so small that
+\[
+           \tau<m_i-d-\rho_i\quad\text{whenever }\rho_i<m_i-d .
+\]
+A finite plan starts at a promise in $C$. It is a finite chain ending with a leaf, with two permitted operations. A leaf at any promise costs one.
+\begin{enumerate}
+\item A gap from $v$ to a plan at $y$ adds $\norm{v-y}$ to its cost, where $\norm\cdot$ is the largest absolute coordinate.
+\item A stage with a product of mixtures $x$ and a continuation plan at $y$ on survival has starting promise
+\[
+              v=H(x,y),\qquad H(a,y)=g(a)+(1-p(a))y.
+\]
+It costs $1-p(x)$ times the continuation cost. To permit this step require $v\in C$ and, for every $i$ and $b\in A_i$,
+\begin{equation}\label{eq:allow}
+       H_i(b,x_{-i},y)\le v_i+\tau\big(p(x)+p(b,x_{-i})\big).
+\end{equation}
+\end{enumerate}
+Notation such as $H_i(b,x_{-i},y)$ uses the action profile $(b,x_{-i})$ as the first argument. All promises, including intermediate ones, must be in $C$.
+
+Write $U(v)$ for the infimum of all such costs at $v$. Thus $0\le U\le1$, and the gap rule in both directions gives $|U(v)-U(y)|\le\norm{v-y}$. The stage rule gives
+\begin{equation}\label{eq:drop}
+                      U(v)\le(1-p(x))U(y).
+\end{equation}
+Two applications will be used.
+
+\begin{lemma}\label{lm:step}
+For every $y\in C$ and every Nash equilibrium $x$ in the one-stage game with vector payoffs $H(\cdot,y)$, the stage is permitted and \eqref{eq:drop} holds. An equilibrium has $p(x)=0$ exactly when it is $c$, which is an equilibrium precisely for $s(y)\ge0$.
+\end{lemma}
+\begin{proof}
+The lower bound for $v_i$ is $m_i-d$ by \eqref{eq:compare}, since replacing $m_i$ by $y_i$ reduces the comparison by at most $d$. The upper bound follows by taking means. Nash optimality implies \eqref{eq:allow}. Only $c$ has zero absorption probability, and the best-response inequalities there are exactly $y_i\ge\rho_i$.
+\end{proof}
+
+\begin{lemma}\label{lm:pulse}
+If $0\le s(y)\le\tau$, choose $i$ realizing this minimum and $b_i$ attaining $\rho_i$. Put $p^*=p(b_i,c_{-i})$ and $R=g(b_i,c_{-i})/p^*$. For $0\le h\le h_0=\kappa\tau/2$ the segment
+\[
+                       y(h)=(1-hp^*)y+hp^*R
+\]
+lies in $C$ and satisfies $U(y(h))\le (1-hp^*)U(y)$.
+\end{lemma}
+\begin{proof}
+The choice of $\tau$ ensures that $\rho_i\ge m_i-d$, so $b_i$ exists and the $i$th coordinate stays in its interval. For $l\ne i$ with $\rho_l<m_l$, use \eqref{eq:rival}. Otherwise $y_l\ge\rho_l\ge m_l$ and the movement costs at most $h_0\le d$. This proves the box assertion.
+
+In the stage rule use $c$, with player $i$ choosing $b_i$ instead with probability $h$. Its output is $y(h)$. The best response of player $i$ yields $y_i$, with gain $hp^*(y_i-\rho_i)\le \tau hp^*$. For player $l\ne i$ the action $c_l$ has zero gain. An action different from $c_l$ gains at most $h$, because conditional on $i$ using $c_i$ its gain is nonpositive and all comparisons are in $[0,1]$. Its absorption probability is at least $\kappa$, so \eqref{eq:allow} holds. Now use \eqref{eq:drop}.
+\end{proof}
+

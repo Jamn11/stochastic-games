@@ -1,0 +1,72 @@
+\section{Implementing the alternative}\label{sec:play}
+
+We prove Theorem~\ref{thm:main} by induction on $|L|$, starting with the immediate case $L=\varnothing$. Take the conclusion of Theorem~\ref{thm:alt} for the present game. We first explain how to finish given \ref{alt:exit} and then give the construction for \ref{alt:stay}.
+
+\subsection{Finite plans leading to a terminal}
+
+Under \ref{alt:exit}, a finite plan with failure probability at most $\delta$ and deviation error at most $\xi$ gives a uniform approximation. At each failure assign a player by Lemma~\ref{lm:identify} and use Lemma~\ref{lm:minmax} to cap that player with accuracy $\xi$ from the current state. For a plan of depth at most $T$, the honest average differs from its expected credit by at most $\delta+T/k$. For all sufficiently large $k$, every deviation yields at most
+\[
+                  w_i+2\xi+2\binom{n}{2}\sqrt\delta+T/k.
+\]
+Indeed the initial stages cost at most $T/k$, a correctly assigned punishment caps the remaining expected average, and an incorrect assignment costs at most one on the event in the identification bound. It suffices that $k-T$ exceed the largest punishment threshold. Take common convergent subsequences of the targets over the finitely many starting states and condition prescriptions on the observed starting state. For a given tolerance take one sufficiently late element, adding its target's distance to the limit to the error bounds. Then take $K$ sufficiently large for that element. This gives the common equilibrium payoff vector and the required uniform inequalities.
+
+\subsection{Live play within a group of states}
+
+Now take any data satisfying \ref{alt:stay} and start in $B$. By \eqref{eq:V}, \eqref{eq:onecap} and \eqref{eq:AX},
+\begin{equation}\label{eq:bm}
+                  m_i(s)\le P_{si}(x_s)\le v_i^*\qquad(s\in B).
+\end{equation}
+This does not require constancy of the punishment levels in $B$. The invariant probability $\pi^*$ of \ref{alt:stay} is a convex combination of invariant distributions on finitely many closed irreducible classes $B_1,\ldots,B_h$ in $B$, with positive coefficients $\theta_j$ summing to one. Indeed, from every state outside the bottom components of a finite chain there is a path into their union. Finiteness gives a uniform positive chance of entering it in bounded time, so an invariant distribution is supported there. Its restrictions normalized on components of positive mass are the unique invariant distributions there. Write $v^j$ for the live reward mean on $B_j$, giving $v^*=\sum_j\theta_j v^j$.
+
+Fix $0<\xi<1$. Use the lists in \eqref{eq:AL} at accuracy $\xi$. Under compliance any chosen state can be reached with a geometric tail in blocks of bounded length, using only those lists. Indeed at each current state outside the target choose a product giving an arrow along a shortest path to the target. If $\lambda_0>0$ is the minimum positive probability of these finitely many selected next steps, the probability of reaching the target in at most $|B|$ steps is at least $\lambda_0^{|B|}$, from any starting state. Iterate this bound. For a singleton $B$ no travel is needed.
+
+In cycle $l=1,2,\ldots$, prescribe in order $\lfloor\theta_j l^3\rfloor$ live stages of $x$ in each $B_j$, omitting zero lengths. Before each positive-length part, travel to a fixed state of that class. Stop travel as soon as it arrives, imposing a maximum of $L_0+l$ travel stages for each part in cycle $l$. If travel times out, raise an alarm. By the preceding geometric bound, choose $L_0$ so the respective per-trip timeout probabilities $p_l$ under compliance, bounded uniformly over starting states and targets, satisfy
+\begin{equation}\label{eq:timeout}
+                h\sum_{l\ge1}\sqrt{p_l}\le\xi .
+\end{equation}
+For example one may use $p_l=(1-\lambda_0^{|B|})^{\lfloor (L_0+l)/|B|\rfloor}$ with $L_0\ge |B|$, or zero when no travel is needed. All supported actions during travel keep play in $B$, and all supported actions during a prescribed part of $x$ keep play in its specified class.
+
+
+\paragraph{Controls on payoffs within a class.}
+For $i,j$ take a solution $d_i^j$ of
+\[
+       v_i^j\one+d_i^j=\ri^i(\cdot,x)+Q_j d_i^j
+                        \quad\text{on }B_j
+\]
+where $Q_j$ is the transition matrix under $x$ there. Such a solution exists since the nullspace of $\mathrm{Id}-Q_j$ consists of constants by irreducibility and the right side after subtracting the mean is orthogonal to the invariant distribution. On a supported action $b$ during this part use the score
+\[
+  C_i(s,b)=\ri^i(s,b,x_{s,-i})-v_i^j+
+        \sum_{t\in B_j}q(t\mid s,b,x_{s,-i})d_i^j(t)-d_i^j(s).
+\]
+Here the sum is over the specified class. The set of supported actions keeps the next state in this class since the class is closed and every supported action profile has positive probability. The score's conditional mean for a compliant player is zero even under another player's deviation, because the score uses only that player's action and the pre-stage public history. Let $D_0$ bound the absolute values of all scores. Use zero scores in travel. Raise an alarm if any player's cumulative score exceeds $M_0+\xi k$ at stage $k$. An unsupported action in any part or travel takes priority and is an alarm on survival of that stage. On an alarm in a live state switch permanently to a punishment for one of the players. For an unsupported action assign that player. For a score crossing assign a crossing player. Use fixed tie rules. On a timeout use the assignment described below. The punishment uses Lemma~\ref{lm:minmax} with accuracy $\xi$.
+
+For each compliant player, up to and including the last active stage use the above scores, extended by zero after switching. These are martingale differences. The probability of a cumulative sum reaching a positive $c$ by time $T$ is at most $T D_0^2/c^2$ by stopping and taking second moments. The union bound over $2^b\le k<2^{b+1}$ gives the following bound on the probability of any compliant player's score ever causing an alarm:
+\[
+             n\sum_{b=0}^\infty
+                  \frac{2^{b+1}D_0^2}{(M_0+\xi 2^b)^2}.
+\]
+This tends to zero with $M_0$ by dominated convergence. Take it at most $\xi$. 
+
+A deviator might force a timeout. For each trip apply the finite Lemma~\ref{lm:identify} to the travel plan conditional on its starting state, with the timeout event of honest probability at most $p_l$. The plan stops on an unsupported action, on arrival or at the time limit, in that order of priority. Thus the conditional probability of a timeout with wrong assignment is at most $2\binom n2\sqrt{p_l}$ under every continuation deviation after every possible starting history. At most $h$ trips are started in cycle $l$. Summing the conditional bounds and using \eqref{eq:timeout} shows that under any unilateral deviation the probability of ever assigning a wrong player is at most $\xi+2\binom n2\xi$, including score alarms. The honest probability of any alarm is at most $2\xi$ since $p_l\le\sqrt{p_l}$.
+
+\paragraph{Uniform estimates.}
+Up to any initial segment of $k$ stages before a switch, the number of prescribed parts is $O(k^{1/4}+1)$ and travel stages total $O_\xi(k^{1/2}+1)$. Indeed the sum of the prescribed part lengths in a completed cycle $l$ is at least $l^3-h$, and travel in that cycle is at most $h(L_0+l)$. Summing and including a final incomplete cycle gives these bounds. For every prefix of length $l'\le k$ before a switch the benchmark sum, assigning $v^j$ within the prescribed parts and zero during travel, differs from $l'v^*$ by $O_\xi(1+k^{3/4})$. Completed cycles have bounded rounding errors and the final incomplete one has length $O_\xi(1+k^{3/4})$.
+
+For the honest payoff estimate use a comparison process which ignores score alarms and places play immediately at the target on a timeout. Then every travel length still satisfies its cap, the prefix estimates hold, and the comparison process agrees with tested play until the first alarm. Within the prescribed parts the bias equations telescope in expectation, with bounded endpoint terms per part. Hence its honest expected average tends to $v^*$. Coupling gives an honest approximation error of at most $2\xi+o(1)$ for tested play, since the honest alarm probability is at most $2\xi$. The probability of ever reaching $F$ is at most that same alarm bound.
+
+For a deviator, sum rewards up to the horizon or the switching stage, including a last supported stage but excluding an unsupported own move. In the prescribed parts the expected sum minus the benchmark is the expected sum of that player's scores plus bounded bias endpoint terms per part. For this identity condition before the rivals' draw on the player's action, summing the terms involving the next state up to the actual end of each part. Whether to include a supported stage is decided before the rivals' draw, since one includes a supported last stage even when an alarm then occurs. The realized score sum through these stages is bounded above by $M_0+\xi k+D_0$. Count travel rewards by the bound on travel duration. Thus for the random number $J$ of included stages the total expected reward there is at most
+\[
+                    \E[J]v_i^*+\xi k+O_\xi(1+k^{3/4}).
+\]
+
+An unsupported move costs at most one additional stage. For the remaining reward, condition on this move before the rivals' draw, crediting $R$ on true absorption and $m$ on survival. Its expected credit is at most $v_i^*+\xi$ by \eqref{eq:AL} in travel and \eqref{eq:AX} in a class. On an alarm after supported actions the state remains in $B$. In either case a correct assignment bounds a remaining expected total of length $k'$ on a surviving play by $k'(m_i(s)+\xi)+O_\xi(1)$ at the new state $s$, including short horizons. An incorrect assignment adds at most $k$ times its probability to the expectation. Combining the estimates with \eqref{eq:bm} gives
+\[
+       \gamma_k^i\le v_i^*+4\xi+2\binom n2\xi+O_\xi(k^{-1/4})
+\]
+uniformly over all behavior deviations. Taking $\xi\downarrow0$ proves the uniform inequalities with target $v^*$ from every starting state in $B$.
+
+\subsection{Combining starting states}
+
+Treat all states of $B$ as terminals with reward $v^*$ and take a uniform equilibrium payoff of the reduced game by induction. Follow its strategies up to the first visit to $B$, then start the preceding live construction, ignoring prior history and running it in the original game. In particular the punishments after that switch are for the original game.
+
+Fix accuracy $\xi$ in the two uniform solutions. If $l$ stages remain starting with the visit to $B$, the honest expected total over those stages differs from $l v^*$ by at most $l\xi+K_B$ in each coordinate, where $K_B$ is a common horizon threshold of the solution from $B$. For $l<K_B$ this follows just by boundedness. The analogous upper estimate holds for every continuation deviation after each entering history. Until the visit, any deviation induces one in the reduced game by using the same prescriptions on the common histories. Averaging the conditional bounds and using the reduced game's inequalities gives errors at most $2\xi+K_B/k$ for large $k$ relative to the reduced game's payoff vector. This includes starts within $B$. Choose $\xi$ small and $k$ sufficiently large. This completes the induction and proves Theorem~\ref{thm:main} after undoing the affine reward change.\hfill$\square$

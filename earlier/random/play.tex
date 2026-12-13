@@ -1,0 +1,45 @@
+\section{Implementing the live payoff}\label{sec:play}
+We finish the contradiction by deriving \ref{alt:stay}. Fix any starting state in $B$. Under the limiting profile the invariant distribution $\pi^*$ in \eqref{eq:live} is a convex combination of invariant distributions on finitely many closed irreducible classes $B_1,\ldots,B_h$ in $B$, with positive coefficients $\theta_j$ summing to one. Indeed, from every state outside the bottom components of a finite chain there is a path into their union. Finiteness gives a uniform positive chance of entering it in bounded time, so an invariant distribution is supported there. Its restrictions normalized on components of positive mass are the unique invariant distributions there. Write $v^j$ for the live reward mean on $B_j$, giving $v^*=\sum_j\theta_j v^j$.
+
+Fix $0<\xi<1$. Use the communicating lists for $B$ at accuracy $\xi$ in \eqref{eq:mcomm}. Under compliance any chosen state can be reached with a geometric tail in blocks of bounded length, using only those lists. Indeed, in each current state outside the target choose a product providing an arrow along a shortest path to the target. Among the finitely many positive probabilities of the selected steps the minimum is positive. Iterating the probability of following shortest paths in at most $|B|$ steps gives the claim, uniformly over starting states and targets. With a singleton $B$ no travel is needed.
+
+In cycle $l=1,2,\ldots$, prescribe in order $\lfloor\theta_j l^3\rfloor$ live stages of $x$ in each $B_j$, omitting zero lengths. Before each positive-length part, travel to a fixed state of that class. Stop travel as soon as it arrives, imposing a maximum of $L_0+l$ travel stages for each part in cycle $l$. If it times out, raise an alarm. Choose $L_0$ so the total honest probability of timeouts is at most $\xi$, by the uniform geometric tail and the summability of the resulting bound over all cycles. All supported actions during a travel stay in $B$, and all supported actions during a part of $x$ keep play in its specified class.
+
+\paragraph{Controls on payoffs within a class.}
+For $i,j$ take a solution $d_i^j$ of
+\[
+       v_i^j\one+d_i^j=\ri^i(\cdot,x)+Q_j d_i^j
+                        \quad\text{on }B_j
+\]
+where $Q_j$ is the transition matrix under $x$ there. Such a solution exists since the nullspace of $\mathrm{Id}-Q_j$ consists of constants by irreducibility and the right side after subtracting the mean is orthogonal to the invariant distribution. On a supported action $b$ during this part use the score
+\[
+  C_i(s,b)=\ri^i(s,b,x_{s,-i})-v_i^j+
+        \sum_{t\in B_j}q(t\mid s,b,x_{s,-i})d_i^j(t)-d_i^j(s).
+\]
+Its conditional mean for a compliant player is zero even under another player's deviation, because the score uses only that player's action and the pre-stage public history. Let $D_0$ bound the absolute values of all scores. Use zero scores in travel. Raise an alarm if any player's cumulative score exceeds $M_0+\xi k$ at stage $k$. An unsupported action in any part or travel takes priority and is an alarm on survival of that stage. On an alarm in a live state switch permanently to a punishment for one of the players. For an unsupported action assign that player. For a score crossing assign a crossing player. Use fixed tie rules, and any assignment on timeout. The punishment uses Lemma~\ref{lm:minmax} with accuracy $\xi$.
+
+For each compliant player, up to and including the last active stage use the above scores, extended by zero after switching. These are martingale differences. The probability of a cumulative sum reaching a positive $c$ by time $T$ is at most $T D_0^2/c^2$ by stopping and taking second moments. The union bound over $2^b\le k<2^{b+1}$ gives the following bound on the probability of any compliant player's score ever causing an alarm:
+\[
+             n\sum_{b=0}^\infty
+                  \frac{2^{b+1}D_0^2}{(M_0+\xi 2^b)^2}.
+\]
+This tends to zero with $M_0$ by dominated convergence. Take it at most $\xi$. Timeouts may be forced by a deviator, so use the countable identification lemma on the event of a first switch due to timeout to fix the timeout assignments. Its honest probability is at most $\xi$, and the error probability under any deviation is at most $2\binom n2\sqrt\xi$. For this lemma the prescriptions before a switch are fixed and the assignments have no effect on reaching a switch. Thus under any unilateral deviation the probability of a wrong assignment is at most $\xi+2\binom n2\sqrt\xi$.
+
+\paragraph{Uniform estimates.}
+Up to any initial segment of $k$ stages before a switch, the number of prescribed parts is $O(k^{1/4}+1)$ and travel stages total $O_\xi(k^{1/2}+1)$. Indeed the sum of the prescribed part lengths in a completed cycle $l$ is at least $l^3-h$, and travel in that cycle is at most $h(L_0+l)$. Summing and including a final incomplete cycle gives these bounds. For every prefix of length $l'\le k$ before a switch the benchmark sum, assigning $v^j$ within the prescribed parts and zero during travel, differs from $l'v^*$ by $O_\xi(1+k^{3/4})$. Completed cycles have bounded rounding errors and the final incomplete one has length $O_\xi(1+k^{3/4})$.
+
+For the honest payoff estimate use a comparison process which ignores score alarms and places play immediately at the target on a timeout. Then every travel length still satisfies its cap, the prefix estimates hold, and the comparison process agrees with tested play until the first alarm. Within the prescribed parts the bias equations telescope in expectation, with bounded endpoint terms per part. Hence its honest expected average tends to $v^*$. Coupling gives an honest approximation error of at most $2\xi+o(1)$ for tested play, since the honest alarm probability is at most $2\xi$. The probability of ever reaching $F$ is at most that same alarm bound.
+
+For a deviator, sum rewards up to the horizon or the switching stage, including a last supported stage but excluding an unsupported own move. In the prescribed parts the expected sum minus the benchmark is the expected sum of that player's scores plus bounded bias endpoint terms per part. For this identity condition before the rivals' draw on the player's action, summing the terms involving the next state up to the actual end of each part. Whether to include a supported stage is decided before the rivals' draw, since one includes a supported last stage even when an alarm then occurs. The realized score sum through these stages is bounded above by $M_0+\xi k+D_0$. Count travel rewards by the bound on travel duration. Thus for the random number $J$ of included stages the total expected reward there is at most
+\[
+                    \E[J]v_i^*+\xi k+O_\xi(1+k^{3/4}).
+\]
+
+An unsupported move costs at most one additional stage. For the remaining reward, condition on this move before the rivals' draw, crediting $R$ on true absorption and $m$ on survival. Its expected credit is at most $m_i(B)+\xi$ by \eqref{eq:mcomm} in travel and \eqref{eq:lowfinal} in a class. On an alarm after supported actions the state remains in $B$. In either case a correct assignment bounds a remaining expected total of length $k'$ on a surviving play by $k'(m_i(s)+\xi)+O_\xi(1)$ at the new state $s$, including short horizons. An incorrect assignment adds at most $k$ times its probability to the expectation. Combining the estimates with $m_i(B)\le v_i^*$ gives
+\[
+       \gamma_k^i\le v_i^*+4\xi+2\binom n2\sqrt\xi+O_\xi(k^{-1/4})
+\]
+uniformly over all behavior deviations. Taking $\xi\downarrow0$ gives \ref{alt:stay}, the desired contradiction. This completes the induction and proves Theorem~\ref{thm:main} after undoing the affine reward change.\hfill$\square$
+
+\paragraph{Where the argument uses the hypothesis.}
+A closed communicating set in Section~\ref{sec:comm} has a supported outcome with random successor because deterministic arrows cannot form a cycle. This makes the common cost convex. A deterministic cycle can lack such an outcome. A single player who can randomize between two safe moves generally permits a lottery only between promises giving that player the same payoff. This gives convexity on a slice and leaves the possibility of distinct components of a sublevel set merging in the missing direction. The argument of Section~\ref{sec:split} uses convexity in all directions. Thus the proof does not resolve the general existence question.

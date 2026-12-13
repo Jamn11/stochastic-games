@@ -1,0 +1,104 @@
+\section{Passing a meeting of components}\label{sec:recursion}
+
+We prove Theorem~\ref{thm:track}. The recursion is on the finite set of levels of stationary points of all the face restrictions. More precisely the induction parameter for a prescribed end level $A$ is the number of those distinct values strictly below $A$. If it is zero, Lemma~\ref{lm:growth} must reach the end without encountering an earlier meeting, since a meeting has stationary level. We may use the assertion for any smaller prescribed end level that is such a level. The initial use has end level above them all.
+
+Apply Lemma~\ref{lm:growth} until the end level or a meeting at a level $a<A$. In the latter case let $\UC^0=\UC_s(a)$ be the common retained component. The conditions (i)--(iv) hold up to its closure, as does (v) when required. Another component closure for some retained state meets it at $p$ with $W_s(p)=a$. At $p$ the boxes for the retained states agree locally because varying coordinates are strictly above their lower bounds. The costs agree on a neighborhood. The point is constrained stationary, by Section~\ref{sec:track}. It is the only possible meeting point on $\overline{\UC^0}$ at this level, by distinctness for one retained function. Indeed a meeting for any other retained state would give the same stationarity at the point for this function, by the same local agreement.
+
+\paragraph{The two sides.}
+There are just two local sides of the lower sublevel at $p$. We detail the elementary local description. Coordinates fixed at a box boundary can be moved back to that boundary without increasing the function in a small neighborhood, by the strict derivative signs. On the free-coordinate face, at a critical point with nonsingular Hessian one can choose smooth local coordinates $v,w$ centered at the point with cost $a-|v|^2+|w|^2$. Indeed Taylor's formula expresses the difference from $a$ as $h^\top M(h)h$ in the face coordinates, with a smooth symmetric matrix and $M(0)$ invertible. After diagonalization by a constant orthogonal matrix, successive completion of squares uses pivots nonzero near zero. Rescaling by square roots of their absolute values gives the stated coordinate change, whose derivative is invertible at zero. The lower sublevel on that face has no points near the origin if $\dim v=0$, and is locally connected through lower points if $\dim v\ge2$, by shrinking $w$ to zero and connecting in a punctured ball of $v$'s. Neither permits a meeting. For $\dim v=1$ there are just two sides distinguished by the sign of $v$. Projection onto the face as above connects every sufficiently close lower point to one of them, and the projection stays below $a$ along the path.
+
+One side thus belongs to $\UC^0$ and the other to a distinct component $\UC_s^1$ for each $s\in D$. They cannot be in the same component at another retained state because $\UC^0$ is the same set for all of them. There are no further closures touching either at this level, by the description just given and distinct stationary values for each individual function. Let $u_s^1$ be the minimum of $\UC_s^1$ and $w_s^1$ its value. Then
+\begin{equation}\label{eq:levels}
+                         w_0<w_s^1<a .
+\end{equation}
+Indeed both components are joined in $\UC_s(A)$, whose unique minimum is $u^0$.
+
+\paragraph{Common prices at a meeting.}
+For each $t\in L\setminus D$ choose an interior price $z_t$ in its reference component $\UC_t(a)$ with $W_t(z_t)<\min_{s\in D} w_s^1$. This is possible near its reference point by \eqref{eq:levels}. At $p$ all retained ordinary representatives are feasible with strict exit inequalities for these prices. We give the argument in a form used twice below.
+
+Start with the individual price lists for the labels. They give weak feasibility at $p$. To exclude equality there, observe that the prices cost strictly less than $a$, and any coordinate at its lower bound at $p$ is low, so \eqref{eq:lowguard} or binding itself gives the bounds needed for a feasible decreasing direction by Lemma~\ref{lm:dir}. This contradicts constrained stationarity. Thus we can first move all prices slightly into the interiors. Connect them to the desired prices by paths of interior points in their respective components. Such paths exist since the components are relatively open and path connected. For example, move a compact path a little toward the center of the box and rejoin the endpoints by short segments. A sufficiently small move remains in the component by compactness and relative openness. At a first binding along the paths the exclusion of binding in Lemma~\ref{lm:saddle} applies, also for different price lists for the respective players. This is a contradiction. This argument works as well for a smaller retained domain $E$ at $p$ with a common component on the other side, provided that all costs agree near $p$ within $E$ and the prices remain in their stipulated open sublevels of level $a$. It uses no ordering of the costs below $a$.
+
+\paragraph{The count on the other side.}
+At each $s\in D$ consider the one-stage fixed point map at the prices just chosen outside $D$ and with input credit $p$ throughout $D$. At an ordinary state the components with equilibria staying in $D$ are precisely the feasible ones of Lemma~\ref{lm:saddle}. Let $k_s$ be their number. For a marked state set $k_s=1$. In all cases $k_s\ge1$, by the retained labels.
+
+The part staying in $D$ has index $k_s$, and the same is true for nearby \emph{common} inputs on $D$. At an ordinary state each such component has strict exit inequalities throughout, uniformly by compactness. Near the products in the component, projection sends outside actions to zero by the simplex projection formula and continuity. For a detailed index calculation, fix any product $x^*$ in the component. In a small neighborhood of the component deform the map by straight lines to $x^*$. Any fixed point there must be inside the rectangular product. On that product the original projection map is the identity because inside actions tie and outside actions are strictly worse, including for nearby common inputs. Hence the fixed points are contained in the product throughout the homotopy, with none on the relative boundary of the chosen neighborhood. Each component has index one. No other staying equilibria can appear nearby by compactness, and the separating neighborhoods exclude all equilibria with departures from $D$. For marked states the assertions hold by the singleton convention.
+
+Now allow distinct inputs $y_t$ at $t\in D$. Count, by index, the fixed points at $s$ whose outputs belong to $\UC_s^1$. This count is constant on each of
+\[
+                   \prod_{t\in D}\UC^0,\qquad
+                   \prod_{t\in D}\UC_t^1 .
+\]
+Indeed every fixed point output has cost below $a$ by \eqref{eq:stage} or Lemma~\ref{lm:marked}. Thus the indicated membership separates a relatively open and closed part of the fixed point set along any path in the product. At the common input $u^0$ the count is zero, since all output costs are less than $w_s^1$ by our choice of the exterior prices.
+
+Compare the two counts near $p$, using common inputs in $D$ on either side. The fixed points outside the neighborhoods of the staying part at $p$ all have outputs of cost strictly below $a$, by strictness of the one-step inequality on departure. By compactness this remains true for that part on a small ball of common inputs relative to the box. The index contribution from this part into $\UC_s^1$ is therefore the same on both sides. For the staying part, its output is the common input, so it contributes zero on the first side and $k_s$ on the second. Thus the count on the second product is $k_s$, as summarized in Figure~\ref{fig:count}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.1cm,y=2.16cm,font=\small]
+% Illustration of two asymmetric wells. Endpoints +/-1 and 0.
+\fill[teal!10] plot[domain=-1:0,samples=80] (\x,{-\x*sqrt(max(0,1-\x*\x))*(1-.30*\x)}) --
+  plot[domain=0:-1,samples=80] (\x,{\x*sqrt(max(0,1-\x*\x))*(1-.30*\x)}) -- cycle;
+\fill[rust!10] plot[domain=0:1,samples=80] (\x,{\x*sqrt(max(0,1-\x*\x))*(1-.30*\x)}) --
+  plot[domain=1:0,samples=80] (\x,{-\x*sqrt(max(0,1-\x*\x))*(1-.30*\x)}) -- cycle;
+\draw[teal,line width=.9pt] plot[domain=90:270,samples=100] ({cos(\x)}, {cos(\x)*sin(\x)*(1-.30*cos(\x))});
+\draw[rust,line width=.9pt] plot[domain=-90:90,samples=100] ({cos(\x)}, {cos(\x)*sin(\x)*(1-.30*cos(\x))});
+\fill[navy] (0,0) circle (1.5pt) node[above=3pt] {$p$};
+\fill[teal] (-.73,0) circle (1.3pt) node[below=1pt] {$u^0$};
+\fill[rust] (.65,0) circle (1.3pt) node[below=0pt] {$u_s^1$};
+\node[teal] at (-.57,.90) {$\UC^0$};
+\node[rust] at (.57,.76) {$\UC_s^1$};
+\draw[black!65,thin] (-.21,0)--(-.21,-.39) node[black,below=1pt] {$y^-$};
+\draw[black!65,thin] (.21,0)--(.21,-.39) node[black,below=1pt] {$y^+$};
+\fill[black] (-.21,0) circle (1.1pt);
+\fill[black] (.21,0) circle (1.1pt);
+\node[anchor=west] at (1.20,.05) {$\begin{array}{c|cc}
+    \text{input}&\text{stays in }D&\text{leaves }D\\ \hline
+    y^-&0&d_s\\
+    y^+&k_s&d_s
+\end{array}$};
+\end{tikzpicture}
+\caption{A meeting, shown schematically. The table counts only outputs in $\UC_s^1$, by index. Departing fixed points contribute the same $d_s$ on the two sides. On the first side the total is zero by evaluating at $u^0$, so $d_s=0$. On the second side the total is $k_s$. No path of individual equilibria is being assumed.}
+\label{fig:count}
+\end{figure}
+
+
+\paragraph{A recursive application.}
+Let $w'=\max_{s\in D}w_s^1$ and $H'=\{s\in D:w_s^1=w'\}$. This is a union of classes of $\mathcal P$ because on such a class the smaller boxes coincide and the costs agree everywhere on them, so the components on the same local side at $p$ are identical. The points $u_s^1$ for $s\in H'$ coincide; denote the point by $u'$. Here we use the common linear perturbation with distinct stationary values for different points across the different functions, as explained in Appendix~\ref{app:tilt}. For $t\in D\setminus H'$ take an interior credit in $\UC_t^1$ near $u_t^1$ of cost strictly below $w'$. Keep $z_t$ for $t\notin D$ and take $u'$ throughout $H'$.
+
+For $s\in H'$ the count into $\UC_s^1$ is $k_s$ at these credits. Every output so counted has cost at least $w'$, but its cost is at most $w'$, with equality possible only if all successors stay in $H'$ by \eqref{eq:stage} or Lemma~\ref{lm:marked}. Every fixed point staying in $H'$ gives output $u'$ and is counted. The total index of the staying part is therefore $k_s$. In particular at a marked state the given transition stays in $H'$. At each ordinary state take a local selection for every component with nonzero index in this part. The assumptions on $H'$, $u'$, the exterior reference prices and end level $a$ for a recursive use of Theorem~\ref{thm:track} are satisfied. In particular the marked transitions are retained, and $p^*=p$ has the stipulated properties since it is a meeting point with no varying floor reached in $D$.
+
+Use the theorem at this smaller end level. It gives $E\subset H'$ nonempty on which the upper components $\UC_s^1$ are the same set $\UC^1$, with (i)--(iv) there and (v) if a meeting was passed during that use. All the exterior price lists at the end of that use are in the lower reference components $\UC_t(a)$ for $t\notin D$, and in $\UC_t^1$ for $t\in D\setminus E$. This is true also at states of $H'\setminus E$, because their recursive reference point was $u'$.
+
+\paragraph{Matching the labels.}
+Fix $s\in E$ ordinary. Every retained upper representative is feasible at $p$ with its individual prices, and by the common-prices argument it stays strictly feasible for \emph{any} interior prices in the stated exterior components of level $a$. In particular vary the prices at $t\in D\setminus E$ to approach $p$ along $\UC_t^1$, and use $z_t$ outside $D$. At the limit the product is feasible for staying in $D$, by the one-step weak inequalities before division by departure probabilities. By Lemma~\ref{lm:saddle} it lies in one of the $k_s$ rectangular components with at most one controller.
+
+Its original component for staying in $H'$ is contained in that component for $D$ by connectedness. Moreover, the part of a component for $D$ with at most one controller that stays in $H'$ is connected if nonempty. It is the product obtained by keeping just the controller actions with successor in $H'$, or the original singleton in the absence of a controller. Thus distinct retained upper labels give distinct components among these $k_s$. Each original nonzero index is one by Lemma~\ref{lm:oneindex}. Their sum is $k_s$, so all $k_s$ components appear. In particular each lower retained label at $s$ has a unique upper counterpart. A marked state has the same fixed transition on both sides.
+
+\paragraph{Choosing the representative.}
+For a pair of matched labels, write $B$ for its rectangular component of pure profiles for staying in $D$. The upper representative is in the subproduct $B^E$ of actions staying in $E$. That subproduct is its component for $E$. If $B$ is a singleton the two products are identical and we keep the lower selection record. Otherwise let $i$ be its controller.
+
+We use a separation of the two sides by coordinate $i$. At $p$, the Hessian is positive definite on the subspace where that coordinate does not change, by Lemma~\ref{lm:hess}. Thus $p_i$ is free in the common box at $p$, since otherwise $p$ would be a strict local minimum. The two local sides have opposite signs of $y_i-p_i$. Indeed the negative direction on the free-coordinate face in the local description above has nonzero $i$-coordinate. The two signs occur along a line through $p$ in that direction. No lower points close to $p$ have $y_i=p_i$, by Taylor expansion on the slice and the strict signs in boundary coordinates. The two sides are therefore distinguished by the indicated signs.
+
+On $\overline{\UC^0}$ the hyperplane $y_i=p_i$ contains only $p$. For if $q$ were another point there, the segment from $p$ to $q$ would lie in $C_D$ and satisfy \eqref{eq:weakcap} for the entire lower family, by convexity of these inequalities. Lemma~\ref{lm:hess}, applied to the lower representative with its two individually available choices for $i$, gives strict convexity along the segment. Since $\nabla W_s(p)\cdot(q-p)\ge0$, we would have $W_s(q)>a$. This proves the assertion, so $\UC^0$ lies entirely on its indicated side.
+
+If no controller action in $B$ leads outside $E$, the same argument applies to $\overline{\UC^1}$ with its own family on $E$. If instead some controller action leads to $t\in D\setminus E$, it leads there deterministically against the unique inside rivals. At $p$ it is an exit from $E$ in the upper representative. The strict feasibility just proved for all interior prices in $\UC_t^1$ gives $z_i<p_i$ for every interior $z\in \UC_t^1$. In particular the upper local side has lower $i$-coordinate than $p$, since it contains interior points of $\UC_t^1$ arbitrarily close to $p$. In this case the entire lower component has $i$-coordinate strictly above $p_i$.
+
+Choose the selected product from the side with the smaller minimum of coordinate $i$. In the case of a controller action leading outside $E$ this is the upper side. Thus the product chosen is always in $B^E$. On the other side, coordinate $i$ is not low. Lemma~\ref{lm:vary} permits the chosen mixture on that side too whenever it needs to be changed. In more detail, if the choice comes from the upper side, the lower component admits every mixture in $B$. If it comes from the lower side, $B^E=B$ and the upper component admits every such mixture. The singleton case needs no variation.
+
+\paragraph{Combining the inequalities.}
+For states of $E$ the connected part of the closed sublevel at $a$ containing $u^0$ is now
+\[
+                           K=\overline{\UC^0}\cup\overline{\UC^1}.
+\]
+It is the same set at every such state, and separated from the rest of each closed sublevel. Its minimum in any coordinate $j$ is the smaller of the two minima on the sides. A coordinate varying on $E$ is strictly above $b_j^E$ throughout $K$ since it was varying on both domains. If the floor $b_j^E$ is attained on the lower side, then it was attained there as $b_j^D$ and the coordinate was constant on $D$.
+
+For each paired label and player $j$ take the price list from the side with smaller minimum of that coordinate, breaking a tie at the lower bound by taking the side with smaller face minimum cost $f_j$. This supplies a list for every destination outside $E$ if using the upper side. When using the lower side, one must also price destinations in $D\setminus E$. If the new coordinate is low, take the minimizing point $y(j)$ on the chosen side for all these destinations. Its cost is the same there by agreement for $D$ on $\overline{\UC^0}$. Otherwise take a point on that lower closure minimizing the coordinate, perturbing slightly into the interior after increasing the level. The selected prices in either side's lists lie in the required reference components at slightly higher levels. For $t\in D\setminus E$, both $\UC^0$ and $\UC_t^1$ are connected through $p$ there.
+
+For a list taken from the lower side, any old exit has its conditional reward combined with values at the minimum coordinate on the lower closure as in \eqref{eq:reprice}, with $P'$ now the probability of moving to $D\setminus E$. This preserves strictness or an allowed equality just as in Section~\ref{sec:advance}. There is no other exit to check for this list. A new unilateral exit within $B$ leading outside $E$ can only be by its controller, and for this controller we necessarily took the upper list. Indeed any action staying in $D$ against a product in $B$ must be an inside action of $B$ by adjacency. We have verified (iii) on $K$, with the new face minimum given by the smaller cost if the lower bound occurs on both sides. The low guards hold from the side supplying the list, by the variation result or by keeping that side's selected mixture. A low player who is the controller necessarily uses the selected mixture from a side reaching the floor, so the variation never requires changing the mixture of a low controller on that side.
+
+The same verification gives the universality in (v). If $B^E$ has a controller who is not low on $K$, that player was not low on either side. Indeed if low on the lower side, the coordinate was constant on $D$ and the same floor would persist on $E$. Thus the two sides allow all the mixtures in $B^E$ by Lemma~\ref{lm:vary}. If this product has no controller, no extra condition is required.
+
+\paragraph{Resuming the argument.}
+Keep in $E$ just the labels paired to the retained lower ones. If needed take another bottom component of the graph with these chosen lists. No new unilateral exits arise and the same rules for pricing newly discarded states apply, since the components and costs on $K$ agree for $E$. More explicitly, use the face minimizing point for any low coordinate, and a minimizing point of that coordinate on $K$ followed by a small interior perturbation for any other coordinate. With a controller, all its individually staying actions were represented by graph arrows, so (v) is preserved. Each new representative is still in its original lower component for $H$, since it is in the same component for $D$ as the former representative. Hence the original labels are all retained at the remaining states. Its selection record is the one from the supplying side, and its original selection domain contains the remaining states. Indeed for an upper representative it contains $E$ by the recursive conclusion, and for a lower representative it contains $D$.
+
+The boxes for the remaining states agree locally on $K$. The costs agree by communication and the validated inequalities. We can therefore resume the continuation just above $a$ by the neighborhood argument of Section~\ref{sec:advance}, with (i)--(v). In each use, only finitely many stationary levels can require these operations. Each recursive use was at a strictly smaller stationary end level, and the construction takes only finitely many further subsequences in the selections. This completes the induction proving Theorem~\ref{thm:track}.\hfill$\square$

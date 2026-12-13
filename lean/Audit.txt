@@ -1,0 +1,74 @@
+structure SG.Game (S : Type) {I : Type} (A : I → Type) [Fintype S] : Type
+number of parameters: 4
+fields:
+  SG.Game.r : S → SG.Joint A → I → ℝ
+  SG.Game.q : S → SG.Joint A → SG.Law S
+constructor:
+  SG.Game.mk {S I : Type} {A : I → Type} [Fintype S] (r : S → SG.Joint A → I → ℝ) (q : S → SG.Joint A → SG.Law S) :
+    SG.Game S A
+@[reducible] def SG.History : Type → {I : Type} → (I → Type) → Type :=
+fun S {I} A => List (S × SG.Joint A)
+@[reducible] def SG.Behavior : Type → {I : Type} → (A : I → Type) → [inst : (i : I) → Fintype (A i)] → Type :=
+fun S {I} A [(i : I) → Fintype (A i)] => SG.History S A → S → SG.Profile A
+@[reducible] def SG.Reply : Type → {I : Type} → (A : I → Type) → [inst : (i : I) → Fintype (A i)] → I → Type :=
+fun S {I} A [(i : I) → Fintype (A i)] i => SG.History S A → S → SG.Law (A i)
+def SG.deviate : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : DecidableEq I] → SG.Behavior S A → (i : I) → SG.Reply S A i → SG.Behavior S A :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [DecidableEq I] σ i π h z => Function.update (σ h z) i (π h z)
+def SG.joint : {I : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] → [inst_2 : DecidableEq I] → SG.Profile A → SG.Law (SG.Joint A) :=
+fun {I} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] x => ⟨fun a => ∏ i, ↑(x i) (a i), ⋯⟩
+theorem SG.Game.total_step : ∀ {I S : Type} {A : I → Type} [inst : (i : I) → Fintype (A i)] [inst_1 : DecidableEq I]
+  [inst_2 : Fintype I] [inst_3 : Fintype S] (G : SG.Game S A) (k : ℕ) (s : S) (σ : SG.Behavior S A) (i : I),
+  G.total (k + 1) s σ i =
+    (SG.joint (σ [] s)).avg fun a => G.r s a i + (G.q s a).avg fun z => G.total k z (SG.after σ s a) i :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype I] [Fintype S] G k s σ i => rfl
+def SG.Game.gamma : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : DecidableEq I] →
+        [inst_2 : Fintype I] → [inst_3 : Fintype S] → SG.Game S A → ℕ → S → SG.Behavior S A → I → ℝ :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype I] [Fintype S] G k z σ i => G.total k z σ i / ↑k
+def SG.Game.Uniform : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : DecidableEq I] → [inst : Fintype I] → [inst : Fintype S] → SG.Game S A → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype I] [Fintype S] G g =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ σ K,
+        ∀ (k : ℕ),
+          K ≤ k →
+            ∀ (z : S) (i : I),
+              |G.gamma k z σ i - g z i| ≤ ε ∧ ∀ (π : SG.Reply S A i), G.gamma k z (SG.deviate σ i π) i ≤ g z i + ε
+def SG.Game.HasUniform : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : DecidableEq I] → [inst : Fintype I] → [inst : Fintype S] → SG.Game S A → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [DecidableEq I] [Fintype I] [Fintype S] G => ∃ g, G.Uniform g
+def SG.Absorbing.game : {I B : Type} → {A : I → Type} → [inst : Fintype B] → SG.Absorbing B A → SG.Game (Option B) A :=
+fun {I B} {A} [Fintype B] G =>
+  { r := fun z a => z.elim (G.r a) G.R, q := fun z a => z.elim (G.q a) fun b => SG.Law.dirac (some b) }
+def SG.Absorbing.SingleSafe : {I B : Type} → {A : I → Type} → [inst : Fintype B] → SG.Absorbing B A → Prop :=
+fun {I B} {A} [Fintype B] G => ∃ c, ∀ (a : SG.Joint A), ↑(G.q a) none = 1 ↔ a = c
+def SG.Quitting.model : {I : Type} →
+  [inst : Fintype I] →
+    [inst_1 : DecidableEq I] →
+      ((I → Bool) → I → ℝ) → ((I → Bool) → I → ℝ) → SG.Absorbing (SG.Quitting.Exit I) fun x => Bool :=
+fun {I} [Fintype I] [DecidableEq I] r R =>
+  { r := r, R := fun b => R ↑b,
+    q := fun a => if h : a = fun x => false then SG.Law.dirac none else SG.Law.dirac (some ⟨a, h⟩) }
+SG.Absorbing.uniform_single_safe {I B : Type} {A : I → Type} [Fintype B] [Fintype I] [DecidableEq I]
+  [(i : I) → Fintype (A i)] [Nonempty I] (G : SG.Absorbing B A) (safe : G.SingleSafe) : G.game.HasUniform
+SG.Quitting.uniform {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (r R : (I → Bool) → I → ℝ) :
+  (SG.Quitting.model r R).game.HasUniform
+'SG.Continuation.Reaches.exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.DescentData.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Arena.arbitrarily_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Arena.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Absorbing.uniform_single_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Quitting.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

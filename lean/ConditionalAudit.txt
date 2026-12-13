@@ -1,0 +1,94 @@
+@[reducible] def Conditional.Laws : Type → {I : Type} → (I → Type) → Type :=
+fun S {I} A => (k : ℕ) → Play S A k → ℝ
+def Conditional.extend : {I S : Type} → {A : I → Type} → {k : ℕ} → Play S A k → Actions A → S → Play S A (k + 1) :=
+fun {I S} {A} {k} h a s => Fin.snoc h (a, s)
+def Conditional.now : {I S : Type} → {A : I → Type} → {k : ℕ} → S → Play S A k → S :=
+fun {I S} {A} {k} z h => Fin.cons z (fun t => (h t).2) (Fin.last k)
+def Conditional.history : {I S : Type} → {A : I → Type} → {k : ℕ} → S → Play S A k → List (S × Actions A) :=
+fun {I S} {A} {k} z h => List.ofFn fun t => (current z h t, (h t).1)
+def Conditional.move : {I S : Type} →
+  {A : I → Type} → {k : ℕ} → [inst : Fintype S] → Conditional.Laws S A → Play S A k → Actions A → ℝ :=
+fun {I S} {A} {k} [Fintype S] P h a => ∑ s, P (k + 1) (Conditional.extend h a s)
+def Conditional.payoff : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      [inst : DecidableEq I] →
+        [inst : Fintype S] →
+          [inst : (i : I) → Fintype (A i)] → (S → Actions A → I → ℝ) → Conditional.Laws S A → ℕ → S → I → ℝ :=
+fun {I S} {A} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)] r P k z i =>
+  (∑ h, P k h * ∑ t, r (current z h t) (h t).1 i) / ↑k
+structure Conditional.Matches {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S]
+  [(i : I) → Fintype (A i)] (q : S → Actions A → S → ℝ) (σ : Strategies S A) (z : S) (P : Conditional.Laws S A) : Prop
+number of parameters: 11
+fields:
+  Conditional.Matches.probabilities : ∀ (k : ℕ), Probability (P k)
+  Conditional.Matches.consistent : ∀ (k : ℕ) (h : Play S A k), ∑ a, Conditional.move P h a = P k h
+  Conditional.Matches.actions : ∀ (k : ℕ) (h : Play S A k),
+      0 < P k h →
+        ∀ (a : Actions A),
+          Conditional.move P h a / P k h = ∏ i, σ i (Conditional.history z h) (Conditional.now z h) (a i)
+  Conditional.Matches.draw : ∀ (k : ℕ) (h : Play S A k) (a : Actions A),
+      0 < Conditional.move P h a →
+        ∀ (s : S), P (k + 1) (Conditional.extend h a s) / Conditional.move P h a = q (Conditional.now z h) a s
+constructor:
+  Conditional.Matches.mk {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+    {q : S → Actions A → S → ℝ} {σ : Strategies S A} {z : S} {P : Conditional.Laws S A}
+    (probabilities : ∀ (k : ℕ), Probability (P k))
+    (consistent : ∀ (k : ℕ) (h : Play S A k), ∑ a, Conditional.move P h a = P k h)
+    (actions :
+      ∀ (k : ℕ) (h : Play S A k),
+        0 < P k h →
+          ∀ (a : Actions A),
+            Conditional.move P h a / P k h = ∏ i, σ i (Conditional.history z h) (Conditional.now z h) (a i))
+    (draw :
+      ∀ (k : ℕ) (h : Play S A k) (a : Actions A),
+        0 < Conditional.move P h a →
+          ∀ (s : S), P (k + 1) (Conditional.extend h a s) / Conditional.move P h a = q (Conditional.now z h) a s) :
+    Conditional.Matches q σ z P
+def Conditional.Uniform : {I S : Type} →
+  {A : I → Type} →
+    [inst : Fintype I] →
+      [inst : DecidableEq I] →
+        [inst : Fintype S] →
+          [inst : (i : I) → Fintype (A i)] → (S → Actions A → I → ℝ) → (S → Actions A → S → ℝ) → (S → I → ℝ) → Prop :=
+fun {I S} {A} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)] r q g =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ σ K,
+        (∀ (j : I), Allowed j (σ j)) ∧
+          0 < K ∧
+            ∀ (k : ℕ),
+              K ≤ k →
+                ∀ (z : S) (i : I),
+                  (∀ (P : Conditional.Laws S A),
+                      Conditional.Matches q σ z P → |Conditional.payoff r P k z i - g z i| ≤ ε) ∧
+                    ∀ (π : Rule S A i),
+                      Allowed i π →
+                        ∀ (P : Conditional.Laws S A),
+                          Conditional.Matches q (update σ i π) z P → Conditional.payoff r P k z i ≤ g z i + ε
+Conditional.unique {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  {q : S → Actions A → S → ℝ} {σ : Strategies S A} (hq : Transitions q) (hs : ∀ (i : I), Allowed i (σ i)) (z : S) :
+  ∃! P, Conditional.Matches q σ z P
+Conditional.determined {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  {q : S → Actions A → S → ℝ} {σ : Strategies S A} {z : S} {P : Conditional.Laws S A}
+  (hp : Conditional.Matches q σ z P) : P = Conditional.formula q σ z
+Conditional.value {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  {q : S → Actions A → S → ℝ} {σ : Strategies S A} {z : S} {P : Conditional.Laws S A} (hp : Conditional.Matches q σ z P)
+  (r : S → Actions A → I → ℝ) (k : ℕ) (i : I) : Conditional.payoff r P k z i = average r q k z σ i
+Conditional.same_target {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  {q : S → Actions A → S → ℝ} (hq : Transitions q) (r : S → Actions A → I → ℝ) (g : S → I → ℝ) :
+  Conditional.Uniform r q g ↔ UniformPayoff r q g
+Conditional.general {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  [∀ (i : I), Nonempty (A i)] (r : S → Actions A → I → ℝ) (q : S → Actions A → S → ℝ) (hq : Transitions q) :
+  (∀ (σ : Strategies S A), (∀ (i : I), Allowed i (σ i)) → ∀ (z : S), ∃! P, Conditional.Matches q σ z P) ∧
+    ∃ g, Conditional.Uniform r q g
+Conditional.quitting {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (r R : (I → Bool) → I → ℝ) :
+  (∀ (σ : Strategies (Quitting.State I) fun x => Bool),
+      (∀ (i : I), Allowed i (σ i)) → ∀ (z : Quitting.State I), ∃! P, Conditional.Matches Quitting.q σ z P) ∧
+    ∃ g, Conditional.Uniform (Quitting.reward r R) Quitting.q g
+'Conditional.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.same_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conditional.quitting' depends on axioms: [propext, Classical.choice, Quot.sound]

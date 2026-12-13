@@ -1,0 +1,755 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{144663}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Uniform equilibrium in absorbing games}]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\de}{\delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rh}{\rho}
+\newcommand{\al}{\alpha}
+\newcommand{\La}{\Lambda}
+\title{\vspace{-1.8em}\color{navy}Uniform equilibrium in absorbing games\\[3pt]\large Quitting games, rectangular components and recurrent safe play}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.8em}
+\begin{abstract}
+\noindent\textbf{Outcome (c).} We prove existence of a uniform equilibrium payoff for all finite nonnegative recursive absorbing games and for all finite absorbing games with rectangular components of nonabsorbing action profiles, with arbitrary real rewards in the latter case. This includes all ordinary quitting games, with any number of players and arbitrary simultaneous-exit rewards. We allow several live states under a recurrence hypothesis. The main argument counts fixed points according to the sublevel component containing their payoff. Failure to construct nearly absorbing plans would give a smooth decreasing function whose sublevel components violate this count. A second ingredient combines continuation plans in regions where players can generate a public lottery. No outside signal is used. The general stochastic-game question is left open.
+\end{abstract}
+
+\section{Result and proof plan}
+
+Let $N=\{1,\ldots,n\}$ be a finite set of players with nonempty finite action sets $A_i$, and $A_{\rm act}=\prod_i A_i$. The finite state set $S$ consists of a nonempty set $L$ of live states and a set of terminal states. A terminal state $b$ repeats forever with constant reward $R(b)\in\R^N$. Rewards in live states are arbitrary functions of state and action profile. The transition kernel is $q(\cdot\mid s,a)$ for $s\in S$, $a\in A_{\rm act}$. Current actions are independent conditional on the public history, and all states and actions are observed. A behavior strategy specifies a distribution over actions at each finite history, including the current state. With initial state $s$ and a profile of such strategies $\sigma$, write
+\[
+ \gamma_k(s,\sigma)=\E_{s,\sigma}\Big[\frac1k\sum_{t=1}^k r_{\rm stage}(z_t,a_t)\Big]
+\]
+for the expected average of the stage rewards at states $z_t$ and action profiles $a_t$. A uniform equilibrium payoff is a vector $G=(G_s^i)_{s\in S,i\in N}$ such that for every $\eps>0$ a single behavior profile $\sigma$ and integer $K$ satisfy
+\[
+ |\gamma_k^i(s,\sigma)-G_s^i|\le\eps,\qquad
+ \gamma_k^i(s,\sigma'_i,\sigma_{-i})\le G_s^i+\eps
+\]
+for all initial states $s$, players $i$, behavior deviations $\sigma'_i$ and $k\ge K$.
+
+A pure action profile at a live state is \emph{safe} if it gives zero probability of transition to a terminal state. At each live state make a graph on the safe profiles by joining two that differ in just one player's action. A component $B_s$ is \emph{rectangular} if $B_s=\prod_i B_{si}$ where $B_{si}$ is its projection to $A_i$.
+
+\begin{theorem}\label{th:main}
+Suppose each live state has a safe profile and every deterministic stationary choice of one safe profile at each live state induces an irreducible Markov chain on $L$. There is a uniform equilibrium payoff if either of the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{case:pos} Live rewards are zero and terminal rewards are nonnegative.
+\item\label{case:rect} Every component of the safe graph at each state is rectangular.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:abs}
+For a single live state this covers every finite nonnegative recursive absorbing game and every finite absorbing game with only rectangular safe components, including games with no safe profiles. Thus all ordinary quitting games have a uniform equilibrium payoff, with any finite number of players and arbitrary rewards.
+\end{corollary}
+\begin{proof}
+When safe profiles exist the recurrence condition is automatic. In an ordinary quitting game each player chooses continue or quit, the all-continue profile is the only safe one, and all other profiles cause absorption with a reward determined by the set of quitters. Paying the permanent reward starting on the quitting stage instead of the next one changes expected averages by $O(1/k)$ uniformly. If there are no safe profiles then absorption probability is bounded below by a positive constant. Apply the argument in the next paragraph.
+\end{proof}
+
+For the no-safe-profile case write $p(a)$ for the absorption probability and $g(a)$ for the expected terminal reward multiplied by the indicator of absorption on that move, extending by expectation to mixed actions. Choose a fixed point on the product of mixed action simplices where each player best responds for $g_i(a)+(1-p(a))u_i$, with $u=g(x)/p(x)$ evaluated at the candidate $x$. Kakutani's theorem applies since $u$ is continuous and the best-response sets have closed graph and nonempty compact convex values. Under $x$ the continuation value is $u$. Every deviating action with continuation $u_i$ yields at most $u_i$. Iterating and using the geometric bound on survival gives the terminal-reward inequalities. Expected duration is uniformly bounded even under deviations, so the average-payoff errors tend uniformly to zero.
+
+\paragraph{Proof plan.}
+We first show how to protect a player whose best unilateral exit pays less than the amount the opponents can enforce as a punishment. We then work with finite trees of promises. A move takes an input payoff to an earlier payoff. One type of move uses a Nash equilibrium of play until a return to a reference state. Another implements a small probability of exit. Where it is safe to do so, we can also combine plans using public choices generated by the players or by the transitions. The cost of a tree measures its remaining probability of nonabsorption and discrepancies between promises. If this cost is bounded away from zero, smoothing it yields a function decreasing along equilibrium moves. A fixed point index argument forces certain sublevel components to stay inside a region of strict incentives to continue. A path to the boundary of that region gives a contradiction. Finally the trees are implemented with estimates against all behavior deviations.
+
+\paragraph{Relation to earlier work.}
+The safe components and exits follow Solan and Vieille \cite{SV}, who prove the nonnegative recursive one-live-state result with positive permanent rewards when every component is nonrectangular. Corollary~\ref{cor:abs} in particular addresses their first open question in Section~5. Relevant earlier approaches include the equilibrium correspondence studied by Simon \cite{Simon}, complementarity methods \cite{SS} and jointly controlled lotteries \cite{SSS}. We use the index of the part of the fixed point set whose \emph{outputs} are in a specified component. This allows a nontrivial move to land strictly inside a region of incentives to continue.
+
+\section{Safe play and exits}\label{sec:exits}
+
+Fix a live state $o$ as the initial state and the state at which blocks will start and finish. Apply a common positive affine transformation so all rewards are in $[2r,1-2r]$ for some $0<r<1/4$. Inverting it preserves uniform equilibrium existence by scaling the tolerance. In case~\ref{case:pos} live rewards are now a common constant no larger than any terminal reward.
+
+All vector inequalities are coordinatewise and $\norm{\cdot}$ denotes the largest coordinate magnitude. We use $\Delta(D)$ for the probability simplex on a finite set $D$, $\supp$ for support, $\one$ for the all-ones vector, and subscripts $-J$ or $-i$ to omit players in $J$ or player $i$. We use superscripts and subscripts for payoff coordinates as convenient. Let
+\[
+ p_s(a)=\sum_{b\notin L}q(b\mid s,a),\qquad
+ g_s(a)=\sum_{b\notin L}q(b\mid s,a)R(b),\qquad s\in L .
+\]
+Extend these functions and $q$ by expectation under independent mixed actions. Write $r_s(a)=g_s(a)/p_s(a)$ only when the denominator is positive. Thus $r_s$ is a conditional mean, including at mixed actions.
+
+A \emph{selection} $B$ chooses one component at each live state. It is rectangular if every chosen component is rectangular.
+
+Write $\calX=\prod_{s\in L,i\in N}\Delta(A_i)$ for the compact space of stationary profiles, $x_s$ for the mixed profile at $s$, and $X\subset\calX$ for those with $p_s(x_s)=0$ at every $s$. For $x\in X$ the product of supports at $s$ is a connected set of safe profiles, so it lies in a unique $B_s$. Let $X_B$ be the set with selection $B$. The sets $X_B$ are disjoint, compact and path connected. Indeed, shrink each mixed profile to a pure profile in its support along a segment of mixed actions, then use edges in the pure graphs, mixing the one changing coordinate on each edge. For rectangular $B$, $X_B=\prod_{s,i}\Delta(B_{si})$.
+
+Every $x\in X$ gives an irreducible chain by the irreducibility hypothesis, since its transition graph contains that of any deterministic choice from its supports. We will also use a stronger hitting property. Under \emph{arbitrary} choices of actions, the time to absorption or a visit to any specified live state has a uniform geometric tail in blocks of bounded length. To prove this, start with that state and all terminal states, then successively adjoin any state from which every pure action profile has some probability of entering the current set. If some states remain when this stops, one can choose safe profiles keeping that nonempty proper subset of $L$ closed, contrary to the irreducibility hypothesis. With $d=|L|$ and $c$ the smallest positive transition probability, the chance of moving to a lower layer at each step until reaching the starting set within $d$ steps is at least $c^d$. Iterate conditional on the past. A first return after at least one move has the same bound with one additional step.
+
+For $x\in X$, an \emph{exit} $e=(s,J,a_J)$ has $\varnothing\ne J\subseteq N$ and
+\[
+ p_s(a_J,x_{s,-J})>0,\qquad
+ p_s(a_D,x_{s,-D})=0 \quad (D\subsetneq J).
+\]
+Its reward is $R_e(x)=r_s(a_J,x_{s,-J})$. It is unilateral for $|J|=1$ and joint otherwise. Every $a_j$, $j\in J$, is outside the support of $x_{sj}$ by minimality. Put
+\[
+ \rho_i(x)=\max\big(\{R_e^i(x): e\text{ unilateral by }i\}\cup\{0\}\big).
+\]
+A unilateral exit by $i$ attaining this maximum is called best.
+
+In a rectangular selection, exactly the actions outside $B_{si}$ are unilateral exits for $i$ at $s$, and there are no joint exits. Indeed a safe profile differing in one coordinate from a member would be in the same component. Thus the unilateral rates for outside actions are bounded away from zero uniformly on $X_B$, and the thresholds are continuous there.
+
+
+Say $y\in[0,1]^N$ is \emph{feasible at $x$} if $y\ge\rho(x)$ coordinatewise. A \emph{binding exit} at $x$ for $y$ is a best unilateral exit by some $i$ with $y_i=\rho_i(x)$, provided $y$ is feasible at $x$. Equality to zero for a player with no exit does not count.
+
+\begin{lemma}\label{lm:component}
+Fix a selection $B$. Suppose $y$ has no binding exit in $X_B$. If $B$ is rectangular, $y$ is feasible either everywhere or nowhere in $X_B$. If $B$ is nonrectangular and $y$ is feasible somewhere in $X_B$, it is feasible at a point there with a joint exit.
+\end{lemma}
+\begin{proof}
+Feasibility is closed in $X$, because it is exactly the list of weak inequalities
+$g_s^i(a_i,x_{s,-i})\le p_s(a_i,x_{s,-i})y_i$ for every $s,i,a_i$.
+At a feasible point without a joint exit it is also relatively open. Indeed, if a unilateral action with rate zero became absorbing along a sequence converging to the point, pass to a subsequence with a fixed pure tuple of rivals in their supports that gives positive absorption with that action. Take a minimal subset of the coordinates of this absorbing pure profile that gives positive absorption when the remaining coordinates use the limiting mixtures. Rivals alone give zero, since the limiting supports are contained in the supports along the sequence eventually, and those profiles are safe. The deviator alone also gives zero. Thus there would be a joint exit. The positive unilateral rates stay positive, and the corresponding inequalities are strict by the absence of binding exits. This proves relative openness there.
+
+A nonrectangular component contains a pure profile with a joint exit. Otherwise, at each pure vertex $a$ all combinations of actions individually safe against $a$ would be safe, by taking a minimal failing combination. These products lie in the component by connectedness. Along any edge from $a$ to $b$ each individually safe action at $a$ would then still be individually safe at $b$. Reversing the edge gives equality of the lists. Constancy along paths would make the component a product. Choose such a vertex in one nonrectangular factor and complete the selection in the others. The conclusion now follows from connectedness in both cases, since a nonempty feasible set containing no joint-exit point is both open and closed in $X_B$.
+\end{proof}
+
+\section{Equilibria on excursions}\label{sec:round}
+
+An \emph{excursion} starts at $o$ and lasts until absorption or the first return to $o$ after at least one step. In this calculation all live stage rewards are ignored. We use the permanent reward on absorption and a specified credit on return. For $x\in\calX$ write $P(x)$ for the probability of absorption on an excursion and $F(x)$ for the expected terminal reward times the indicator of such absorption. These are continuous, by the uniform tail bound in Section~\ref{sec:exits} applied to finite truncations. The following facts will be used.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P(x)=0$ exactly on $X$. If it vanishes, every state reachable from $o$ before a return, including $o$, uses a safe mixed profile and can transition only inside this reachable set. Choosing a pure supported profile in these states and completing by arbitrary safe profiles elsewhere contradicts irreducibility unless the set is all of $L$.
+\item For each $s$ let $\nu_s(x)$ be the expected number of visits to $s$ before the excursion ends, counting the initial and excluding the returning visit. These are continuous by the same tail bound and strictly positive on $X$, since a simple path from $o$ to $s$ has positive probability there. Conditioning on visits gives
+\[
+ P(x)=\sum_s \nu_s(x)p_s(x_s),\qquad F(x)=\sum_s \nu_s(x)g_s(x_s).
+\]
+\item For a proposed return value $u\in[0,1]^N$ let $V_s(x,u)$ be the reward from using $x$ until absorption or hitting $o$, with $V_o(x,u)=u$ for immediate arrival. These values are continuous. As $x$ tends to $X$, $\max_s\norm{V_s(x,u)-u}=O(P(x))$ uniformly in $u$. Indeed (ii) bounds all single-stage absorption rates by a constant times $P(x)$ near $X$, and the expected time to hit $o$ or absorb is uniformly bounded.
+\end{enumerate}
+Define the comparison for action $c$ of player $i$ at $s$ by
+\[
+ H_{si}(c;x,u)=g_s^i(c,x_{s,-i})+
+ \sum_{t\in L}q(t\mid s,c,x_{s,-i})V_t^i(x,u).
+\]
+Define $T_y:\calX\to\calX$ by projecting, for each $(s,i)$, the vector
+$x_{si}+H_{si}(\cdot\thinspace;x,y)$ onto $\Delta(A_i)$ in Euclidean distance. This map is continuous in $x,y$. Projection of $w$ onto a simplex has coordinates $(w_c-\theta)_+=\max\{w_c-\theta,0\}$ with $\theta$ chosen so the sum is one. Indeed for this candidate $p$, $(w-p)\cdot(z-p)\le0$ for every simplex point $z$ by the defining threshold, proving minimal distance by expanding squares. The threshold depends continuously on $w$ since a sup-norm change at most $d$ moves it by at most $d$.
+
+Thus $T_y(x)=x$ precisely when each supported action maximizes the comparison at its state. There is a fixed point by Brouwer's theorem. For a fixed point, the expected reward on one excursion with credit $y$ upon return is
+\[
+                           F(x)+(1-P(x))y .
+\]
+Every unilateral behavior deviation gets at most its coordinate of this vector. Indeed continuation values satisfy the one-step equalities under $x$ and inequalities against every deviating action, including at the initial departure where the value is the displayed vector. Iterate to the end of the excursion using boundedness and the uniform tail bound. In particular for $x\in X$ the fixed point condition is precisely $y\ge\rho(x)$, since all live successor values are then $y$ and supported actions give $y_i$.
+
+
+\section{Punishment levels and feasible safe play}\label{sec:punishment}
+
+We give the details of uniform punishment that we need. The argument follows the principles of Mertens and Neyman and of Neyman's minmax theorem \cite{MN,Neyman}. Fix a player $i$. For $0<\lambda<1$ let $u_\lambda$ be the unique vector on $S$ satisfying
+\begin{equation}\label{eq:discount}
+ u_\lambda(s)=
+ \min_{z_{-i}\in\prod_{j\ne i}\Delta(A_j)}\ \max_{a_i\in A_i}
+ \left(\lambda r_{\rm stage}^i(s,a_i,z_{-i})+
+ (1-\lambda)\sum_{t\in S}q(t\mid s,a_i,z_{-i})u_\lambda(t)\right).
+\end{equation}
+The minimum exists by compactness. The operator is a contraction of modulus $1-\lambda$ in the sup norm, so the solution exists, is in $[2r,1-2r]^S$ and is continuous in $\lambda$ on $(0,1)$. Against any prescribed stationary rivals, some deterministic stationary response achieves at least $u_\lambda$ in normalized discounted payoff from every state. Indeed use a maximizing action against those rivals in the comparison with $u_\lambda$, and iterate the resulting inequalities with the discounted tail tending to zero.
+
+\begin{lemma}\label{lm:minmax}
+The limit $m_i(s)=\lim_{\lambda\downarrow0}u_\lambda(s)$ exists. For every $\epsilon>0$ the opponents have one behavior profile, choosing actions independently given the history, that caps $i$'s expected average at $m_i(s)+\epsilon$ from every $s$ for all sufficiently long horizons and all behavior responses.
+\end{lemma}
+\begin{proof}
+We give details of the regularity used in the proof. The graph of $u_\lambda$ is semialgebraic by the Tarski--Seidenberg theorem (quantifier elimination over the reals), since \eqref{eq:discount} can be written with polynomial equations, inequalities and quantifiers over the simplices. Thus each coordinate $v(\lambda)$ satisfies a nonzero polynomial equation $P(\lambda,v(\lambda))=0$. Indeed in a finite description of its graph by polynomial signs, some nonzero polynomial must vanish at each point, since the graph has empty interior. Take the product. On a sufficiently small positive interval a single irreducible factor involving $v$ can be used, since the sets where each factor vanishes are semialgebraic subsets of the line, hence finite unions of intervals and points. For this factor $P(0,\cdot)$ is not the zero polynomial. The cluster set of the bounded continuous $v$ at zero is connected and contained in its finite root set, giving a limit $v_0$. If $k$ is the multiplicity of that root, $|v-v_0|^k=O(\lambda)$ by comparing $P(0,v)$ with $P(\lambda,v)$. The polynomial and its derivative in the second variable are relatively prime over $\R(\lambda)$, so for small positive $\lambda$ the derivative does not vanish at the root, by the polynomial Bézout identity after clearing denominators. Implicit differentiation now gives semialgebraic first and second derivatives. Each has constant weak sign on a sufficiently small interval. Thus $|v'|$ is monotone there, and the difference quotients on $[\lambda/2,\lambda]$ and $[\lambda,2\lambda]$ give $|v'(\lambda)|=O(\lambda^{1/k-1})$. Taking a common exponent gives
+\[
+                    \norm{u'_\lambda}=O(\lambda^{\alpha-1})
+                    \quad\text{for some }\alpha>0 .
+\]
+
+For a fixed $0<\epsilon<1$ choose $p>1$ so close to one that $p(1-\alpha)<1$. For a large constant $D$ and $x\le1$ put
+\[
+ \lambda(x)=(D-x)^{-p},\qquad a(x)=\frac{\lambda(x)}{1-\lambda(x)},\qquad
+ B(x)=\int_{-\infty}^x a(w)\,dw .
+\]
+Here $B(0)\to0$ as $D\to\infty$. Start $X_1=0$ and at stage $t$ use a minimizing tuple of \eqref{eq:discount} at the current state $z_t$ for $\lambda_t=\lambda(X_t)$. All players can compute $X_t$ from public history. After the realized reward $r_t$ of player $i$, set
+\[
+ d_t=r_t-u_{\lambda_t}(z_t)-\epsilon,\qquad
+ H_t=\max\{0,X_t+d_t\},\qquad X_{t+1}=X_t+d_t-H_t .
+\]
+Thus $X_t\le0$ and $-2\le d_t\le1$. Write $\E_t$ for conditional expectation given the history before the stage. By \eqref{eq:discount},
+\[
+ \E_t[u_{\lambda_t}(z_{t+1})-u_{\lambda_t}(z_t)]
+       \le -a(X_t)\E_t[r_t-u_{\lambda_t}(z_t)] .
+\]
+For any $x\le0$ and $|x'-x|\le2$, $x'\le1$, the derivative estimate bounds
+$\norm{u_{\lambda(x')}-u_{\lambda(x)}}$ by $O((D-x)^{-p\alpha-1})=o(a(x))$ uniformly as $D\to\infty$. Also $|a'(x')|=O((D-x)^{-p-1})=o(a(x))$. Taylor expansion up to $X_t+d_t$ and then removal of the positive excess give
+\[
+ B(X_{t+1})-B(X_t)\le a(X_t)d_t-a(0)H_t+o(a(X_t)).
+\]
+Consequently for $D$ sufficiently large,
+\[
+ Y_t=u_{\lambda_t}(z_t)+B(X_t)
+ \quad\text{satisfies}\quad
+ \E_t[Y_{t+1}-Y_t]\le -\tfrac{\epsilon}{2}a(X_t)-a(0)\E_t H_t .
+\]
+Since $Y_t\ge0$, $\E\sum_{t\le k}H_t\le Y_1/a(0)$ and $\E u_{\lambda_t}(z_t)\le Y_1$. Sum the recursion for $X_t$ and use $X_{k+1}\le0$ to bound the expected average by
+$Y_1+\epsilon+Y_1/(k a(0))$. Choose $D$ so $Y_1\le m_i(z_1)+\epsilon$ for every starting state. Taking $k$ sufficiently large and starting with one third the desired tolerance proves the assertion.
+\end{proof}
+
+Write $M_i=\max_{s\in L}m_i(s)$ and $D_x=\{i:\rho_i(x)<M_i\}$ for $x\in X$. Put $J_0=\bigcup_{x\in X} D_x$.
+
+\begin{lemma}\label{lm:low}
+If $i\in J_0$, then $m_i(s)=M_i$ throughout $L$. For \emph{every} $i$ and any fixed stationary rivals, the best expected reward on one excursion with return credit $y_i$ is at least $\min\{m_i(o),y_i\}$.
+\end{lemma}
+\begin{proof}
+Take $x$ with $\rho_i(x)<M_i$. At a state attaining $M_i$, the limit in \eqref{eq:discount} implies that against $x_{s,-i}$ some action gives expected successor value at least $M_i$, using $m_i$ also on terminal states where it equals the permanent reward. An absorbing action gives strictly less, by the threshold inequality. The maximizing action must therefore be safe and stay in the set of maximizing live states with probability one. Select such actions and pure supported rival actions in that set, completing with safe actions elsewhere. Irreducibility implies that the set is all of $L$.
+
+For the second assertion take deterministic stationary responses to the fixed rivals achieving at least $u_\lambda$ as above. Along a subsequence as $\lambda\downarrow0$ one response is constant. If its excursion absorption probability is zero, the credited reward is $y_i$. Otherwise repeating the excursion absorbs almost surely and the conditional absorption reward in one excursion is the expected eventual reward. That expectation is also the limit of the normalized discounted payoffs by bounded convergence, hence at least $m_i(o)$. The excursion gives a convex combination of this conditional mean and $y_i$, proving the bound.
+\end{proof}
+
+\subsection{Responses protecting against every unilateral exit}\label{sec:robust}
+For a stationary safe $x$ let $\pi(x)$ be the invariant probability vector on $L$. Irreducibility gives uniqueness, strict positivity and continuity, the last by compactness and the invariance equations. Write
+$\bar r_i(x)=\sum_{s\in L}\pi_s(x)r_{\rm stage}^i(s,x_s)$.
+
+\begin{lemma}\label{lm:robust}
+Fix a rectangular selection $B$, a player $j$, and stationary rivals $x_{-j}$ in its factors. If $\rho_j(x)<M_j$ (independent of $j$'s own inside policy), there is an inside stationary response $w_j$ such that
+\begin{equation}\label{eq:protect}
+ \bar r_j(w_j,x_{-j})\ge M_j,\qquad
+ R_e^j(w_j,x_{-j})\ge M_j\quad\text{for every exit by a rival}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use variables $\nu(s,a_j)$ for $s\in L$, $a_j\in B_{sj}$, nonnegative and summing to one. Impose the balance equations
+\[
+ \sum_{a_j}\nu(t,a_j)=
+   \sum_{s,a_j}\nu(s,a_j)q(t\mid s,a_j,x_{s,-j})\quad(t\in L).
+\]
+This compact convex set consists exactly of invariant state-action frequencies of inside stationary responses. Indeed normalize each row by its mass, choosing any inside action on a zero row. Balance makes the row sums invariant for the resulting irreducible chain, so all row sums are positive.
+
+The first inequality in \eqref{eq:protect} is the nonnegativity of the linear form
+\[ L_0(\nu)=\sum_{s,a_j}\nu(s,a_j)(r_{\rm stage}^j(s,a_j,x_{s,-j})-M_j). \]
+For a rival exit $e=(s,\{i\},a_i)$ the other inequality is nonnegativity of
+\[
+ L_e(\nu)=
+ \sum_{a_j}\nu(s,a_j)
+   (g_s^j-M_jp_s)(a_i,a_j,x_{s,-\{i,j\}}).
+\]
+Here rectangularity makes the conditional denominator strictly positive. If no response works, strict separation of the compact convex image from the nonnegative orthant gives nonnegative weights with a strictly negative weighted sum for every $\nu$. By compactness the coefficient on $L_0$ may be made positive by adding a sufficiently small positive number. Normalize it to one and denote the other weights by $c_e$.
+
+Perturb the stationary rivals by having each $i\ne j$ at each state $s$ substitute an outside action $a_i$ with probability $\lambda c_e$ for each corresponding $e$, otherwise using the original mixture. Use small $\lambda>0$. As in Lemma~\ref{lm:low}, along a sequence $\lambda\downarrow0$ a single deterministic response attains at least $u_\lambda$ for player $j$ from every state against these rivals. A response using an outside action somewhere absorbs almost surely at the limit. Indeed any closed live class would use only safe profiles, hence be all of $L$ by irreducibility, impossible at the outside state. Absorption then has a uniform geometric tail nearby, using finite positive-probability paths to absorption from all states. The limit discounted reward would be at most $\rho_j(x)<M_j$, since at the limit only that player's unilateral exits absorb. This contradicts Lemma~\ref{lm:low}. So the response is inside.
+
+Write $Q^0$ for its live transition matrix against the original rivals, $\pi$ for its invariant distribution and $\nu$ for its frequencies. Against the perturbed rivals let $Q^\lambda$ be its live submatrix, $g^\lambda$ the vector of one-stage expected terminal rewards times absorption indicators, and $r^\lambda$ the live stage payoff vector. Its discounted value on $L$ satisfies
+\[
+ w^\lambda=\lambda r^\lambda+
+     (1-\lambda)(g^\lambda+Q^\lambda w^\lambda).
+\]
+Take a converging subsequence. The limit is constant, say $w\one$, since it is $Q^0$-harmonic. It has $w\ge M_j$. Multiply the equality by $\pi$ on the left, use $\pi Q^0=\pi$, and divide by $\lambda$. This gives
+\[
+ \pi w^\lambda=\pi r^\lambda+
+ \frac{1-\lambda}{\lambda}\,\pi
+   \big(g^\lambda+(Q^\lambda-Q^0)w^\lambda\big).
+\]
+Both $g^\lambda$ and $Q^\lambda-Q^0$ are $O(\lambda)$, and their first-order terms come from one outside action since the probability of two is $O(\lambda^2)$. The sum of the entries of a changed live row decreases by that action's absorption rate. Replacing $w^\lambda$ on the right by $w\one$ thus gives, in the limit,
+\[
+ w=\bar r_j+\sum_e c_e\pi_{s(e)}
+       (g^j_{s(e)}-w p_{s(e)})(e),
+\]
+where $s(e)$ is the exit state, the arguments $(e)$ use the exit against the original rivals and this response, and $\bar r_j$ refers to the unperturbed policy. As $w\ge M_j$, this implies $L_0(\nu)+\sum_e c_eL_e(\nu)\ge0$, a contradiction.
+\end{proof}
+
+\subsection{Choosing protective responses continuously}\label{sec:selectors}
+
+Fix $0<\eta<\min\{r,1/4\}$. We use the following cutoffs at the reference state $o$,
+\[
+ b_i=m_i(o)-\eta,\qquad c_i=m_i(o)-\eta/2,\qquad
+ \mu_i=m_i(o)-\eta/3 .
+\]
+A player $i$ for whom $\rho_i(x)\le\mu_i$ necessarily has $m_i(s)=M_i$ throughout $L$ by Lemma~\ref{lm:low}.
+
+Call a rectangular selection a \emph{selection with a lottery} if at some state two players each have at least two actions in the respective factors, or some safe profile of the selection has at least two possible successor states. The meaning of this terminology is justified in Section~\ref{sec:implementation}. For any rectangular selection $B$, write $X_{B,-j}$ for the space of its stationary rival profiles.
+
+\begin{lemma}\label{lm:select}
+For each rectangular $B$ there is a continuous map $f^B:X_B\to X_B$, each component $f^B_j$ depending only on the rivals, with the following properties.
+\begin{enumerate}
+\item Whenever $\rho_j(x)\le\mu_j$, the response $f^B_j(x_{-j})$ gives conditional reward at least $M_j-\eta/8$ to $j$ at every exit by a rival against the given inside mixtures.
+\item At every fixed point $x$ of $f^B$, $\bar r_j(x)\ge M_j-\eta/8$ for every $j$ with $\rho_j(x)\le\mu_j$.
+\item When $B$ has no lottery the map can be taken constant.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First construct responses with the first two properties. For given $j$, let $H$ be the compact subset of $X_{B,-j}$ with $\rho_j\le\mu_j$. At each point of $H$ choose a response by Lemma~\ref{lm:robust}. It continues to satisfy both inequalities of \eqref{eq:protect} with lower bound $M_j-\eta/8$ on a neighborhood by continuity of the rewards and invariant distribution. Use a finite subcover of $H$ together with its open complement, assigning any inside response on the complement. Use continuous nonnegative weights summing to one, each positive only on the corresponding open set. These are obtained by normalizing distances to the complements, using the constant one as the unnormalized weight for a whole-space set.
+
+At the current rival profile, compute each listed response's invariant frequencies against these current rivals and take the weighted sum. By the balance equations, normalizing rows yields a continuous inside response policy. Both guarantees hold at points of $H$, by linearity in the frequencies after clearing the positive denominators as in Lemma~\ref{lm:robust}. This defines a continuous map into $X_B$.
+
+If the selection has no lottery, do the construction with the following extra requirement. Whenever $H$ is nonempty, at each state with at least two inside actions for $j$ impose that all rival exits there pay $j$ at least $M_j$. Indeed the rivals' inside actions at such a state are unique, so these linear inequalities after clearing denominators are independent of the rival profile. Each listed response obtained from Lemma~\ref{lm:robust} satisfies them, and we can use one such response also on the complement. They persist under the row normalizations because the resulting action at each state is a convex combination of the listed actions.
+
+Choose a fixed point $\bar x$ of this continuous map by Brouwer's theorem. For a selection without a lottery, now replace the map by the constant $\bar x$. At a state with several choices for $j$ the extra requirement preserves the first property. At other states $j$ has only one inside action, so the first property there holds as before. The only fixed point is $\bar x$, which has the second property by construction.
+\end{proof}
+
+\subsection{Implementing perpetual safe play when it suffices}\label{sec:safe}
+
+Suppose for some $x\in X$ that
+\[
+             \rho_i(x)\le\mu_i,\qquad \bar r_i(x)\ge M_i-\eta/8
+                         \quad\text{for every }i .
+\]
+We can attain $\bar r(x)$ up to $O(\eta)$ in the two uniform inequalities from $o$. We include the proof since an inside action can improve the live reward.
+
+Let $Q$ be the live transition matrix of $x$. For each $i$ choose a vector $d_i$ on $L$ satisfying
+\[
+ \bar r_i(x)\one+d_i=r^i_{\rm stage}(\cdot,x)+Qd_i .
+\]
+Such a vector exists because the nullspace of $\mathrm{Id}-Q$ consists of constants by irreducibility and the right hand side after subtracting the mean is orthogonal to the invariant distribution. At each supported action $a_i$ use the score
+\[
+ D_i(s,a_i)=r^i_{\rm stage}(s,a_i,x_{s,-i})-\bar r_i(x)
+       +\sum_{u\in L}q(u\mid s,a_i,x_{s,-i})d_i(u)-d_i(s).
+\]
+It has mean zero under $x_{si}$. Prescribe $x$ until an unsupported action is played or a cumulative score exceeds $B+\eta t$ at stage $t$. On survival, punish the first player playing an unsupported action, or if none the first player crossing the score threshold, using a fixed tie rule. Use Lemma~\ref{lm:minmax} with tolerance $\eta$. Define all other prescriptions arbitrarily where choices are immaterial.
+
+For each compliant player the scores before stopping, extended by zeros afterwards, are martingale differences even if another player deviates, since they depend only on the state and that player's action. A bound $D$ on their absolute values gives probability at most $T D^2/u^2$ of ever crossing $u>0$ by time $T$, by stopping the sum and taking second moments. Thus the crossing probability at any time is at most
+\[
+         \sum_{l=0}^{\infty}\frac{2^{l+1}D^2}{(B+\eta 2^l)^2}.
+\]
+This tends to zero as $B$ increases by dominated convergence. Make the union bound over all compliant players at most $\eta$. Without alarms, honest expected averages tend to $\bar r(x)$ by the displayed bias equations. Coupling with untested play shows that testing changes the honest averages by at most $\eta$.
+
+Against a deviator, sum the expected reward minus $\bar r_i(x)$ over supported stages through the horizon or the stopping stage, excluding an unsupported own move. Its expectation is the expectation of the sum of the player's scores up to an error at most $2\norm{d_i}$, by conditioning on the chosen action before the rival draw and telescoping the state terms. The sum is at most $B+\eta k+D$ pathwise. An unsupported move costs at most one stage, and conditional on absorption on that move the mean permanent reward is at most $\rho_i(x)$. If play survives and the deviator is punished, the expected remaining total for any remaining length $l$ is at most $l(M_i+\eta)+O_\eta(1)$, including short horizons. An incorrect assignment costs at most $k$ on an event of probability at most $\eta$. Combining these bounds and $M_i\le\bar r_i(x)+\eta/8$ gives the desired upper bound $\bar r_i(x)+4\eta+O_\eta(1/k)$. Hence for fixed $\eta$ this case is settled.
+
+From now on we may assume that every fixed point $x$ in Lemma~\ref{lm:select} has some $i$ with $\rho_i(x)>\mu_i$.
+
+\section{A topological lemma about decreasing payoffs}\label{sec:descent}
+
+We give the topological argument separately. Its use in the game will be by contradiction. A bound on the total probability of absorption that can be prescribed along approximate sequences will give a $C^3$ function $W$ on continuation payoffs. The argument shows that $W$ would prevent movement between certain parts of its sublevel sets.
+
+We use the following facts about the finite-dimensional fixed point index. Given a continuous self-map of a compact convex subset $K$ of Euclidean space, count the fixed points in a relatively open and closed part of its fixed point set by their \emph{total index}. Such a part is compact and isolated from the rest. We use only these rules.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The empty part has index zero. Indices of disjoint isolated parts add.
+\item Along a continuous path of maps the index of a part is constant if that part is relatively open and closed in the full set of parameter--fixed point pairs.
+\item A constant map to a point has index one at that point.
+\end{enumerate}
+These are the excision, homotopy and normalization properties of Brouwer degree applied to $u-T(\Pi_Ku)$, where $\Pi_K$ denotes nearest-point projection and $T$ the self-map. Projection exists, is unique by strict convexity of squared distance, and is continuous by compactness. For clarity, Appendix~\ref{app:index} gives an integral proof of the rules.
+
+Let $C$ be a closed box of positive side lengths in $\R^n$. Suppose we are given a $C^3$ function $W$ on a neighborhood of $C$ and a level $A$ with $W>A$ on $\partial C$. Assume the critical points of $W$ at levels at most $A$ are finite and have distinct values. A critical point means a zero of the gradient. Use a finite list of open sets $D_B\subset\R^n$, indexed by $B$ in a finite set $\mathcal B$. Put
+\[
+ \mathcal S(y)=\{B:y\in D_B\},\qquad k(y)=|\mathcal S(y)|.
+\]
+Assume that for $y\in\partial D_B\cap\operatorname{int}C$ with $W(y)<A$, there is a vector $d$ such that
+\begin{equation}\label{eq:tangent}
+ \nabla W(y)\cdot d<0,\qquad y+t d\notin D_B\quad
+ \text{for all sufficiently small }t>0 .
+\end{equation}
+Let $T_y:K\to K$ be continuous jointly in $y\in\operatorname{int}C$ and its argument $x$, with $K$ nonempty compact convex. Suppose also that $p(x)\in[0,1]$ and $V(y,x)\in C$ are continuous. We impose the following conditions on fixed points $x=T_y(x)$ at $W(y)<A$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $p(x)>0$, then $W(V(y,x))<W(y)$. If $p(x)=0$, then $V(y,x)=y$.
+\item At a critical point $s$ of $W$ the fixed points with $p=0$ form an isolated part of total index $k(s)$. More precisely, for all $y$ near $s$ these fixed points are exactly the fixed points in a fixed relatively open neighborhood in $K$, with none on its relative boundary, and have that same index.
+\end{enumerate}
+
+\begin{lemma}[Sublevel components]\label{lm:descent}
+Under these assumptions, if $a<A$ and $U$ is a connected component of $\{y\in C:W(y)<a\}$, its minimum point $u$ exists and is unique. For every $B\in\mathcal S(u)$,
+\[
+             \overline U\subset D_B .
+\]
+\end{lemma}
+\begin{proof}
+Write $O_a=\{W<a\}$ and $K_a=\{W\le a\}$ in $C$. Each component of $O_a$ is open and path connected since $O_a$ is open in $\R^n$. It contains a minimum point by compactness of its closure and the fact that its boundary has value $a$. Such a point is critical, so it is unique by distinctness of critical values, and there are only finitely many components.
+
+First, if $U\subset D_B$, then $\overline U\subset D_B$. Otherwise there is a point $s\in\overline U\cap\partial D_B$ with $W(s)=a$. By \eqref{eq:tangent} this is a regular point, meaning that $\nabla W(s)\ne0$. In local coordinates having $W-a$ as the first coordinate, a sufficiently small coordinate box has a connected intersection with $O_a$. Its intersection therefore lies in $U$. Yet \eqref{eq:tangent} gives points of that intersection outside $D_B$, a contradiction.
+
+We prove the assertion while increasing $a$. Here is the argument at a level $a<A$ where the conclusion already holds for the open sublevel $O_a$. The closed sublevel $K_a$ consists of the finitely many component closures and possibly an isolated local minimum at level $a$. Indeed any point at level $a$ not approached from below is a local minimum and isolated in $K_a$, since nearby points of equal value would themselves be local minima. Two distinct closures can meet only at a critical point by the local coordinate argument. There is at most one such point at this level.
+
+Suppose several component closures meet at $s$. Write $U_0$ for the component among them with the lowest minimum and $U_1$ for any other one. Let $u_0,u_1$ be their minimum points. The conclusion for $O_a$ gives
+\begin{equation}\label{eq:include}
+ \mathcal S(u_0)\cup\mathcal S(u_1)\ \subseteq\ \mathcal S(s).
+\end{equation}
+We prove $k(u_1)=k(s)$.
+
+For $y$ in either $U_0$ or $U_1$, count by index the fixed points at $y$ whose output $V(y,x)$ belongs to $U_1$. This count is constant in each of the two components. Indeed, along a path in that component all fixed point outputs are in $O_a$ by (i). Membership in $U_1$ separates a relatively open and closed part of the fixed point set along the path. At $u_0$ the count is zero since $W(u_0)<W(u_1)$. At $u_1$ it is $k(u_1)$ since no strictly lower output can belong to $U_1$ and (ii) applies.
+
+Near $s$ separate the part with $p=0$ using (ii). The remaining fixed points at $s$ all have outputs in $O_a$ by strict decrease. They form a compact set, so the remaining fixed points for $y$ in a small ball around $s$ also have outputs in $O_a$. To verify this, a contrary sequence would have a limit fixed point outside the separating neighborhood, with output outside $O_a$. Thus the count from this remaining part into $U_1$ is constant throughout that ball. The part with $p=0$ contributes zero on $U_0$ and $k(s)$ on $U_1$, since it has output $y$. Comparing the two counts proves $k(u_1)=k(s)$. By \eqref{eq:include}, $\mathcal S(u_1)=\mathcal S(s)$ and hence $\mathcal S(u_0)\subseteq\mathcal S(u_1)$. This applies to each higher minimum at the meeting point. All joining closures therefore lie in all the open sets indexed by $\mathcal S(u_0)$.
+
+It follows that each component of $K_a$ lies in the open sets indexed by its minimum, including the case of a new isolated minimum. The components of $K_a$ are finitely many disjoint compact sets, so take disjoint open neighborhoods with disjoint closures still lying in the required open sets. For all sufficiently small $\epsilon>0$, $K_{a+\epsilon}$ is in their union by compactness. Take $\epsilon$ small enough that there are no critical values in $(a,a+\epsilon]$. Every component of $O_{a+\epsilon}$ then has a minimum in $K_a$. If it intersects a component of $K_a$ it contains it since that component is connected. It therefore has the corresponding minimum and satisfies the assertion.
+
+For precision, the induction just given cannot stop at a limit of levels. If all levels below $a$ satisfy the assertion, fix a component of $O_a$ with minimum $u$. A path from $u$ to any point in the component is compact and has maximum strictly below $a$. Thus both points lie in the same component at some lower level and $u$ is still its minimum. The assertion at those lower levels gives containment for the entire component at $a$, and the first paragraph on closures gives it also for the closure. Starting below $\min W$ and considering the infimum of any failing levels now proves the lemma.
+\end{proof}
+
+\section{Finite trees of promises}\label{sec:trees}
+
+For our chosen $\eta$ put
+\[
+ H=\log(1/\eta),\qquad
+ \tau=\frac{\eta}{8(H+1)},\qquad
+ C=\prod_i[b_i,1],\qquad C_0=\prod_i[c_i,1-r].
+\]
+All promises are points of $C$. A move is specified in the direction of backward induction, with input $y$ at its continuation and output $v$ at its start. The number $h\in(0,1]$ is its proposed absorption probability. Its output is $v=(1-h)y+hR$ for a vector $R\in[2r,1-2r]^N$. We call the following two kinds of moves \emph{exact}.
+\begin{enumerate}
+\item Use an excursion at a fixed point of $T_y$ with $P(x)>0$, taking $h=P(x)$ and $R=F(x)/P(x)$.
+\item At $x\in X$ where $y$ is feasible, take as $R$ the mean of any distribution over joint exits and binding exits for $y$ at $x$, provided
+\begin{equation}\label{eq:low}
+                  R_j\ge y_j\quad\text{whenever }y_j\le\mu_j.
+\end{equation}
+Use any $0<h\le\tau$. A single exit is allowed when it meets this condition.
+\end{enumerate}
+An \emph{allowed} move at $z\in C$ may use $h,R$ from an exact move at any $y$ with $\norm{z-y}\le\tau$. Its output is then $(1-h)z+hR$.
+
+Every allowed output belongs to $C$. Indeed, if $y_i\le\mu_i$, both types of exact move give $R_i\ge y_i$, for excursions by Lemma~\ref{lm:low}. Otherwise an exact excursion gives $v_i\ge\mu_i$ and a second-type move gives $v_i\ge\mu_i-\tau$. Changing the input can cost at most another $\tau$, and $\mu_i-2\tau>b_i$. Also in an exact move a coordinate below $c_i$ cannot decrease and one above $c_i$ cannot fall below it. At the upper end the analogous statements hold for $1-r$ since $R_i\le1-2r$.
+
+\paragraph{The four kinds of node.}
+Use finite rooted trees in which the promise at a parent is the output from its children, so play goes from the root toward the leaves. The following rules define their costs.
+\begin{enumerate}
+\item A leaf at any promise has cost one.
+\item A parent of promise $v$ can have one child of any promise $z$, with the child's cost plus $\norm{v-z}$. We call this difference in promises a gap.
+\item A parent whose promise is the output of an allowed move can have a child whose promise is its input. Multiply the child's cost by $1-h$.
+\item For any $x\in X_B$ in a rectangular selection with a lottery, a parent can have finitely many children with promises $z_l\ge\rho(x)-\eta\one$. For any probability weights $\alpha_l$ put the parent promise equal to $\sum_l\alpha_l z_l$ and its cost equal to the same weighted average of the child costs.
+\end{enumerate}
+Equivalently, in the ideal probability calculation a gap traverses to the child with certainty, a move with probability $1-h$, and a lottery chooses a child according to its weights. A move absorbs with the remaining probability. By induction the cost is the probability of reaching a leaf plus the expected sum of traversed gap sizes. The credit at a leaf will be replaced with a punishment. Section~\ref{sec:implementation} proves all the incentive estimates for these rules.
+
+Let $U(y)$ be the infimum of costs of finite trees with root promise $y$. It takes values in $[0,1]$ and is 1-Lipschitz in the sup norm by the gap rule in both directions. It is convex on
+\begin{equation}\label{eq:convex}
+             C\cap\{y:y\ge\rho(x)-\eta\one\}
+\end{equation}
+for each $x$ as in the lottery rule. Indeed combine trees with costs arbitrarily close to the infima. For any allowed move from $z$ to $w$ we have
+\begin{equation}\label{eq:bell}
+                        U(w)\le (1-h)U(z).
+\end{equation}
+
+\begin{theorem}\label{th:tree}
+Under the assumptions of Theorem~\ref{th:main}, unless the safe construction in Section~\ref{sec:safe} already applies, $\min_C U=0$.
+\end{theorem}
+
+\subsection{Smoothing while retaining strict decrease}\label{sec:smooth}
+
+Suppose to the contrary that $\min_C U=\delta>0$. Use the separable convex penalty
+\[
+                 \Psi(y)=K_1\sum_i
+         \big((c_i-y_i)_+^4+(y_i-1+r)_+^4\big)
+\]
+where $a_+=\max\{a,0\}$ and $K_1$ is large enough that $\Psi>20$ on $\partial C$. This $C^3$ function vanishes on $C_0$. It never increases in any exact move by the coordinate bounds above.
+
+Extend $U$ by projecting each coordinate to its interval in $C$. Smooth it by averaging $U(y+d)$ against a nonnegative smooth probability density supported on $\norm d\le l$, and call the result $\widetilde U$. Take $l<\min(\tau,\delta/8)$ small enough that the closed box $C'$ obtained by moving the sides of $C$ inward by $l$ contains $\{y\in C:\Psi(y)\le 11\}$ in its interior. For every $x$ in the lottery rule, $\widetilde U$ is convex on $C'\cap\{y:y\ge\rho(x)\}$. Indeed translations by every shift in the average stay inside \eqref{eq:convex} for points of this convex set.
+
+Set
+\[
+                            W=\widetilde U+\Psi+f ,
+\]
+where $f$ is a strictly convex quadratic plus an affine function, with magnitude and sup-norm Lipschitz constant on $C$ each below $\delta/8$. Choose the affine part generically so that all critical points on $C$ are finite in number with distinct values, as justified in Appendix~\ref{app:perturb}. Thus $W$ is strictly convex on each of the sets just specified, $W<2$ on $C_0$, and $W>10$ on $\partial C$.
+
+For any exact move at $W(y)\le9$, we have $\Psi(v)\le\Psi(y)<11$. For each shift in the smoothing average, \eqref{eq:bell} gives
+\[
+ U(v+(1-h)d)\le(1-h)U(y+d).
+\]
+Replacing the argument on the left by $v+d$ costs at most $hl$ by the Lipschitz bound. Integrating and using $\norm{v-y}\le h$ proves
+\begin{equation}\label{eq:strict}
+                          W(v)\le W(y)-\delta h/2 .
+\end{equation}
+In particular the loss in the strict inequality from smoothing is proportional to $h$. For any second-type direction $R-y$ satisfying the exact move requirements, take $h\downarrow0$ to obtain
+\begin{equation}\label{eq:direction}
+                         \nabla W(y)\cdot(R-y)\le-\delta/2 .
+\end{equation}
+
+\section{Which fixed points can remain at critical levels?}\label{sec:application}
+
+We apply Lemma~\ref{lm:descent} to $W$ with $A=8$. For the list $\mathcal B$ use only the rectangular selections \emph{without} a lottery. For each such $B$ let $\bar x^B$ be the constant value in Lemma~\ref{lm:select} and put
+\[
+       D_B=\{y\in\R^N:y_i>\rho_i(\bar x^B)\text{ for every }i\}.
+\]
+We will see that these sets account for all fixed points with zero absorption probability at critical levels. For a general stationary safe profile $x$ use the notation $D(x)=\{y:y_i>\rho_i(x)\text{ for every }i\}$.
+
+\subsection{Excluding some safe profiles at critical points}
+
+\paragraph{Nonrectangular selections.}
+Here we use condition~\ref{case:pos} of Theorem~\ref{th:main} when there is any nonrectangular selection. Write $c$ for the transformed common live reward. For any $x\in X$, $M_i\le\max\{c,\rho_i(x)\}$. Indeed against $x_{-i}$ any response has this upper bound on discounted payoff. To verify it, at each stage the expected permanent reward times the indicator of absorption there is at most $\rho_i(x)$ times the probability of that event. Multiply by the remaining discounted weight after the move and sum, counting $c$ on all live stages. The comparison with $u_\lambda$ in Section~\ref{sec:punishment} gives the bound on $M_i$. Thus at a feasible $y$, if $y_i\le\mu_i$, we must have $c\ge M_i>y_i$, so every exit pays that player at least $y_i$. By \eqref{eq:direction} a critical point $y$ below $9$ cannot be feasible anywhere in a nonrectangular selection. Otherwise there is a feasible binding or joint exit there by the argument of Lemma~\ref{lm:component}, and this exit satisfies \eqref{eq:low}.
+
+More generally this is the only place the sign assumption is used. The proof also works with arbitrary rewards if, at every $x$ in a nonrectangular selection, the following holds. When joint exits exist, a convex combination of their rewards pays at least $M_j$ to every $j\in D_x$. In their absence, for each player $i$ with exits, a convex combination of the rewards of that player's best exits pays at least $M_j$ to every $j\in D_x\setminus\{i\}$. At a feasible point with a joint or binding exit take the specified combination, using a binding player in the second case. This satisfies \eqref{eq:low} since the binding player's own payoff is unchanged.
+
+\paragraph{Rectangular selections.}
+Suppose $x=f^B(x)$ in a rectangular selection. If $y\in C$ is feasible at $x$ and $y_i=\rho_i(x)$, a best exit by $i$ exists since $y_i>0$. It satisfies \eqref{eq:low}. Indeed for $j\ne i$ with $y_j\le\mu_j$ we have $\rho_j(x)\le\mu_j$, so Lemma~\ref{lm:select} gives a reward at least $M_j-\eta/8>y_j$, and the exiting player's payoff is exactly $y_i$. Therefore at any such $y$ with $W(y)\le9$ we have a strictly decreasing direction leaving the equality coordinate fixed. In particular \eqref{eq:tangent} holds for all $B\in\mathcal B$. At a critical point with $W\le9$, feasibility at $x$ implies strict feasibility.
+
+If $B$ has a lottery, we show that even strict feasibility at such a critical point $s$ is impossible. Suppose $s\in D(x)$. The function $W$ is strictly convex on $C'\cap\overline{D(x)}$ by Section~\ref{sec:smooth}, so $s$ minimizes $W$ there. There is a point of $\partial D(x)$ in $C_0$. In fact some $\rho_i(x)>\mu_i>c_i$ by Section~\ref{sec:safe}, and the segment from $(1-r)\one$ to $(c_i)_i$ reaches the boundary. Minimize $W$ on $C'\cap\partial D(x)$, obtaining $z$ with $W(z)<2$ and hence in the interior of $C'$. If only one coordinate is binding, the strictly decreasing direction just established stays on that face for small positive steps, a contradiction. If at least two coordinates bind, the partial derivatives at $z$ in the nonbinding coordinates vanish and those in the binding coordinates are nonnegative. Indeed both signs of a small change in a nonbinding coordinate preserve the boundary, and increasing any one binding coordinate leaves another binding. Hence $\nabla W(z)\cdot(s-z)\ge0$. Convexity along the segment implies $W(s)\ge W(z)$, contradicting strict minimality. This excludes every such fixed point of $f^B$ in selections with a lottery.
+
+\subsection{The maps used for the count}
+
+Use $K=\calX$, $p=P$ and for $V(y,x)$ take the coordinatewise projection of $F(x)+(1-P(x))y$ onto $C$. This projection makes the formula defined into $C$ even away from fixed points. It is the identity on the outputs of exact moves. We use small perturbations of $T_y$ in the topological argument only. The trees use the unperturbed excursion game.
+
+In disjoint neighborhoods of the compact sets $X_B$ for rectangular selections, write $\hat x$ for $x$ with each coordinate restricted to its inside actions and normalized to sum to one. This is defined continuously near $X_B$. Let $\chi_B$ be a continuous function equal to one near $X_B$ and zero outside a smaller neighborhood whose closure is still in the stated neighborhood. One can use a piecewise linear function of distance to $X_B$. Add to the comparison for each inside action $a_i\in B_{si}$ the term
+\begin{equation}\label{eq:bonus}
+       t\chi_B(x)\left(f^B_{si}(\hat x_{-i})(a_i)-x_{si}(a_i)\right)
+\end{equation}
+for $0<t<1$, leaving all other comparisons unchanged. Let $T^t_y$ be the resulting simplex projection map. It is continuous and converges uniformly to $T_y$ as $t\downarrow0$.
+
+\begin{lemma}\label{lm:perturb}
+For all sufficiently small $t>0$, if $W(y)\le8$ and $x=T^t_y(x)$ with $P(x)>0$, then $W(V(y,x))<W(y)$.
+\end{lemma}
+\begin{proof}
+Consider a contrary sequence with $t\downarrow0$ and $(x^t,y^t)\to(x,y)$ after passing to a subsequence. Then $x=T_y(x)$. If $P(x)>0$, the limiting output is an exact excursion move, so \eqref{eq:strict} gives a contradiction by continuity. If $x$ is in a nonrectangular selection then the maps along the sequence are unmodified near $x$, so \eqref{eq:strict} applies there as well.
+
+It remains that $x\in X_B$ in a rectangular selection, $P_t=P(x^t)>0$ and $P_t\to0$. We have $y\ge\rho(x)$ by the limiting comparisons. Put $e_t=\sum_{s,i}x^t_{si}(A_i\setminus B_{si})$. Then
+\begin{equation}\label{eq:order}
+                       c_1 e_t\le P_t\le c_2 e_t
+\end{equation}
+for some constants $c_1,c_2>0$ and all large indices. For the lower bound use profiles with exactly one outside action at a state. Their probability is at least half the sum of outside probabilities there for small $t$, and each has absorption rate uniformly bounded below. Use the visit formula of Section~\ref{sec:round} and positivity of all limiting visit counts. The upper bound follows by the union bound and bounded visit counts. By independence the contribution from two or more outside actions on the same move is $O(e_t^2)$.
+
+Therefore any subsequential limit $R$ of $F(x^t)/P_t$ is a convex combination of unilateral exit rewards at $x$. Indeed group expected absorption masses by state, sole outside player and outside action, divide by $P_t$, and take convergent subsequences of the resulting weights. The rival mixtures conditional on inside play converge to those at $x$. Each listed exit with positive limiting weight was played with positive probability along the subsequence. Its comparison equals that of a supported inside action, so after passing to the limit its positive absorption rate implies $R_e^i(x)=y_i$ for the exiting player. Hence it is binding.
+
+To verify \eqref{eq:low}, take $j$ with $y_j\le\mu_j$. Let $w^t_j=f_j^B(\hat x^t_{-j})$, an inside policy. At each state the comparison vector \emph{before} the bonus satisfies
+\[
+                 (x^t_{sj}-w^t_{sj})\cdot H_{sj}(\cdot\thinspace;x^t,y^t)\ge0 .
+\]
+Indeed against the modified vector this scalar product is nonnegative by maximization, and removing the bonus adds $t\sum_{a_j\in B_{sj}}(x^t_{sj}(a_j)-w^t_{sj}(a_j))^2$ for large indices. Iterating the unmodified inequalities to the end of the excursion shows that $x^t$ gives $j$ at least as much credited reward as switching to $w^t_j$ on the excursion. That alternative gives at least $y_j^t$ for large indices. To see this, if all rivals stay inside it gives exactly the return credit. Otherwise its excursion absorption probability is positive by the argument for \eqref{eq:order}, applied with just the outside probabilities of the rivals. Every limit of its conditional reward is then a convex combination of rewards of rival exits evaluated at $(f^B_j(x_{-j}),x_{-j})$. Since $\rho_j(x)\le y_j\le\mu_j$, Lemma~\ref{lm:select} bounds each such reward below by $M_j-\eta/8>y_j$. This proves the assertion, and consequently
+\[
+                       F_j(x^t)+(1-P_t)y_j^t\ge y_j^t .
+\]
+It follows that $R_j\ge y_j$. Thus \eqref{eq:direction} applies to $R-y$.
+
+Because $W(y)\le8$, $y$ is interior to $C$, and projection in $V$ does nothing for large indices. Along the convergent subsequence differentiability gives
+\[
+ \frac{W(V(y^t,x^t))-W(y^t)}{P_t}
+      \ \longrightarrow\ \nabla W(y)\cdot(R-y)\le-\delta/2 .
+\]
+This contradicts the choice of the sequence.
+\end{proof}
+
+\subsection{Zero-mass fixed points and the contradiction}
+
+Fix a sufficiently small $t$ from Lemma~\ref{lm:perturb}. At $x\in X_B$ in a rectangular selection, inside comparisons before the bonus always tie. To be a fixed point of $T^t_y$, each inside mixture $x_{si}$ must therefore be supported on maximizers of $f_{si}^B(x_{-i})-x_{si}$ among inside actions. Taking the scalar product with $x_{si}-f_{si}^B(x_{-i})$ forces the negative squared distance to be nonnegative. Hence $x=f^B(x)$. At this profile the bonus is zero, so feasibility is the only other requirement. In a nonrectangular selection the original feasibility criterion still holds.
+
+At a critical point $s$ with $W(s)<8$, the preceding exclusions show that the fixed points of zero mass are precisely $\bar x^B$ for $B\in\mathcal S(s)$. Every one of them has index one, also at all nearby payoff parameters. Indeed, near $\bar x^B$ and $s$, all outside actions are projected to zero by strictness and the simplex projection formula. Take disjoint small neighborhoods with closures in this region where $\chi_B=1$. Deform the map by straight lines to the constant $\bar x^B$. A fixed point of this homotopy in that closure must lie in $X_B$ by convexity. There the projected mixtures equal $(1-t)x+t\bar x^B$ since the unmodified inside comparisons tie and the bonus has sum zero on each factor. Thus the sole fixed point in the closure throughout the homotopy is $\bar x^B$, with none on the boundary. The index rules in Section~\ref{sec:descent} give one. No other zero-mass fixed points arise nearby by compactness and continuity. This verifies both fixed point conditions of Lemma~\ref{lm:descent}.
+
+Take a global minimum $u$ of $W$ on $C$. It has $W(u)<2$ and is interior because $C_0$ is nonempty and the boundary penalty exceeds $20$. Brouwer's theorem gives a fixed point of $T^t_u$. By strict decrease it must have zero mass. Thus some $B\in\mathcal S(u)$ exists. The segment from $u$ to its coordinatewise projection onto $C_0$ remains in $D_B$, since $\rho_i(\bar x^B)\le1-2r$. On this segment $\Psi$ never increases and at the start $\Psi(u)<3$, so $W<5$. From that projection proceed along a segment in $C_0$ toward $(c_i)_i$ until reaching the boundary of $D_B$. This is possible because some threshold at $\bar x^B$ exceeds $\mu_i>c_i$. This path lies in $\{W<6\}$ and meets the complement of $D_B$, contradicting Lemma~\ref{lm:descent}. We have proved Theorem~\ref{th:tree}.\hfill$\square$
+
+\section{Implementing the trees with behavior strategies}\label{sec:implementation}
+
+The calculation on a tree ignores the live rewards. At any termination of a finite prescription, use the permanent reward for a terminal state and the credit $(m_i(s))_i$ for a live state $s$. A termination at a live state is called an interruption. At the end of this section we replace these credits by actual play, uniformly against all unilateral deviations.
+
+\subsection{Individual exits}
+
+A block starts at $o$. It may absorb, interrupt, or call its child at $o$. A call means continuing play at a public history with fresh randomizations. A block finishes in finitely many stages almost surely under all unilateral deviations, with a uniform tail for each fixed construction. Waiting times may be unbounded.
+
+For a block with input $y$ on a call and proposed output $v$, write $P$ here for the probability of a call, $U$ for the expected credited reward with $y$ substituted on a call, and $P',U'_i$ for the corresponding quantities under a unilateral deviation by $i$. For a proposed mass $h>0$ and an allowance $a\ge0$, the estimates we use at precision $\xi>0$ are
+\begin{align}
+ |P-(1-h)|&\le\xi,\qquad \norm{U-v}\le\xi,\qquad
+             \PP(\text{honest interruption})\le\xi,\label{eq:honest}\\
+ U'_i&\le v_i+\xi+a(1-P').\label{eq:deviation}
+\end{align}
+The factor $1-P'$ lets us charge the allowance only once.
+
+Put $L_i(x)=\max\{\rho_i(x),M_i\}$. A unilateral action against safe rivals, using the interruption credit on survival, gives at most
+\[
+     g_s^i(a_i,x_{s,-i})+(1-p_s(a_i,x_{s,-i}))M_i\le L_i(x).
+\]
+To wait for a specified live state at $x\in X$, play $x$ until reaching it. An action outside the prescribed support interrupts play on survival of that move. Against a deviator such an action, including the possibility of absorption on that move, therefore has expected reward at most $L_i(x)$. When the promised value during a wait is at least $L_i(x)-a$, any excess costs at most $a$ times the probability of that event, which precludes a call. A wait with only supported actions cannot absorb. The hitting property in Section~\ref{sec:exits} bounds the time uniformly under deviations. Use this convention to go to an experiment, repeat it, and return to $o$.
+
+\begin{lemma}[One exit]\label{lm:exit}
+Take an exit $e=(s,J,a_J)$ at $x$. Write $R=R_e(x)$ and $v=(1-h)y+hR$. Suppose $v,y\ge L(x)-a\mathbf 1$. If $J=\{j\}$ require $y_j=R_j$. Then \eqref{eq:honest}--\eqref{eq:deviation} hold with allowance $a$ at any precision $\xi>0$.
+\end{lemma}
+\begin{proof}
+Let $m=|J|$, $p_*=p_s(a_J,x_{s,-J})$, and $0<\beta<1$. Run $T$ trials at $s$, with the waiting convention between them. On a trial each member of $J$ independently substitutes $a_j$ with probability $\beta$ for the prescribed draw from $x_{sj}$. Others play $x_s$. Denote this product by $z$. By minimality, the absorption probability is $\ell=p_*\beta^m$ with reward $R$ conditional on absorption. Choose $T$ so $h_T=1-(1-\ell)^T$ tends to $h$ and $T\beta^m$ stays bounded when $h<1$, for example by rounding $\log(1-h)/\log(1-\ell)$ up. For $h=1$ it suffices to first replace $h$ by a number strictly below and arbitrarily close to one. This changes the start value and the call probability by arbitrarily little and preserves the lower bounds by convexity.
+
+For $1\le t\le T+1$, define the values before trial $t$ without tests by
+\[
+ w_t=(1-\ell)^{T-t+1}y+\big(1-(1-\ell)^{T-t+1}\big)R.
+\]
+All are at least $L(x)-(a+|h_T-h|)\mathbf 1$. After trial $T$ return to $o$ to call the next block. For each $i$ and $b_i\in\supp z_i$ keep the score
+\[
+ D_{it}(b_i)=g_s^i(b_i,z_{-i})+(1-p_s(b_i,z_{-i}))w_{t+1}^i-w_t^i.
+\]
+It has mean zero under $z_i$. If $i\notin J$ and uses a supported action, absorption requires all $m$ substitutions. For $i\in J$ using an original supported action absorption is impossible, and when using $a_i$ it requires the other $m-1$ substitutions. These statements follow from minimality by conditioning a supported coordinate in a zero-probability event. Consequently
+\[
+ |D_{it}|\le 2\beta^m\ \text{on original actions},\qquad
+ |D_{it}(a_i)|\le 2\beta^{m-1}\quad(i\in J).
+\]
+For $m=1$ the sole substituting player's scores are identically zero because $y_i=R_i$.
+
+Interrupt on survival of any trial with an unsupported action or with some cumulative score strictly above a chosen $b>0$. Under honest play one can pre-sample the $T$ independent trial profiles even if trials are never reached. The sum of expected squared scores for each player is at most
+\[
+ 4T\beta^{2m}+4T\beta^{2m-1}\mathbf 1_{\{m\ge2\}}=o(1).
+\]
+The chance of crossing $b$ is bounded by this quantity divided by $b^2$. Indeed, stop the centered sum on its first crossing or at $T$, expand the square using the conditional zero means, and bound its second moment by the displayed sum. A union bound gives a vanishing chance of any honest alarm. Without alarms the estimates for honest play hold with $h_T$ in place of $h$, so \eqref{eq:honest} follows.
+
+For any deviation, use $w_t$ as the value during the wait before trial $t$. On a supported trial the conditional expected change, crediting $w_{t+1}$ on survival before applying tests, equals the deviator's score given the action chosen. The sum of these realized scores through the last supported trial is bounded above pathwise by $b+\max_{i,t,b_i}|D_{it}(b_i)|$, which is $b+o(1)$. Indeed after a crossing play cannot reach a further trial. Interrupting on an alarm after a supported trial replaces $w_{t+1}^i$ by at most $L_i(x)$ and costs at most $a+|h_T-h|$ on this event. On an unsupported trial action the expected reward including the interruption credit on survival is at most $L_i(x)+m\beta$, by coupling the rivals to $x_{s,-i}$ and counting any substitution as an error of at most one. No score is used on that last trial. A waiting interruption has the bound given above. These alternatives are disjoint and all preclude a call.
+
+Taking expectations and summing changes of value therefore bounds $U'_i$ by
+\[
+ w_1^i+b+o(1)+(a+|h_T-h|+m\beta)(1-P').
+\]
+This summation uses only the finitely many trials and waits, treating a wait as one transition with the stated conditional bound. Choose $b$ small, then $\beta$ sufficiently small. This proves \eqref{eq:deviation} and the claim.
+\end{proof}
+
+
+\subsection{Lotteries and mixtures}
+
+\begin{lemma}[Making a public choice]\label{lm:coin}
+Let $x\in X_B$ for a rectangular selection with a lottery. Suppose a finite list of labels $l$ has weights $\pi_l$ summing to one and values $u_l\in[0,1]^N$ with $u_l\ge L(x)-a\mathbf 1$. For any $\de>0$ players can run a lottery from $o$ returning to $o$ with a label, or ending by absorption or interruption. Under honest play its label probabilities are each at most $\pi_l$ and the missing mass is at most $\de$. Crediting $u_l$ on delivery of label $l$, any deviation has expected reward at most
+\[
+ \sum_l\pi_l u_l^i+(a+\de)\PP'(\text{no label}).
+\]
+\end{lemma}
+\begin{proof}
+Choose $x^*\in X_B$ with full support on each factor and $\norm{L(x^*)-L(x)}<\de$. This is possible by continuity. Use $x^*$ for waiting, lottery moves and interruptions. Choose a state $s$ where the lottery condition holds. We give a real increment $Z$ at a visit to $s$ with conditional mean zero even if one player chooses any supported action. Its honest law is finite and has both signs.
+\begin{itemize}
+\item If two players have at least two actions each, use the product of centered indicators of a specified action for each of the two players. Independence and the other player's zero mean give the claim.
+\item For a safe profile with two possible successors, take zero unless the specified profile is played. On that profile use the indicator of one possible successor minus its conditional probability. The mean given the action profile is zero.
+\end{itemize}
+For the finite list of labels maintain a vector of probabilities, initially $\pi$. If two or more coordinates are positive choose two by a fixed rule. Add $\lambda Z$ to the first and subtract it from the second, using the largest $\lambda>0$ keeping both nonnegative for every possible $Z$. For at least one of the two extreme increments a coordinate vanishes. Under honest play each update therefore has a fixed positive lower bound on the probability of reducing the support. The process reaches a vertex almost surely (the waiting time for each reduction has a geometric tail). Stop after a sufficiently large deterministic number of updates with failure probability at most $\de$. Deliver the label of the vertex on success and interrupt otherwise.
+
+Use the waiting convention between updates and on the way back. An action outside the supports during an update also interrupts the lottery with the stated credit on survival. Under compliance each coordinate is a bounded martingale, so the probability of delivering any label is at most its initial weight. Under a deviation, the current weighted value of the labels still has zero expected change for every supported choice. At every intermediate history this value for $i$ is at least $L_i(x^*)-a-\de$ since \emph{every} label has that lower bound. Interruptions or timeouts cost at most $a+\de$ times their probability. Summing the conditional estimates proves the lemma, including deviations that wait for information before attempting an exit.
+\end{proof}
+
+For each lottery node in Section~\ref{sec:trees}, the hypotheses of Lemma~\ref{lm:coin} hold with $a=\eta$. Indeed the node condition gives $z_l\ge\rho(x)-\eta\one$. If $\rho_i(x)<M_i$, Lemma~\ref{lm:low} gives $m_i(o)=M_i$ and membership in $C$ gives $z_l^i\ge M_i-\eta$ as well.
+
+\begin{lemma}\label{lm:allowed}
+For any allowed move from $z$ to $v$ of mass $h$, the following bounds can be attained for every $\xi>0$,
+\[
+ \begin{split}
+ |P-(1-h)|\le\xi,\qquad \norm{U-v}\le\xi,\qquad
+       \PP(\text{honest interruption})&\le\xi,\\
+ U'_i&\le v_i+\xi+4\tau h+4\eta(1-P').
+ \end{split}
+\]
+\end{lemma}
+\begin{proof}
+Let $y$ witness that the move is allowed. For an excursion we have the exact bounds at $y$ with zero allowance. Substituting $z$ for $y$ on a call changes honest expectation by $(1-h)(z-y)$, exactly the change in the proposed output. For a deviation the difference between these changes is bounded above by $\tau|P'-(1-h)|\le\tau(1-P'+h)$.
+
+For a second-type move, order the finitely many exits of positive weights $\alpha_e$. In play order give each exit a block of mass
+\[
+                    h_e=\frac{h\alpha_e}{1-\sum_{f\text{ earlier}}h\alpha_f}.
+\]
+This yields total mass $h$ and unconditional weights $h\alpha_e$ when errors are zero, by multiplication of the successive survival probabilities. We have $\sum_e h_e\le h/(1-h)\le2h$. Compute intermediate credits by backward substitution with end credit $z$, so the start credit is $v$. Each intermediate credit is within $h$ of $z$, since the remaining conditional mass after cumulative mass $u$ is $(h-u)/(1-u)\le h$.
+
+For each exit first apply Lemma~\ref{lm:exit} with input $y$. The endpoints there dominate $L(x)-(\eta+\tau)\one$ since $y\ge\rho(x)$, $y\in C$, Lemma~\ref{lm:low} applies when $\rho_i(x)<M_i$, and $h_e\le h\le\tau$. Indifference for unilateral exits holds at $y$. Replacing the input by the required intermediate credit changes it by at most $\tau+h\le2\tau$. The extra error for a deviation on this block is at most $2\tau(h_e+1-P'_e)$, where $P'_e$ is its call probability, by the same calculation as for an excursion. For honest play the extra error is bounded by $2\tau$ times the absolute error in call probability. The finite list of block errors can be made arbitrarily small. Sum the deviation inequalities conditional on reaching each block. The terms $1-P'_e$, weighted by those reach probabilities, total $1-P'$ since the first block with no call terminates the list. This proves the estimates using $\eta+3\tau\le4\eta$ and $\sum_e h_e\le2h$. It also explains why a small move involving several indifferent players requires no lottery.
+\end{proof}
+
+\subsection{Replacing live-state credits}
+
+We will use the following finite form of deviator identification, following Alon et al.~\cite{AGHSS}. We include a proof to specify precisely what is uniform.
+
+\begin{lemma}\label{lm:identify}
+On a finite public game tree with prescribed independent play, let $E$ be an event of terminal histories of probability at most $\delta$. There is a deterministic assignment of a player to every history in $E$ such that, under any unilateral behavior deviation by $i$, the probability of $E$ with a player other than $i$ assigned is at most $2\binom{|N|}{2}\sqrt\delta$.
+\end{lemma}
+\begin{proof}
+Consider a finite zero-sum game. An adversary chooses a player and a pure deviation. The statistician assigns players to histories, losing one on a misassignment in $E$ and zero otherwise. Against a mixed adversary let $\pi_i$ be the probability of player $i$ and $P_i$ the law given $i$ (arbitrary when $\pi_i=0$). The conditional mixture of deviations can be implemented by behavior, using the conditional proportions of pure plans consistent with one's own past actions. Indeed all other factors in a history probability are common to the consistent plans. Write $P$ for the original law and $P_{ij}$ for the law using both such behavior deviations. For every history $w$ at a leaf, the path products give
+$P_i(w)P_j(w)=P(w)P_{ij}(w)$, including at zeros. The statistician can choose a largest $\pi_iP_i(w)$ at each leaf. The loss is bounded by the sum of all pairwise minima, hence by
+\[
+ \sum_{i<j}\sum_{w\in E}\sqrt{P(w)P_{ij}(w)}
+ \ \le\ \binom{|N|}{2}\sqrt{\delta}
+\]
+by Cauchy--Schwarz. Finite minimax gives one randomized assignment with that bound against every deviation. At each leaf choose a player of largest assignment probability. If this is wrong, the probability of error there under the randomized assignment is at least $1/2$. This proves the bound including mixtures of pure plans and thus all behavior deviations.
+\end{proof}
+
+We spell out a useful consequence. A finite prescription can pay the permanent reward on absorption and credit $(m_i(s))_i$ at every other leaf with live state $s$. Suppose its expected credited payoff is $w$ and no unilateral deviation gives more than $w_i+\xi$. Suppose also that the honest probability of no absorption is at most $\delta$. On such leaves assign a player as in Lemma~\ref{lm:identify} and use Lemma~\ref{lm:minmax} to cap that player at $m_i(s)+\xi$ thereafter in long averages. The assigned player's prescription can be arbitrary. With tree depth bounded by $T$, the honest physical average is within $\delta+T/k$ of $w$. For all sufficiently large $k$, arbitrary deviators get at most
+\begin{equation}\label{eq:finite}
+ w_i+2\xi+2\binom{|N|}{2}\sqrt\delta+T/k.
+\end{equation}
+Indeed the gain from the initial stages is bounded by $T/k$, the correctly assigned continuation is capped once $k-T$ is large enough, and a misassignment costs at most one. Every bound here is uniform over the deviator. Trees of almost surely finite duration with a uniform tail over deviations can first be truncated at a common deterministic depth, changing the credited estimates and the honest failure probability by at most the tail bound.
+
+\subsection{Pruning the tree and finishing the proof}\label{sec:join}
+
+By Theorem~\ref{th:tree}, choose a finite tree of cost less than $\eta^2$. Denote its root promise by $v_0$. Prune it on each path as follows.
+\begin{itemize}
+\item Before traversing a gap that would take the cumulative gap size above $\eta$, stop at its parent.
+\item After calling the child of a move that takes the cumulative sum of masses to $H$ or higher for the first time, stop at that child.
+\end{itemize}
+At these stops and all original leaves terminate with credit $m(o)=(m_i(o))_i$. The ideal probability of the first kind of stop is at most $\eta$ by Markov's inequality for the total gap size. For the second kind it is at most $e^{-H}=\eta$. Indeed, first sample all lottery labels in the tree, independently according to their weights. They specify a path assuming survival. To reach the mass cutoff the moves on that prefix must all call, with product of probabilities at most $\prod(1-h)\le\exp(-\sum h)$. Average over the labels. Original leaves in the unpruned tree have total ideal probability at most $\eta^2$.
+
+Let $B_0\ge1$ bound the number of nodes. Use accuracy $\xi=\eta/B_0$ at every implemented lottery and move. For a lottery, honest probability assigned to each child is no greater than its ideal weight and the sum of the shortfalls is at most $\xi$. For a move, honest probability of interruption is at most $\xi$ and the call probability differs from its ideal one by at most $\xi$. Consequently the honest probability of no absorption is at most
+\[
+                  2\eta+\eta^2+2B_0\xi\le5\eta .
+\]
+For example this follows by backward induction on failure probabilities, charging at most $2\xi$ per node relative to the ideal calculation and counting every stop and leaf as failure.
+
+The honest credited reward is within $7\eta$ of $v_0$. To verify this, compare each node's output to its reward with the child promises used upon proceeding. The expected gap cost is at most $\eta$ by pruning, the other local errors sum to at most $B_0\xi$ (a lottery can lose at most its missing mass), and the replacements at stops and leaves cost at most their honest probability, bounded above by $5\eta$. This sum telescopes after multiplying by the probabilities of reaching the respective nodes.
+
+For a deviator use the same summation conditional on each entering history and the actual continuation strategy. On each path the paid gaps total at most $\eta$ and the sum of prescribed masses used is at most $H+1$. The terms in $4\eta$ in Lemma~\ref{lm:allowed}, and the interruption terms in Lemma~\ref{lm:coin}, together cost at most $4\eta$. Indeed the probability of reaching a node times its conditional probability of not proceeding to a child counts terminations there, disjoint over nodes. At a stop or leaf the replacement costs at most $\eta$ even for a deviator, since each promise belongs to $C$. Thus every behavior deviation has credited reward at most
+\[
+       v_0^i+\eta+B_0\xi+4\tau(H+1)+4\eta+\eta\le v_0^i+8\eta .
+\]
+All histories and alarms in the prescriptions are public. For each fixed tree only finitely many trials and lottery updates are prescribed, and all waits and excursions have the uniform tails proved earlier. Truncate at a deterministic depth with tail probability at most $\eta$ for honest play and every deviation. The honest credited reward $w$ is then within $8\eta$ of $v_0$, the honest failure probability is at most $6\eta$, and the deviation bound relative to $w_i$ is at most $17\eta$. Apply \eqref{eq:finite} with these bounds. Both honest approximation and deviation errors relative to $v_0$ are $O_N(\sqrt\eta)+o_{k\to\infty}(1)$ for this construction, uniformly over the deviator.
+
+For each initial live state $o$ and each $\eta$ we have either the preceding approximation with target $v_0$ or the construction of Section~\ref{sec:safe} with target $\bar r(x)$. Let $\eta\downarrow0$ and use compactness to take a common subsequence on which all these targets converge. Define $G_o$ by their limits and $G_b=R(b)$ at terminal states. Given $\eps>0$, first choose one index so the errors depending on $\eta$ and the distances to $G$ are each below $\eps/3$. Condition strategies on the observed initial state. The maximum of the finitely many remaining horizon thresholds for accuracy $\eps/3$ works for every player, state and behavior deviation. Undo the affine transformation. This completes the proof of Theorem~\ref{th:main}.\hfill$\square$
+
+\section{Scope and consistency checks}
+\subsection{A family where stationary profiles fail}\label{sec:example}
+
+The mixed-component case of Corollary~\ref{cor:abs} includes games with no arbitrarily accurate stationary equilibria. Here is a family for every odd $n\ge5$ with an explicit solution. Use indices modulo $n$. For this example use the original reward units in $[0,4]$.
+
+There is one live state, yielding zero. Each player has two continue actions and three attempt actions, called ordinary, red and blue. Let $Q$ be the set of players attempting. The two kinds of safe profiles are
+\begin{itemize}
+\item all players continue, and
+\item all players attempt, players $3,\dots,n$ use red, and players $1,2$ use red or blue with at most one blue.
+\end{itemize}
+All other profiles absorb with probability $\theta=1/2$ and stay live otherwise. At absorption player $i$ receives the permanent reward
+\[
+ 2+\mathbf 1_{\{i\notin Q\}}
+       \big(2\mathbf 1_{\{i-1\in Q\}}-\mathbf 1_{\{i+1\in Q\}}\big).
+\]
+Use one terminal state for each possible reward vector. The first component is a product. The second has three vertices and lacks one corner of a square. They cannot be adjacent since all coordinates change from continue to attempt. Thus the hypotheses hold.
+
+\paragraph{No stationary approximation.}
+For a stationary profile let $p_i$ be its total probability of an attempt. Write $d$ for the probability of a profile with positive absorption rate,
+$h_i=1-\prod_{j\ne i}(1-p_j)$ and $D_i=2p_{i-1}-p_{i+1}$. Always making ordinary attempts assures reward 2 in the limit. If $d=0$ the honest limit is zero. For $d>0$, conditioning on absorption gives the honest limit
+\[
+ U_i=2+\frac{(1-p_i)D_i}{d}.
+\]
+Indeed the bonus is zero on both kinds of safe profiles and the factor $\theta$ cancels. Always continuing gives $2+D_i/h_i$ if $h_i>0$. Suppose there is a sequence with vanishing positive regret in the limit against these two deviations. Pass to a subsequence with $d>0$ and convergent attempt probabilities and $d$. Denote limits by bars.
+
+If $\bar d>0$, every $i$ with $\bar D_i>0$ must satisfy $\bar d=(1-\bar p_i)\bar h_i$ by the continuing deviation and $d\ge(1-p_i)h_i$. If also $\bar p_i>0$, every rival must have limiting attempt probability one. In fact $d-(1-p_i)h_i\ge p_i(1-p_j)$ for each rival $j$, by considering an attempt by $i$ and continuation by $j$. But then there is a rival $l$ with $\bar p_l=\bar p_{l-1}=1$, so $\bar D_l\ge1$ and the same equality gives $\bar d=0$. It follows that
+\[
+ \bar p_i>0\ \Longrightarrow\ \bar D_i\le0,\qquad
+ \bar p_i=0\ \Longrightarrow\ \bar D_i\ge0,
+\]
+the second implication by the ordinary-attempt deviation.
+
+If $\bar d=0$, the same inequality $d\ge p_i(1-p_j)$ shows that the limiting probabilities are all one or all zero. In the all-one case $D_i,h_i\to1$, so the continuing deviation forces $(1-p_i)/d\to1$ for all $i$. Yet $d\ge\sum_i(1-p_i)\prod_{j\ne i}p_j$ by the disjoint events of exactly one continuer. Dividing by $d$ gives a contradiction. In the all-zero case pass to a limit $b$ of $(p_i/\sum_jp_j)_i$. Here $d/\sum_jp_j\to1$, by counting profiles with exactly one attempt for a lower bound and using the union bound for an upper bound. Thus $U_i\to2+2b_{i-1}-b_{i+1}$. This difference from 2 must be nonnegative. If it is positive, then $b_i<1$ and $h_i/\sum_jp_j\to1-b_i$. The continuing deviation forces $b_i=0$.
+
+Consequently in either remaining case there is a nonzero nonnegative vector $b$ (use $\bar p$ when $\bar d>0$) with
+\[
+ b_i>0\ \Longrightarrow\ 2b_{i-1}\le b_{i+1},\qquad
+ b_i=0\ \Longrightarrow\ 2b_{i-1}\ge b_{i+1}.
+\]
+Two adjacent positive entries would propagate positivity around the cycle, after which summing the first inequalities is impossible. So if $b_i>0$ then $b_{i-1}=0$ and the second inequality at $i-1$ forces $b_{i-2}>0$. Since $n$ is odd this again forces all entries positive. This contradiction rules out the sequence. In particular a stationary family satisfying the uniform definition would contradict these limiting comparisons.
+
+\paragraph{An explicit uniform solution.}
+Rotate the designated player forward by one each stage, starting at player 1. Only the designated player makes ordinary attempts, with probability $(1-u)/\theta$, where $u=2^{-1/(n-2)}$. This probability belongs to $(0,1)$. All other choices are a fixed continue action. After a nonprescribed action on a surviving move, everyone continues forever. Against such a fallback any one player gets at most 2 in expected terminal reward.
+
+At a given live phase let $d_-,d_+\in\{0,\ldots,n-1\}$ count stages until the designations of $i-1,i+1$, counting the current stage as distance zero. Honest absorption has probability $1-u$ each stage. Summing the geometric series gives the value of $i$ at the phase as
+\[
+ V_i=2+\frac{1-u}{1-u^n}\big(2u^{d_-}-u^{d_+}\big).
+\]
+Since $d_--d_+$ equals $n-2$ or $-2$, this is at least 2. It equals 2 both at $i$'s own phase and at the immediately following phase. A designated player is therefore indifferent between her prescribed actions, including after a failed attempt. Any nonprescribed attempt, whether simultaneous or alone, gives 2 on absorption and at most 2 on failure. A nonprescribed continue action has the same immediate law as the prescribed one and on survival switches to a value at most 2. Thus each one-step comparison with the indicated next value bounds all actions. Iterate to any cutoff, valuing fallback by its cap. Since all credits are nonnegative, discarding the surviving credit and then letting the cutoff increase bounds every behavior deviation's terminal expectation by $V_i$. Honest values are attained, and honest survival for $k$ stages has probability $u^k$. The same profile works for every uniform tolerance by the average-payoff argument of Section~\ref{sec:join}. This example illustrates the stationary-strategy obstruction in the question with a family of mixed-component games.
+
+\appendix
+\section{Elementary details for the index and the smooth perturbation}\label{app:index}
+
+\paragraph{The index rules.}
+Here is one derivation sufficient for Section~\ref{sec:descent}. For $T:K\to K$, take the continuous field $G(u)=u-T(\Pi_Ku)$ in the ambient $\R^d$. Its zeros lie in $K$. Isolate the chosen compact part of the zero set inside a finite union $U$ of closed coordinate boxes with disjoint interiors, with that part in the interior of the union and no other zeros in the union. Such boxes exist by compactness and separation, using a fine grid. In a large box containing $U$, approximate $G$ uniformly by a smooth field $G_1$ using convolution. Fix a smooth function $\psi$ of integral one supported in a sufficiently small ball around zero. The index is
+\[
+                 \int_U \psi(G_1(u))\det DG_1(u)\,du.
+\]
+Take the uniform approximation error and the support radius each below one fourth of the minimum of $|G|$ on $\partial U$. For any two sufficiently close approximations the integrals agree. In fact apply Stokes' theorem to the pullback of the closed form $\psi(v)\,dv_1\wedge\cdots\wedge dv_d$ along the straight homotopy of the approximations on $[0,1]\times U$. There is no contribution on the side boundary because the field stays outside the support. The integrals on the two ends therefore agree. Equivalently this is the usual homotopy identity obtained by the fundamental theorem of calculus and cancellation of interior faces.
+
+One may take $\psi(v)=r^{-d}\psi_0(v/r)$ for a fixed smooth unit-integral function $\psi_0$ supported in the unit ball. The answer is independent of all sufficiently small $r>0$ by the same homotopy argument for the rescaled fields $G_1/r$. Shrinking the approximation error and radius if necessary also proves independence of the isolating boxes, since on the compact region away from a common neighborhood of the chosen zeros the integrand vanishes. This proves additivity and the zero rule. For a constant map to $z$ use $G_1(u)=u-z$ to get one.
+
+For a continuous path of maps and a relatively open and closed part of the parameter--zero set, the same isolating boxes work locally in the parameter, by compactness of that part and of its complement in the parameter--zero set. Uniform continuity gives the same integral throughout a small parameter interval, by straight homotopy of approximations at any two close parameters. Local constancy along the interval proves the stated homotopy rule. This argument uses no assertion about isolated individual fixed points.
+
+\paragraph{Making the critical values distinct.}\label{app:perturb}
+A $C^3$ function $W$ on a neighborhood of a compact box can be perturbed by an arbitrarily small linear form to have finitely many critical points with distinct values. First subtract an arbitrarily small linear form $a\cdot y$ where $a$ is a regular value of $\nabla W$ on a slightly larger closed box. Here is the elementary measure argument for such a choice. Cover the larger box by $O(l^{-n})$ cubes of side $l$. In each cube meeting the singular set of the derivative of $\nabla W$, expand $\nabla W$ at a singular point. The linear image is in a hyperplane and has diameter $O(l)$, and the remainder is $O(l^2)$ by bounded third derivatives. The whole image has volume at most $O(l^{n+1})$, by enclosing it in a rotated box. The volume of the image of the singular set is therefore zero. A regular $a$ can be chosen arbitrarily close to zero. The resulting critical points are isolated by the inverse function theorem and finite on the compact box. Take a slightly larger compact box on which these points are isolated and nondegenerate, with none on its boundary. By the implicit function theorem, for all small further linear perturbations $w\cdot y$ the critical points in that box are finitely many differentiable branches $y_j(w)$. No new points arise by compactness off their neighborhoods. The derivative in $w$ of a critical value is $y_j(w)$ by the chain rule and the critical point equation. Thus for any two different branches the difference of the values has nonzero gradient. Each equality set is closed with empty interior in the small parameter neighborhood. A finite union of these sets still has empty interior, proving the assertion.
+
+\begin{thebibliography}{9}
+\bibitem{AGHSS} N. Alon, B. Gunby, X. He, E. Shmaya and E. Solan.
+\href{https://doi.org/10.1214/24-AAP2077}{Identifying the deviator}.
+\emph{Annals of Applied Probability} 34 (2024), 4694--4708.
+\bibitem{MN} J.-F. Mertens and A. Neyman.
+\href{https://doi.org/10.1007/BF01769259}{Stochastic games}.
+\emph{International Journal of Game Theory} 10 (1981), 53--66.
+\bibitem{Neyman} A. Neyman.
+\href{https://doi.org/10.1007/978-94-010-0189-2}{Stochastic games: Existence of the minmax}.
+In A. Neyman and S. Sorin (eds.), \emph{Stochastic Games and Applications} (2003), 173--193.
+\bibitem{Simon} R. S. Simon.
+\href{https://doi.org/10.1287/moor.1110.0524}{A topological approach to quitting games}.
+\emph{Mathematics of Operations Research} 37 (2012), 180--195.
+\bibitem{SV} E. Solan and N. Vieille.
+\href{https://arxiv.org/abs/2512.04306}{Undiscounted equilibrium in positive recursive absorbing games with non-rectangular absorption structure}.
+arXiv:2512.04306, 2025. See especially Sections 3--5.
+\bibitem{SS} E. Solan and O. N. Solan.
+\href{https://doi.org/10.1287/moor.2019.0996}{Quitting games and linear complementarity problems}.
+\emph{Mathematics of Operations Research} 45 (2020), 434--454.
+\bibitem{SSS} E. Solan, O. N. Solan and R. Solan.
+\href{https://doi.org/10.1016/j.geb.2018.11.008}{Jointly controlled lotteries with biased coins}.
+\emph{Games and Economic Behavior} 119 (2020), 383--391.
+\end{thebibliography}
+\end{document}

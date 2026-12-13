@@ -1,0 +1,86 @@
+\section{Constructing a decreasing function if long lists fail}\label{sec:potential}
+
+Write $C=[0,1]^N$. For a rectangular selection $B$ let $I_B$ consist of the players having a unilateral exit there. It is nonempty by the reduction in Section~\ref{sec:exits}. Put
+\[
+ t_i^B=\max_{x\in X_B}\rho_i(x)\quad(i\in I_B),\qquad
+ D_B=\{y\in\R^N:y_i>t_i^B\text{ for all }i\in I_B\}.
+\]
+The maxima exist by continuity. In the interior of $C$ these are precisely the strict inequalities for all unilateral exits throughout the selection. Take $\mathcal B$ in Section~\ref{sec:descent} to be the list of rectangular selections. Let $y^\top=(1-r)\mathbf 1$, recalling that all permanent rewards are in $[2r,1-2r]$. Call the following set of possible \emph{first inputs} $E$,
+\[
+ E=\{y^\top\}\cup\left(C\cap\bigcup_{B\in\mathcal B}D_B\right).
+\]
+It is nonempty even with no rectangular selection. If play must end with the credit $y\in E$, there is a safe fallback capping every player at that credit in expectation against arbitrary deviations. For $y\in D_B$ use any $x\in X_B$, and at $y^\top$ any safe profile will do.
+
+Fix $0<\tau<1$. Use two kinds of \emph{exact moves}, described by an input $y\in C$, a mass $h\in(0,1]$ and a reward $R\in[2r,1-2r]^N$. The output is $v=(1-h)y+hR$.
+\begin{enumerate}
+\item At a fixed point of the excursion game with continuation $y$ and $P(x)>0$, take $h=P(x)$ and $R=F(x)/P(x)$.
+\item At an $x\in X$ with $y\ge\rho(x)$ take any joint exit or any binding exit for $y$, with its reward $R=R_e(x)$ and any $0<h\le\tau$.
+\end{enumerate}
+An \emph{allowed move} at $z\in C$ may use $h,R$ from any exact move at a $y$ with $\norm{z-y}\le\tau$. Its output is $(1-h)z+hR$. This small freedom in the input will be paid for explicitly in Section~\ref{sec:join}.
+
+\begin{theorem}\label{th:list}
+For every $M\ge1$, $\kappa>0$ and $0<\tau<1$ there is a finite list of allowed moves in input-to-output order, with respective inputs $z_j$, outputs $v_j$ and masses $h_j$, such that
+\begin{equation}\label{eq:list}
+ z_1\in E,\qquad \sum_{j=1}^{m}h_j\ge M,\qquad
+ \sum_{j=1}^{m-1}\norm{v_j-z_{j+1}}\le\kappa .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose the assertion fails. We first construct a smooth function decreasing on all exact moves below a specified level. Set
+\[
+ \lambda=\frac{1}{100(M+1)},\qquad A=10(M+1),\qquad L_0=\frac{2}{\lambda\kappa}.
+\]
+For any starting $z\in C$ and any nonempty finite list of allowed moves, with no starting constraint, put $v_0=z$ and $d_j=\prod_{k<j}(1-\lambda h_k)$. Score this list by
+\[
+                 \sum_{j=1}^m d_j\big(h_j-L_0\norm{v_{j-1}-z_j}\big).
+\]
+Let $U(z)$ be the supremum over lists including the empty list of score zero. Then $0\le U\le1/\lambda$ by telescoping $\lambda d_jh_j=d_j-d_{j+1}$. Also $U$ is $L_0$-Lipschitz for the sup norm, since the starting point affects only the first penalty.
+
+We claim $U(z)\le M$ on $E$. If a list has mass at least $M$, consider the prefix first reaching $M$. Its sum of gaps, \emph{including the initial gap}, may be small even if the first move starts just outside $E$. To account for this we use the following refinement of the starting constraint. In this proof only, run the contradiction argument with allowed radius $\tau/2$ and with exact moves of the second kind of mass at most $\tau/2$. Take a gap budget
+\[
+       \kappa_0=\min\{\kappa/3,\tau/2\},\qquad
+       L_0=\frac{2}{\lambda\kappa_0}
+\]
+in the score instead of the preliminary value above. If the sum of gaps in the prefix including the initial one is at most $\kappa_0$, replace its first input by $z$. This is an allowed move at the original tolerance $\tau$ and its output changes by at most the initial gap. The modified prefix would satisfy \eqref{eq:list}. Thus the sum exceeds $\kappa_0$. Every $d_j$ in the prefix is at least $1-\lambda M$ by the product inequality, so this penalty alone exceeds $1/\lambda$. The whole list has negative score. Shorter lists of mass less than $M$ have score at most $M$, proving the claim.
+
+Prepending one move to an arbitrary list gives, for every move in the refined family at input $z$ with output $w$,
+\begin{equation}\label{eq:bell}
+                  U(z)\ \ge\ h+(1-\lambda h)U(w).
+\end{equation}
+In particular, if $(y,h,R)$ is an exact move with the refined mass convention, the same inequality holds with $z=y+d$, $w=v+(1-h)d$ whenever $\norm d\le\tau/2$ and $z\in C$.
+
+Choose a smooth nonnegative function $\Psi$ equal to zero on $C_0=[r,1-r]^N$, greater than $2A$ on $\partial C$, and nonincreasing on each segment directed toward any point of $C_0$. For instance sum over coordinates a large multiple of
+$\phi(r-y_i)+\phi(y_i-1+r)$ with $\phi(t)=\exp(-1/t)$ for $t>0$ and zero otherwise. Extend $U$ by first projecting each coordinate to $[0,1]$. Smooth it by averaging $U(y+d)$ against a nonnegative smooth probability density supported in $\norm d\le l$, writing $\widetilde U$ for this average. Choose $l<\tau/2$ so small that $L_0l<1/16$ and the $l$-neighborhood of $\{\Psi\le A+1\}\cap C$ is inside $C$. Thus $|\widetilde U-U|<1/16$ on $C$.
+
+Use the small perturbation in Appendix~\ref{app:perturb} to take
+\[
+                   W=\widetilde U+\Psi+f
+\]
+with finitely many critical points and distinct critical values on $C$, where $|f|<1/16$ and the sup-norm Lipschitz constant of $f$ is less than $1/16$. We have $W>A$ on $\partial C$. For any exact move at $W(y)<A$, using the refined mass convention, $\Psi(y)\le A+1$ and $\Psi(v)\le\Psi(y)$. For all shifts in the smoothing average, $U(y+d)\le A+1$. By \eqref{eq:bell},
+\[
+ U(y+d)-U(v+(1-h)d)
+       \ \ge\ \frac{h(1-\lambda U(y+d))}{1-\lambda h}
+       \ \ge\ \tfrac34 h .
+\]
+Changing the second argument to $v+d$ costs at most $L_0lh$. Integrate, use $\Psi(v)\le\Psi(y)$ and $\norm{v-y}\le h$, and obtain
+\begin{equation}\label{eq:strict}
+                   W(y)-W(v)\ge h/2 .
+\end{equation}
+In particular the error from smoothing is proportional to the mass, which can be arbitrarily small.
+
+\paragraph{Verification of the topological hypotheses.}
+Use $K=\calX$, the fixed point map $T_y$ from the excursion game, $p=P$ and $V(y,x)=F(x)+(1-P(x))y$. Condition (i) of Section~\ref{sec:descent} follows from \eqref{eq:strict} and the definition of $V$. For a feasible joint or binding exit, let $h\downarrow0$ in \eqref{eq:strict} to obtain
+\begin{equation}\label{eq:direction}
+           \nabla W(y)\cdot(R_e(x)-y)\le-1/2 .
+\end{equation}
+For $y\in\partial D_B\cap\operatorname{int}C$ choose an equality coordinate $i\in I_B$ and a point of $X_B$ attaining $t_i^B$. All thresholds there are at most $y$, so a best exit by $i$ is binding. Its direction in \eqref{eq:direction} keeps coordinate $i$ constant. This gives \eqref{eq:tangent} whenever $W(y)<A$.
+
+At any critical point $s$ below $A$, \eqref{eq:direction} rules out every feasible binding or joint exit. By Lemma~\ref{lm:component}, feasibility is impossible on any nonrectangular selection and holds either everywhere or nowhere in each rectangular selection. Where it holds, every unilateral exit inequality is strict. Thus the zero-mass fixed points are exactly
+\[
+                       \bigcup_{B\in\mathcal S(s)}X_B .
+\]
+Each $X_B$ here contributes index one. Indeed at every point of $X_B$ the inside actions tie and all outside actions give strictly smaller comparisons. By the simplex projection formula in Section~\ref{sec:round}, $T_y$ maps a neighborhood of $X_B$ into $X_B$ for $y$ sufficiently close to $s$. Take disjoint small relatively open neighborhoods with disjoint closures having this property. The straight homotopy from $T_y$ to any constant point of $X_B$ has every fixed point in the closure of its neighborhood lying in $X_B$ throughout. The index is therefore one by the rules of Section~\ref{sec:descent}. All of $X_B$ remains fixed at these nearby parameters. There are no other zero-mass fixed points nearby, by compactness and continuity. This proves (ii).
+
+\paragraph{Contradiction.}
+A global minimizer $u$ of $W$ on $C$ satisfies $W(u)\le W(y^\top)\le M+1$ and lies in the interior. The excursion map there has a fixed point, and by \eqref{eq:strict} it must have zero mass. The preceding critical-point description therefore gives some $B\in\mathcal S(u)$. On the entire segment from $u$ to the coordinatewise projection of $u$ onto $C_0$, the point remains in $D_B$, since $t_i^B\le1-2r$ and the upper clipping level is $1-r$. Here $\Psi\le\Psi(u)\le M+2$ and $U\le M$ by the claim on $E$. From that projection move along a segment in $C_0$ to $(r,\ldots,r)$, stopping at the first boundary point of $D_B$. It is reached because $I_B\ne\varnothing$ and $t_i^B\ge 2r$ for $i\in I_B$. Along this second segment $U\le M$ up to and including the endpoint by continuity. The entire path has $W<3(M+2)<A$ and leads from $u$ outside $D_B$. This contradicts Lemma~\ref{lm:descent} with $a=3(M+2)$, proving the theorem.
+\end{proof}

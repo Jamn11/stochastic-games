@@ -1,0 +1,51 @@
+\section{Punishment levels}\label{sec:punishment}
+
+We give the details of uniform punishment that we need. The argument follows the principles of Mertens and Neyman and of Neyman's minmax theorem \cite{MN,Neyman}. Fix a player $i$. For $0<\lambda<1$ let $u_\lambda$ be the unique vector on $S$ satisfying
+\begin{equation}\label{eq:discount}
+ u_\lambda(s)=
+ \min_{z_{-i}\in\prod_{j\ne i}\Delta(A_j)}\ \max_{a_i\in A_i}
+ \left(\lambda r_{\rm stage}^i(s,a_i,z_{-i})+
+ (1-\lambda)\sum_{t\in S}q(t\mid s,a_i,z_{-i})u_\lambda(t)\right).
+\end{equation}
+The minimum exists by compactness. The operator is a contraction of modulus $1-\lambda$ in the sup norm, so the solution exists, is in $[2r,1-2r]^S$ and is continuous in $\lambda$ on $(0,1)$. Against any prescribed stationary rivals, some deterministic stationary response achieves at least $u_\lambda$ in normalized discounted payoff from every state. Indeed use a maximizing action against those rivals in the comparison with $u_\lambda$, and iterate the resulting inequalities with the discounted tail tending to zero.
+
+\begin{lemma}\label{lm:minmax}
+The limit $m_i(s)=\lim_{\lambda\downarrow0}u_\lambda(s)$ exists. For every $\epsilon>0$ the opponents have one behavior profile, choosing actions independently given the history, that caps $i$'s expected average at $m_i(s)+\epsilon$ from every $s$ for all sufficiently long horizons and all behavior responses.
+\end{lemma}
+\begin{proof}
+We give details of the regularity used in the proof. The graph of $u_\lambda$ is semialgebraic by the Tarski--Seidenberg theorem (quantifier elimination over the reals), since \eqref{eq:discount} can be written with polynomial equations, inequalities and quantifiers over the simplices. Thus each coordinate $v(\lambda)$ satisfies a nonzero polynomial equation $P(\lambda,v(\lambda))=0$. Indeed in a finite description of its graph by polynomial signs, some nonzero polynomial must vanish at each point, since the graph has empty interior. Take the product. On a sufficiently small positive interval a single irreducible factor involving $v$ can be used, since the sets where each factor vanishes are semialgebraic subsets of the line, hence finite unions of intervals and points. For this factor $P(0,\cdot)$ is not the zero polynomial. The cluster set of the bounded continuous $v$ at zero is connected and contained in its finite root set, giving a limit $v_0$. If $k$ is the multiplicity of that root, $|v-v_0|^k=O(\lambda)$ by comparing $P(0,v)$ with $P(\lambda,v)$. The polynomial and its derivative in the second variable are relatively prime over $\R(\lambda)$, so for small positive $\lambda$ the derivative does not vanish at the root, by the polynomial Bézout identity after clearing denominators. Implicit differentiation now gives semialgebraic first and second derivatives. Each has constant weak sign on a sufficiently small interval. Thus $|v'|$ is monotone there, and the difference quotients on $[\lambda/2,\lambda]$ and $[\lambda,2\lambda]$ give $|v'(\lambda)|=O(\lambda^{1/k-1})$. Taking a common exponent gives
+\[
+                    \norm{u'_\lambda}=O(\lambda^{\alpha-1})
+                    \quad\text{for some }\alpha>0 .
+\]
+
+For a fixed $0<\epsilon<1$ choose $p>1$ so close to one that $p(1-\alpha)<1$. For a large constant $D$ and $x\le1$ put
+\[
+ \lambda(x)=(D-x)^{-p},\qquad a(x)=\frac{\lambda(x)}{1-\lambda(x)},\qquad
+ B(x)=\int_{-\infty}^x a(w)\,dw .
+\]
+Here $B(0)\to0$ as $D\to\infty$. Start $X_1=0$ and at stage $t$ use a minimizing tuple of \eqref{eq:discount} at the current state $z_t$ for $\lambda_t=\lambda(X_t)$. All players can compute $X_t$ from public history. After the realized reward $r_t$ of player $i$, set
+\[
+ d_t=r_t-u_{\lambda_t}(z_t)-\epsilon,\qquad
+ H_t=\max\{0,X_t+d_t\},\qquad X_{t+1}=X_t+d_t-H_t .
+\]
+Thus $X_t\le0$ and $-2\le d_t\le1$. Write $\E_t$ for conditional expectation given the history before the stage. By \eqref{eq:discount},
+\[
+ \E_t[u_{\lambda_t}(z_{t+1})-u_{\lambda_t}(z_t)]
+       \le -a(X_t)\E_t[r_t-u_{\lambda_t}(z_t)] .
+\]
+For any $x\le0$ and $|x'-x|\le2$, $x'\le1$, the derivative estimate bounds
+$\norm{u_{\lambda(x')}-u_{\lambda(x)}}$ by $O((D-x)^{-p\alpha-1})=o(a(x))$ uniformly as $D\to\infty$. Also $|a'(x')|=O((D-x)^{-p-1})=o(a(x))$. Taylor expansion up to $X_t+d_t$ and then removal of the positive excess give
+\[
+ B(X_{t+1})-B(X_t)\le a(X_t)d_t-a(0)H_t+o(a(X_t)).
+\]
+Consequently for $D$ sufficiently large,
+\[
+ Y_t=u_{\lambda_t}(z_t)+B(X_t)
+ \quad\text{satisfies}\quad
+ \E_t[Y_{t+1}-Y_t]\le -\tfrac{\epsilon}{2}a(X_t)-a(0)\E_t H_t .
+\]
+Since $Y_t\ge0$, $\E\sum_{t\le k}H_t\le Y_1/a(0)$ and $\E u_{\lambda_t}(z_t)\le Y_1$. Sum the recursion for $X_t$ and use $X_{k+1}\le0$ to bound the expected average by
+$Y_1+\epsilon+Y_1/(k a(0))$. Choose $D$ so $Y_1\le m_i(z_1)+\epsilon$ for every starting state. Taking $k$ sufficiently large and starting with one third the desired tolerance proves the assertion.
+\end{proof}
+

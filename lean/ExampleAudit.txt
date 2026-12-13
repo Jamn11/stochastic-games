@@ -1,0 +1,68 @@
+def SG.FTV.table : (SG.FTV.I → Bool) → SG.FTV.I → ℝ :=
+fun p =>
+  match (motive := Bool → Bool → Bool → SG.FTV.I → ℝ) p 0, p 1, p 2 with
+  | false, false, false => SG.FTV.row 0 0 0
+  | true, false, false => SG.FTV.row 1 3 0
+  | false, true, false => SG.FTV.row 0 1 3
+  | false, false, true => SG.FTV.row 3 0 1
+  | true, true, false => SG.FTV.row 1 0 1
+  | false, true, true => SG.FTV.row 1 1 0
+  | true, false, true => SG.FTV.row 0 1 1
+  | true, true, true => SG.FTV.row 0 0 0
+def SG.FTV.stages : SG.FTV.S → PublicGame.Actions SG.FTV.A → SG.FTV.I → ℝ :=
+PublicGame.Quitting.reward (fun x x => 0) SG.FTV.table
+def SG.FTV.draws : SG.FTV.S → PublicGame.Actions SG.FTV.A → SG.FTV.S → ℝ :=
+PublicGame.Quitting.q
+def SG.FTV.fair : SG.Law Bool :=
+(SG.Law.dirac false).mix (SG.Law.dirac true) (1 / 2) SG.FTV.fair._proof_2
+def SG.FTV.design : SG.FTV.I → SG.Profile SG.FTV.A :=
+fun j i => if i = j then SG.FTV.fair else SG.Law.dirac false
+def SG.FTV.rotate : SG.FTV.I → SG.Behavior SG.FTV.S SG.FTV.A :=
+fun j h x => SG.FTV.design (SG.FTV.next^[List.length h] j)
+def SG.FTV.target : SG.FTV.I → SG.FTV.S → SG.FTV.I → ℝ :=
+fun j z i => Option.elim z (SG.FTV.amount j i) fun b => SG.FTV.reward (↑b) i
+def SG.FTV.ConstantLive : SG.Behavior SG.FTV.S SG.FTV.A → SG.Profile SG.FTV.A → Prop :=
+fun σ x => ∀ (m : ℕ), σ (List.replicate m (none, SG.FTV.allC)) none = x
+def SG.FTV.Acceptable : SG.Behavior SG.FTV.S SG.FTV.A → (SG.FTV.S → SG.FTV.I → ℝ) → ℕ → ℝ → Prop :=
+fun σ g K ε =>
+  ∀ (k : ℕ),
+    K ≤ k →
+      ∀ (z : SG.FTV.S) (i : SG.FTV.I),
+        |SG.FTV.game.gamma k z σ i - g z i| ≤ ε ∧
+          ∀ (π : SG.Reply SG.FTV.S SG.FTV.A i), SG.FTV.game.gamma k z (SG.deviate σ i π) i ≤ g z i + ε
+SG.FTV.table_eq : SG.FTV.table = SG.FTV.reward
+SG.FTV.obstruction {σ : SG.Behavior SG.FTV.S SG.FTV.A} {x : SG.Profile SG.FTV.A} {g : SG.FTV.S → SG.FTV.I → ℝ} {K : ℕ}
+  {ε : ℝ} (hs : SG.FTV.ConstantLive σ x) (he' : ε ≤ 1 / 48) : ¬SG.FTV.Acceptable σ g K ε
+SG.FTV.no_stationary (σ : SG.Behavior SG.FTV.S SG.FTV.A)
+  (stationary : ∃ x, ∀ (h : SG.History SG.FTV.S SG.FTV.A), σ h none = x) (g : SG.FTV.S → SG.FTV.I → ℝ) (K : ℕ) (ε : ℝ)
+  (hε : ε ≤ 1 / 48) : ¬SG.FTV.Acceptable σ g K ε
+SG.FTV.all_states (k : ℕ) (j : SG.FTV.I) (z : SG.FTV.S) (i : SG.FTV.I) :
+  |SG.FTV.game.total k z (SG.FTV.rotate j) i - ↑k * SG.FTV.target j z i| ≤ 4 ∧
+    ∀ (π : SG.Reply SG.FTV.S SG.FTV.A i),
+      SG.FTV.game.total k z (SG.deviate (SG.FTV.rotate j) i π) i ≤ ↑k * SG.FTV.target j z i
+SG.FTV.cyclic (j : SG.FTV.I) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (k : ℕ),
+        K ≤ k →
+          ∀ (z : SG.FTV.S) (i : SG.FTV.I),
+            |SG.FTV.game.gamma k z (SG.FTV.rotate j) i - SG.FTV.target j z i| ≤ ε ∧
+              ∀ (π : SG.Reply SG.FTV.S SG.FTV.A i),
+                SG.FTV.game.gamma k z (SG.deviate (SG.FTV.rotate j) i π) i ≤ SG.FTV.target j z i + ε
+SG.FTV.initial : SG.FTV.target 0 none 0 = 1 ∧ SG.FTV.target 0 none 1 = 2 ∧ SG.FTV.target 0 none 2 = 1
+SG.FTV.payoff : PublicGame.UniformPayoff SG.FTV.stages SG.FTV.draws (SG.FTV.target 0)
+SG.FTV.no_stationary_payoff (σ : PublicGame.Strategies SG.FTV.S SG.FTV.A)
+  (hs : ∀ (j : SG.FTV.I), PublicGame.Allowed j (σ j))
+  (stationary : ∀ (i : SG.FTV.I) (h : List (SG.FTV.S × PublicGame.Actions SG.FTV.A)), σ i h none = σ i [] none)
+  (g : SG.FTV.S → SG.FTV.I → ℝ) (K : ℕ) (ε : ℝ) (he : ε ≤ 1 / 48) :
+  ¬∀ (k : ℕ),
+      K ≤ k →
+        ∀ (z : SG.FTV.S) (i : SG.FTV.I),
+          |PublicGame.average SG.FTV.stages SG.FTV.draws k z σ i - g z i| ≤ ε ∧
+            ∀ (π : PublicGame.Rule SG.FTV.S SG.FTV.A i),
+              PublicGame.Allowed i π →
+                PublicGame.average SG.FTV.stages SG.FTV.draws k z (Function.update σ i π) i ≤ g z i + ε
+'SG.FTV.no_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.FTV.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.FTV.payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.FTV.no_stationary_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]

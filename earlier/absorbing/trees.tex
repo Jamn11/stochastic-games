@@ -1,0 +1,89 @@
+\section{Finite trees of promises}\label{sec:trees}
+
+For our chosen $\eta$ put
+\[
+ H=\log(1/\eta),\qquad
+ \tau=\frac{\eta}{8(H+1)},\qquad
+ C=\prod_i[b_i,1],\qquad C_0=\prod_i[c_i,1-r].
+\]
+All promises are points of $C$. A move is specified in the direction of backward induction, with input $y$ at its continuation and output $v$ at its start. The number $h\in(0,1]$ is its proposed absorption probability. Its output is $v=(1-h)y+hR$ for a vector $R\in[2r,1-2r]^N$. We call the following two kinds of moves \emph{exact}.
+\begin{enumerate}
+\item Use an excursion at a fixed point of $T_y$ with $P(x)>0$, taking $h=P(x)$ and $R=F(x)/P(x)$.
+\item At $x\in X$ where $y$ is feasible, take as $R$ the mean of any distribution over joint exits and binding exits for $y$ at $x$, provided
+\begin{equation}\label{eq:low}
+                  R_j\ge y_j\quad\text{whenever }y_j\le\mu_j.
+\end{equation}
+Use any $0<h\le\tau$. A single exit is allowed when it meets this condition.
+\end{enumerate}
+An \emph{allowed} move at $z\in C$ may use $h,R$ from an exact move at any $y$ with $\norm{z-y}\le\tau$. Its output is then $(1-h)z+hR$.
+
+Every allowed output belongs to $C$. Indeed, if $y_i\le\mu_i$, both types of exact move give $R_i\ge y_i$, for excursions by Lemma~\ref{lm:low}. Otherwise an exact excursion gives $v_i\ge\mu_i$ and a second-type move gives $v_i\ge\mu_i-\tau$. Changing the input can cost at most another $\tau$, and $\mu_i-2\tau>b_i$. Also in an exact move a coordinate below $c_i$ cannot decrease and one above $c_i$ cannot fall below it. At the upper end the analogous statements hold for $1-r$ since $R_i\le1-2r$.
+
+We also allow an \emph{additional move} for a single joint or binding exit at any feasible $y$, even when \eqref{eq:low} fails, with any $0<h\le\tau$ and the same input tolerance $\norm{z-y}\le\tau$, provided both $z$ and the actual output $(1-h)z+hR$ are in $C$. We will use these moves only for a derivative estimate before adding a penalty.
+
+Say that player $j$ can make a \emph{safe choice at $x$} if at some state $s$ two distinct actions $a_j$ have $p_s(a_j,x_{s,-j})=0$. This does not require a rectangular selection.
+
+\paragraph{The four kinds of node.}
+Use finite rooted trees in which the promise at a parent is the output from its children, so play goes from the root toward the leaves. The following rules define their costs.
+\begin{enumerate}
+\item A leaf at any promise has cost one.
+\item A parent of promise $v$ can have one child of any promise $z$, with the child's cost plus $\norm{v-z}$. We call this difference in promises a gap.
+\item A parent whose promise is the output of an allowed move can have a child whose promise is its input. Multiply the child's cost by $1-h$.
+\item For any $x\in X_B$ in a rectangular selection with a lottery, a parent can have finitely many children with promises $z_l\ge\rho(x)-\eta\one$. For any probability weights $\alpha_l$ put the parent promise equal to $\sum_l\alpha_l z_l$ and its cost equal to the same weighted average of the child costs. This lottery rule is also allowed at \emph{any} $x\in X$ if some player $j$ can make a safe choice there and all child promises have identical $j$-coordinates.
+\end{enumerate}
+Equivalently, in the ideal probability calculation a gap traverses to the child with certainty, a move with probability $1-h$, and a lottery chooses a child according to its weights. A move absorbs with the remaining probability. By induction the cost is the probability of reaching a leaf plus the expected sum of traversed gap sizes. The credit at a leaf will be replaced with a punishment. Section~\ref{sec:implementation} proves all the incentive estimates for these rules.
+
+Let $U(y)$ be the infimum of costs of finite trees with root promise $y$. It takes values in $[0,1]$ and is 1-Lipschitz in the sup norm by the gap rule in both directions. It is convex on
+\begin{equation}\label{eq:convex}
+             C\cap\{y:y\ge\rho(x)-\eta\one\}
+\end{equation}
+for $x$ in a rectangular selection with a lottery. At any $x$ where $j$ can make a safe choice, the restriction of $U$ to any slice of \eqref{eq:convex} with $j$-coordinate fixed is convex. Indeed combine trees with costs arbitrarily close to the infima. For any allowed move, including an additional move, from $z$ to $w$ we have
+\begin{equation}\label{eq:bell}
+                        U(w)\le (1-h)U(z).
+\end{equation}
+
+\begin{theorem}\label{th:tree}
+Under the assumptions of Theorem~\ref{th:main}, unless the safe construction in Section~\ref{sec:safe} already applies, $\min_C U=0$.
+\end{theorem}
+
+\subsection{Smoothing while retaining strict decrease}\label{sec:smooth}
+
+Suppose to the contrary that $\min_C U=\delta>0$. Use the separable convex penalty
+\[
+                 \Psi(y)=K_1\sum_i
+         \big((c_i-y_i)_+^4+(y_i-1+r)_+^4\big)
+\]
+where $a_+=\max\{a,0\}$ and $K_1$ is large enough that $\Psi>20$ on $\partial C$. This $C^3$ function vanishes on $C_0$. It never increases in any exact move by the coordinate bounds above. We may increase $K_1$ further.
+
+Extend $U$ by projecting each coordinate to its interval in $C$. Smooth it by averaging $U(y+d)$ against a nonnegative smooth probability density supported on $\norm d\le l$, and call the result $\widetilde U$. Take $l<\min(\tau,\delta/8)$ so small that the closed box $C'$ obtained by moving the sides of $C$ inward by $2l$ contains $\{y\in C:\Psi(y)\le 11\}$ in its interior. This remains true when $K_1$ increases. At $y\in C'$ with $y\ge\rho(x)$, all translated points in the average satisfy \eqref{eq:convex} with slack in every defining inequality. The convexity properties of $U$ therefore hold for $\widetilde U$ on a neighborhood of that point, in all directions for a rectangular selection with a lottery, and along the hyperplanes of constant $j$-coordinate for a player with a safe choice. For the latter, each translation preserves equality of the $j$-coordinates of the points being combined.
+
+Set
+\[
+                  W=W_0+\Psi,\qquad W_0=\widetilde U+f ,
+\]
+where $f$ is a small strictly convex quadratic plus a linear form, with magnitude and sup-norm Lipschitz constant on $C$ each below $\delta/8$. Choose the quadratic first with Hessian $\beta\,\mathrm{Id}$ for $\beta>0$. Let $B_1$ bound the Euclidean operator norm of the Hessian of $W_0$ on $C$, independently of the linear part and $K_1$. We now take $K_1$ so large that for every $j$,
+\begin{equation}\label{eq:steep}
+       |\partial_j\Psi|\ge\delta/(2n)
+           \quad\Longrightarrow\quad
+       \partial_{jj}\Psi>B_1+2B_1^2/\beta+1 .
+\end{equation}
+Indeed at any nonflat coordinate at distance $d$ from its flat interval the two magnitudes are $4K_1d^3$ and $12K_1d^2$. Choose the linear part of $f$ last so that the critical points of $W$ on $C$ are finite with distinct values, as justified in Appendix~\ref{app:perturb}. We have $W<2$ on $C_0$ and $W>10$ on $\partial C$. Moreover $W$ is strictly convex on $C'\cap\{y:y\ge\rho(x)\}$ for every $x$ in a rectangular selection with a lottery.
+
+For any exact move at $W(y)\le9$, we have $\Psi(v)\le\Psi(y)<11$. For each shift in the smoothing average, \eqref{eq:bell} gives
+\[
+ U(v+(1-h)d)\le(1-h)U(y+d).
+\]
+Replacing the argument on the left by $v+d$ costs at most $hl$ by the Lipschitz bound. Integrating and using $\norm{v-y}\le h$ proves
+\begin{equation}\label{eq:strict}
+ W_0(v)\le W_0(y)-\delta h/2,\qquad
+ W(v)\le W(y)-\delta h/2.
+\end{equation}
+The loss from smoothing is proportional to $h$. For any second-type direction $R-y$ satisfying \eqref{eq:low}, take $h\downarrow0$ to obtain
+\begin{equation}\label{eq:direction}
+                         \nabla W(y)\cdot(R-y)\le-\delta/2 .
+\end{equation}
+For an individual binding or joint exit at a feasible $y$ below level $9$, we may use the additional moves for all sufficiently small $h$ since $y$ is interior to $C'$ and every shifted output then lies in $C$. This gives the first inequality of \eqref{eq:strict}, hence
+\begin{equation}\label{eq:raw}
+                         \nabla W_0(y)\cdot(R-y)\le-\delta/2
+\end{equation}
+even when \eqref{eq:low} does not hold.

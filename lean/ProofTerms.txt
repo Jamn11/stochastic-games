@@ -1,0 +1,46 @@
+References in the compiled mathematical declarations
+
+4147 safe, nonpartial project declarations, including generated auxiliaries.
+Each arrow follows a theorem constant appearing in the preceding proof term.
+Counts below include the starting theorem and generated theorems.
+Only project theorems are counted. Types and definition bodies are omitted
+from the displayed paths. These are syntactic references, not a test of necessity.
+See ProofPaths.txt for source imports and Fresh.txt for the full kernel replay.
+
+PublicGame.uniform reaches 2149 project theorems including itself.
+  PublicGame.uniform → PublicGame.existence → SG.Game.uniform
+  PublicGame.uniform → PublicGame.existence → SG.Game.uniform → SG.Game.crossing → SG.Game.Return.merge
+  PublicGame.uniform → PublicGame.existence → SG.Game.uniform → SG.Game.uniform_of_crossing → SG.Game.continuation_of_crossing
+  PublicGame.uniform → PublicGame.existence → SG.Game.uniform → SG.Game.uniform_of_crossing → SG.Game.uniform_of_continuation → SG.Game.uniform_of_obstruction → SG.Game.uniform_of_alternative → SG.Game.uniform_of_data
+  PublicGame.uniform → PublicGame.existence → SG.Game.uniform → SG.Game.uniform_of_crossing → SG.Game.uniform_of_continuation → SG.Game.uniform_of_obstruction → SG.Game.alternative_of_obstruction
+  PublicGame.uniform → PublicGame.existence → SG.Game.uniform → SG.Game.crossing → SG.Game.Launch.recurse → SG.Game.Launch.recursive → SG.Game.Launch.positive → SG.Game.Launch.count_eq → SG.Game.Launch.turn → SG.Embedding.index_moving
+  PublicGame.uniform → PublicGame.existence → PublicGame.same_payoff → PublicGame.reply_value
+  PublicGame.uniform → PublicGame.existence → PublicGame.same_payoff → PublicGame.value → PublicGame.sum_equals_total → PublicGame.expected_initial → PublicGame.weights
+  PublicGame.uniform → PublicGame.existence → SG.Game.uniform → SG.Game.uniform_of_crossing → SG.Game.uniform_of_continuation → SG.Game.uniform_of_obstruction → SG.Game.uniform_of_alternative → SG.Game.lower_level → SG.Game.value_spec → SG.Game.equation_exists → SG.cubeFPP → fixed_point_unit_cube
+
+PublicGame.OneLive.uniform reaches 466 project theorems including itself.
+  PublicGame.OneLive.uniform → SG.Absorbing.uniform_single_safe
+  PublicGame.OneLive.uniform → SG.Absorbing.at_exit
+
+PublicGame.Quitting.immediate reaches 467 project theorems including itself.
+  PublicGame.Quitting.immediate → PublicGame.Quitting.uniform → SG.Quitting.uniform → SG.Absorbing.uniform_single_safe → SG.Arena.normalized → SG.Arena.safe_solution
+  PublicGame.Quitting.immediate → PublicGame.Quitting.uniform → SG.Quitting.uniform → SG.Absorbing.uniform_single_safe → SG.Arena.normalized → SG.Arena.implement
+  PublicGame.Quitting.immediate → PublicGame.Quitting.uniform → SG.Quitting.uniform → SG.Absorbing.uniform_single_safe → SG.Arena.normalized → SG.Arena.arbitrarily_cheap → SG.Arena.zero_cost → SG.DescentData.impossible
+  PublicGame.Quitting.immediate → PublicGame.Quitting.uniform → PublicGame.same_payoff → PublicGame.reply_value
+  PublicGame.Quitting.immediate → PublicGame.Quitting.uniform → PublicGame.same_payoff → PublicGame.value → PublicGame.sum_equals_total → PublicGame.expected_initial → PublicGame.weights
+  PublicGame.Quitting.immediate → PublicGame.Quitting.uniform → SG.Quitting.uniform → SG.Absorbing.uniform_single_safe → SG.Arena.normalized → SG.Arena.arbitrarily_cheap → SG.Arena.zero_cost → SG.cylinderFPP → SG.intervalCubeFPP → SG.cubeFPP → fixed_point_unit_cube
+
+SG.Game.finite_alternative reaches 1992 project theorems including itself.
+  SG.Game.finite_alternative → SG.Game.finiteExits_iff → SG.Plan.best_iff
+  SG.Game.finite_alternative → SG.Game.full_alternative → SG.Game.full_continuation → SG.Game.crossing
+
+SG.FTV.payoff reaches 86 project theorems including itself.
+  SG.FTV.payoff → SG.FTV.uniform → SG.FTV.cyclic
+
+SG.FTV.no_stationary_payoff reaches 85 project theorems including itself.
+  SG.FTV.no_stationary_payoff → SG.FTV.no_stationary → SG.FTV.obstruction
+
+Project references including types and definition bodies
+The general path contains no result from the absorbing-game proof.
+The one-live-state and quitting paths use only their own modules, the shared
+tools and the trajectory specification. All required paths were found.

@@ -1,0 +1,34 @@
+\section{Implementing the list and returning to averages}\label{sec:join}
+
+We verify the cost of using allowed moves in place of exact ones. Given any $\de>0$, take an allowed move at $z$ of mass $h$ with output $v$. Use the witnessing exact move at $y$, where $\norm{z-y}\le\tau$. For an excursion, \eqref{eq:honest}--\eqref{eq:deviation} are exact at $y$ with allowance zero since a live return is a call. For a single exit use Lemma~\ref{lm:exit} with allowance $\tau$. Its endpoints meet the required lower bound because $y\ge\rho(x)$ and $h\le\tau$. Use precision $\de/2$ there. Substituting $z$ for $y$ on a call changes honest expectation by $P(z-y)$ while changing the proposed output by $(1-h)(z-y)$. For any behavior deviation the corresponding difference in changes is at most $\tau|P'-(1-h)|\le\tau(1-P'+h)$. Consequently, now using input $z$, we have
+\begin{equation}\label{eq:allowed}
+ |P-(1-h)|\le\de,\quad \norm{U-v}\le\de,\quad
+ U'_i\le v_i+\de+\tau h+2\tau(1-P').
+\end{equation}
+
+Take $0<\eta<1/4$, $M=\log(1/\eta)$, $\kappa=\eta$ and $\tau=\eta/(M+1)$. In Theorem~\ref{th:list} stop the list on first reaching $M$, so its total mass is at most $M+1$. Reverse the list for actual play, relabeling it so that
+\[
+ z_m\in E,\qquad M\le\sum_{j=1}^m h_j\le M+1,\qquad
+ \sum_{j=1}^{m-1}\norm{z_j-v_{j+1}}\le\eta .
+\]
+Use the blocks in that order, each with $\de=\eta/m$. On a call from the last block use the safe fallback for $z_m$ specified in Section~\ref{sec:potential}. Strategies restart with fresh randomizations upon each call. All tests and decisions to call are based on public history.
+
+The honest probability of the last call is bounded above by
+\[
+ \prod_{j=1}^m\min(1,1-h_j+\de)
+ \le\prod_{j=1}^m(1-h_j)+m\de\le e^{-M}+\eta=2\eta .
+\]
+The middle bound follows by changing one factor at a time in $[0,1]$. Conditional on reaching each block, the reward estimate in \eqref{eq:allowed} compares its actual absorption or fallback reward plus the input credit on a call with the output. Multiply by the probability of reaching it, sum, and replace the credit on each call with the next output. This costs at most the sum of gaps and at most $2\eta$ for the final replacement. Thus
+\[
+                       \norm{\Gamma(o,\sigma)-v_1}\le4\eta .
+\]
+For any deviator apply the upper bound in \eqref{eq:allowed} conditional on each entering history with the deviator's actual continuation strategy. If $d'_j$ denotes the probability of reaching block $j$ under this deviation and $P'_j$ the probability of a call conditional on reaching it (set to zero when it is unreached), then
+$\sum_j d'_j(1-P'_j)=1-d'_{m+1}\le1$. This is why the allowances remain small even for very many blocks. The last replacement has no positive cost by the definition of $E$. We obtain
+\[
+       \Gamma^i(o,\sigma'_i,\sigma_{-i})
+          \le v_1^i+m\de+\tau(M+1)+2\tau+\eta
+          \le v_1^i+5\eta.
+\]
+The estimates hold also for deviations chosen for a specific physical horizon.
+
+Under any play the realized $k$-stage average is bounded coordinatewise by the realized terminal reward, with zero on no absorption. This uses zero live rewards and nonnegative permanent rewards. The averages converge to that random vector, so under honest play the expectations converge by bounded convergence. Perform the construction for each initial live state $o$, letting $\eta\downarrow0$. Take a common subsequence on which all the first outputs converge, defining $G$ on $L$, and put $G_b=R(b)$ for terminal states. Given $\eps>0$, choose one index with $5\eta$ and the largest distance to $G$ each below $\eps/3$. Condition behavior on the observed initial state. The largest of the finitely many honest convergence thresholds for accuracy $\eps/3$ works for every player, deviation and initial state. The approximation at the beginning of Section~\ref{sec:exits} removes the interior reward bound. This proves Theorem~\ref{th:main}.\hfill$\square$

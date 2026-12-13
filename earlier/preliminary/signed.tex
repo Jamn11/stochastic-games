@@ -1,0 +1,230 @@
+\section{Arbitrary rewards, including all ordinary quitting games}\label{sec:signed}
+
+We now allow arbitrary real rewards at live states and arbitrary real permanent rewards at terminal states. Apply a common positive affine transformation so that \emph{all} rewards are in $[2r,1-2r]$ for some $0<r<1/4$. Its inverse preserves uniform equilibrium existence by scaling the tolerance. Keep the hypothesis on safe profiles and irreducibility in Theorem~\ref{th:main}. Define $p_s,g_s,r_s,X$ and $\rho$ as before, using the rescaled game. The extra zero in $\rho$ is now just a lower bound. Set
+\[
+ m_i=\inf_{x_{-i}}\ \max_{s\in L,\,d_i}\
+ \lim_{k\to\infty}\gamma_k^i(s,d_i,x_{-i}),
+\]
+where $x_{-i}$ ranges over stationary independent opponents and $d_i$ over deterministic stationary policies. This is a stationary punishment bound. No assertion about equality with an unrestricted minmax is needed. Write $D_x=\{j:\rho_j(x)<m_j\}$ for $x\in X$. A player with no unilateral exit at $x$ is in $D_x$ since $m_j>0$. The two conditions below are invariant under the choice of normalization.
+
+\begin{theorem}\label{th:signed}
+Under the hypothesis on safe profiles in Theorem~\ref{th:main}, suppose each selection $B$ satisfies at least one of the following conditions.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item\label{cd:protection} At every $x\in X_B$ the following holds.
+\begin{itemize}
+\item If there are joint exits, a convex combination of their rewards pays at least $m_j$ to each $j\in D_x$.
+\item Otherwise, for every player $i$ with a unilateral exit, a convex combination of the rewards of that player's best exits pays at least $m_j$ to each $j\in D_x\setminus\{i\}$.
+\end{itemize}
+\item\label{cd:slice} The selection is rectangular. There are a set $I=I(B)$ of players and fixed safe mixtures for them at every state with the following properties. Let $J=N\setminus I$ and let $Z_B\subset X_B$ consist of the profiles using these fixed mixtures of $I$, allowing all mixtures in the indicated factors of $B$ for $J$.
+\begin{itemize}
+\item Each $i\in I$ has $\rho_i(x)\ge m_i$ on $X_B$, and on $Z_B$ this threshold is a constant $s_i$.
+\item For every $j\in J$, $\rho_j(x)<m_j$ on $Z_B$.
+\end{itemize}
+\end{enumerate}
+Then there is a uniform equilibrium payoff.
+\end{theorem}
+
+\begin{corollary}\label{cor:quitting}
+All the following cases admit a uniform equilibrium payoff under the hypothesis on safe profiles.
+\begin{enumerate}
+\item For each $x\in X$ each player has a unilateral exit worth at least $m_i$ to that player. Both kinds of component are allowed.
+\item All selections are rectangular and each player's best unilateral exit reward, when available, is constant on each $X_B$.
+\item Every safe profile at every state is isolated in its safe graph. There is no restriction on the signs of rewards, the number of players, the number of different exit actions or the transition law after a failed exit.
+\end{enumerate}
+In particular, every ordinary quitting game admits a uniform equilibrium payoff, with any finite number of players and arbitrary real rewards, including the reward for perpetual continuation.
+\end{corollary}
+\begin{proof}
+The first case satisfies \ref{cd:protection} with $D_x$ empty. For the second use \ref{cd:slice} with $I$ consisting of those with constant threshold at least $m_i$. In the third case each $X_B$ is a singleton. In an ordinary quitting game each player can either continue or quit. If anyone quits the game absorbs with a reward determined by the set of quitters. There is a single live state and exactly one safe profile. If the permanent reward starts on the quitting stage, moving its start to the following stage changes every expected average by $O(1/k)$ uniformly, so the conclusion is the same.
+\end{proof}
+
+\paragraph{Outline of the extension.}
+A rare event at the end of a finite prescription can trigger punishment of an identified player. This lets us use terminal credits of $m$ on survival. Low exit rewards then call for lower bounds on some coordinates of the continuation payoff. Condition~\ref{cd:protection} gives moves respecting these bounds directly. Under condition~\ref{cd:slice} we use slightly perturbed comparisons in the index argument, leaving players with low exit rewards free to respond. On the slice $Z_B$ their optimal responses guarantee that a suitable exit protects them.
+
+\subsection{Two finite-game facts}
+
+For fixed stationary rivals, the limits in the definition of $m_i$ exist, by convergence of Cesàro averages of powers of a finite stochastic matrix. To recall the argument, the powers are bounded, so all eigenvalues have modulus at most one, and blocks on the unit circle have size one in Jordan form. The Cesàro limit is the projection onto the eigenspace for eigenvalue one.
+
+For these rivals let $M$ be the maximum in the definition of $m_i$. For any $\de>0$ and all long enough horizons every behavior response has expected average at most $M+\de$, uniformly over starting states in $L$. For completeness, let $W_\lambda$ be the fixed point of the discounted Bellman equations, maximizing $\lambda r+(1-\lambda)QW_\lambda$, where $r$ is the one-stage expected reward and $Q$ the next-state distribution at a state and action against these rivals. Include terminal states here. Existence and uniqueness follow by contraction. Along some sequence $\lambda\downarrow0$ the same deterministic maximizing policy $d$ is selected at every state. Its value vector $\lambda(\mathrm{Id}-(1-\lambda)Q_d)^{-1}r_d$ is bounded and rational in $\lambda$, so has expansion $g+\lambda b+O(\lambda^2)$ at zero. The leading term is its average reward vector by the same spectral decomposition. Comparing coefficients gives for every state and action
+\[
+ g(s)\ge Qg,\qquad
+ b(s)\ge r-g(s)+Qb\quad\text{if }g(s)=Qg .
+\]
+Replace $b$ by $b+Cg$ with $C$ sufficiently large to make the second inequality true also in all the finitely many strict cases. With this modified $b$, summing conditional inequalities gives expected total reward at most $k g(s)+2\norm b$ for every response. Since $g(s)\le M$ at live states, the assertion follows. In particular the opponents can cap player $i$ at $m_i+\de$ uniformly on all sufficiently long horizons, from any live state, by a single stationary profile.
+
+We will use the following finite form of deviator identification, following Alon et al.~\cite{AGHSS}. We include a proof to specify precisely what is uniform.
+
+\begin{lemma}\label{lm:identify}
+On a finite public game tree with prescribed independent play, let $E$ be an event of terminal histories of probability at most $\delta$. There is a deterministic assignment of a player to every history in $E$ such that, under any unilateral behavior deviation by $i$, the probability of $E$ with a player other than $i$ assigned is at most $2\binom{|N|}{2}\sqrt\delta$.
+\end{lemma}
+\begin{proof}
+Consider a finite zero-sum game. An adversary chooses a player and a pure deviation. The statistician assigns players to histories, losing one on a misassignment in $E$ and zero otherwise. Against a mixed adversary let $\pi_i$ be the probability of player $i$ and $P_i$ the law given $i$ (arbitrary when $\pi_i=0$). The conditional mixture of deviations can be implemented by behavior, using the conditional proportions of pure plans consistent with one's own past actions. Indeed all other factors in a history probability are common to the consistent plans. Write $P$ for the original law and $P_{ij}$ for the law using both such behavior deviations. For every history $w$ at a leaf, the path products give
+$P_i(w)P_j(w)=P(w)P_{ij}(w)$, including at zeros. The statistician can choose a largest $\pi_iP_i(w)$ at each leaf. The loss is bounded by the sum of all pairwise minima, hence by
+\[
+ \sum_{i<j}\sum_{w\in E}\sqrt{P(w)P_{ij}(w)}
+ \ \le\ \binom{|N|}{2}\sqrt{\delta}
+\]
+by Cauchy--Schwarz. Finite minimax gives one randomized assignment with that bound against every deviation. At each leaf choose a player of largest assignment probability. If this is wrong, the probability of error there under the randomized assignment is at least $1/2$. This proves the bound including mixtures of pure plans and thus all behavior deviations.
+\end{proof}
+
+We spell out a useful consequence. A finite prescription can pay the permanent reward on absorption and credit the vector $m$ at every other leaf. Suppose its expected credited payoff is $w$ and no unilateral deviation gives more than $w_i+\xi$. Suppose also that the honest probability of no absorption is at most $\delta$. On such leaves assign a player as in Lemma~\ref{lm:identify} and play stationary opponents capping that player at $m_i+\xi$ thereafter. The assigned player's prescription can be arbitrary. With tree depth bounded by $T$, the honest physical average is within $\delta+T/k$ of $w$. For all sufficiently large $k$, arbitrary deviators get at most
+\begin{equation}\label{eq:finite}
+ w_i+2\xi+2\binom{|N|}{2}\sqrt\delta+T/k.
+\end{equation}
+Indeed the gain from the initial stages is bounded by $T/k$, the correctly assigned continuation is capped once $k-T$ is large enough, and a misassignment costs at most one. Every bound here is uniform over the deviator. Trees of almost surely finite duration with a uniform tail over deviations can first be truncated at a common deterministic depth, changing the credited estimates and the honest failure probability by at most the tail bound.
+
+\subsection{Players with exit rewards below the punishment bound}
+
+Fix a rectangular selection $B$. Say stationary rivals of player $i$ are \emph{inside $B$} if they use only actions in the indicated factors at all states. Given a profile of such rivals, the exit threshold of $i$ is independent of $i$'s own safe actions.
+
+\begin{lemma}\label{lm:protect}
+Suppose stationary rivals $x^n_{-i}$ converge to rivals inside $B$, and at each $n$ some rival uses a positive probability outside $B$ at some state. Suppose the limiting threshold of $i$ is strictly below $m_i$. Then for large $n$ there is a deterministic stationary response using only actions in $B$ whose expected terminal reward is at least $m_i-o(1)$ from every live state.
+\end{lemma}
+\begin{proof}
+Every stationary deterministic response with an outside action somewhere leads at the limit to absorption almost surely from all live states. Otherwise some closed live class would use only safe profiles. A proper such class violates the irreducibility hypothesis by completion of a pure selection. A class equal to $L$ is impossible since an outside action against inside rivals has positive rate. Thus absorption for this policy has a uniform geometric tail near the limit, by a finite path to absorption from each state with positive probability, repeated in blocks. Its limiting expected average is its expected terminal reward and is at most the limiting threshold, since all absorption at the limit is by that player's unilateral actions. These statements hold over the finite list of outside policies.
+
+For each large $n$, any inside deterministic response also absorbs almost surely. At the state with an outside rival action there is positive probability of exactly one such action, as the other rivals have positive inside mass. The same closed-class argument applies. By the definition of $m_i$, some deterministic policy attains at least $m_i$ from some live state. For large $n$ it must be inside. Under inside policies all one-stage absorption rates tend uniformly to zero. The probability of absorption before hitting the indicated state from any other live state is $o(1)$, by the uniform bound on the expected hitting-or-absorption time. This proves the claim.
+\end{proof}
+
+If every threshold is strictly below $m_i$ throughout some rectangular selection (that is, $\rho_i(x)<m_i$ for every player $i$ and every $x$ there), play the safe game restricted to $B$. Here is a proof of the required incentives. For each $0<\lambda<1$ take a stationary equilibrium of the restricted game with normalized discounted rewards. It exists by applying Kakutani to the maximizers of the one-stage comparisons with continuation equal to the profile's own discounted value. This value is continuous in the stationary profile by its convergent discounted series. The one-step inequalities iterate, with a vanishing discounted tail. Along a subsequence the profiles converge to some $x\in X_B$ and the values converge. Each player's limit value is constant across states. Indeed under any stationary safe profile the expected hitting time of any state is uniformly bounded, so the difference of discounted values between two states has magnitude at most $\lambda$ times that bound, by conditioning at the hitting time. For each player subtract the value at $o$ from the value vector and divide by $\lambda$. These vectors are therefore bounded and can be assumed to converge to vectors $b_i$. Subtracting the value at $o$ in the Bellman comparisons and dividing by $\lambda$ gives at the limit
+\[
+ w_i+b_i(s)\ \ge\
+ r_{\mathrm{live}}^i(s,a_i,x_{s,-i})+\sum_{t\in L}q(t\mid s,a_i,x_{s,-i})b_i(t)
+ \qquad(a_i\in B_{si}),
+\]
+where $w_i$ is the constant limit and $r_{\mathrm{live}}$ is the actual live reward. There is equality averaged under $x$. In particular $x$ attains $w_i$ in long averages, and safe responses give at most $w_i$ in the limit. Every deterministic stationary response with an outside action absorbs almost surely, as in Lemma~\ref{lm:protect}, and gives at most $\rho_i(x)<m_i$. The definition of $m_i$ then implies $w_i\ge m_i$.
+
+On the first outside move by $i$ that does not absorb, switch to stationary opponents capping $i$ at $m_i+\eps$ in long averages. Under a unilateral deviation only that player can be the first outside mover. Sum the last displayed bias inequality over safe stages up to the first outside move or horizon $k$. The indicator of a safe choice is known conditional on the player's chosen action before the rival draw, and the bias terms telescope with error at most $2\norm{b_i}$. The first outside stage costs at most one. Given the history and outside action, on immediate absorption the conditional mean permanent reward is at most $\rho_i(x)$, and after a failure the remaining total is at most $(m_i+\eps)$ times the remaining horizon plus a fixed constant covering all short horizons. Thus the average under any deviation is at most $w_i+\eps+O_\eps(1/k)$. Honest averages tend to $w_i$. This settles this case.
+
+Assign one of the two conditions to each selection satisfying it. For rectangular selections assigned \ref{cd:slice} assume henceforth that $I$ is nonempty since otherwise the preceding argument applies. On $Z_B$ a fixed best exit exists for each $i\in I$ that is best throughout $Z_B$. Choose one best at a point where the players in $J$ have full support. For that exit $g_s^i-s_i p_s$ is nonpositive on each pure tuple of the free rivals and zero on average, hence zero on every such tuple.
+
+\begin{lemma}\label{lm:guard}
+For each $i\in I$ there is a best exit $e$ and an $x\in Z_B$ with $R_e^j(x)\ge m_j$ for all $j\in J$.
+\end{lemma}
+\begin{proof}
+Take the preceding fixed exit at a state $s$. Choose the actions of the players in $J$ at $s$ by a Nash equilibrium for their conditional rewards $R_e^j(x)$ when this exit is attempted. Kakutani applies since the denominators are strictly positive, and each best-response set is the simplex on maximizing pure actions. Indeed a ratio of two affine functions with positive denominator is a weighted average of the pure ratios with weights proportional to the denominators times the mixing probabilities. Complete $x$ by arbitrary allowed actions elsewhere.
+
+For any $j\in J$, face that player with these rivals except that $i$ attempts $e$ at each visit to $s$ with a probability tending to zero. Lemma~\ref{lm:protect} applies by condition~\ref{cd:slice}. Every inside deterministic response has terminal expectation equal to its conditional reward in the game at $s$, since absorption occurs almost surely and only in such an attempt. Thus the best conditional reward is at least $m_j$, proving the assertion.
+\end{proof}
+
+The following observation controls what happens to a low coordinate on an ordinary excursion. Let $K_0=\bigcup_{x\in X}D_x$.
+
+\begin{lemma}\label{lm:clip}
+For $i\in K_0$ and any fixed stationary rivals, the maximum limiting average over deterministic stationary responses is at least $m_i$ from \emph{every} live state. In particular an optimal excursion response to these rivals with return credit $u_i$ pays at least $\min\{u_i,m_i\}$.
+\end{lemma}
+\begin{proof}
+Fix $x\in X$ with $\rho_i(x)<m_i$. For the rivals in the assertion take the vector $g$ from the discounted Bellman argument above, which is the componentwise maximum of the stationary average reward vectors, attained by one policy. Indeed the bias bound applies also to each stationary response. Suppose $\min_{s\in L}g(s)<m_i$ and choose
+\[
+ \max\{\min_{s\in L}g(s),\rho_i(x)\}<c<m_i.
+\]
+In live states with $g(s)>c$ replace the rivals by $x_{s,-i}$ and leave them unchanged elsewhere. Both the replaced set and its complement are nonempty by $\max_{s\in L}g(s)\ge m_i$. Put $f(s)=\min\{c,g(s)\}$ on live states and retain the actual permanent reward on terminal states. Against the new rivals, $f$ satisfies $f(s)\ge Qf$ for every action. At unchanged states this follows by decreasing successor values. In replaced states all live successor values are at most $c$, and any absorption has conditional mean at most $\rho_i(x)$.
+
+Every stationary deterministic response now absorbs almost surely. Otherwise some closed class in $L$ uses only safe profiles and so is all of $L$ by the irreducibility hypothesis. On that irreducible class $f\ge Qf$ forces $f$ constant by propagation of a minimum, contrary to its construction. Iterating $f\ge Qf$ up to absorption gives a terminal expectation at most $c$ for every response in the definition of $m_i$, a contradiction.
+
+Take a maximizing policy from $o$ against the original rivals. If the absorption probability on one excursion is zero its credited payoff is $u_i$. Otherwise repeating the excursion absorbs almost surely and the conditional reward on absorption in the excursion is the policy's limiting average from $o$, hence at least $m_i$. This proves the second claim.
+\end{proof}
+
+\subsection{The lower bounds and the new moves}\label{sec:lower}
+
+Use a small parameter $\eta>0$. For each rectangular selection assigned \ref{cd:protection}, use $t_i^B=\max_{x\in X_B}\rho_i(x)$, keeping just the indices $i$ with $t_i^B\ge m_i$ in the inequalities defining $D_B$. At least one is kept by the restricted safe game argument. For a rectangular selection assigned \ref{cd:slice}, use $D_B=\{y:y_i>s_i\ (i\in I)\}$. Choose $\eta<\min\{r,1/4\}$ small enough that
+\[
+ t_i^B<m_i-\eta\ \text{for each omitted index under \ref{cd:protection}},\qquad
+ \rho_j(x)<m_j-\eta\quad (j\in J,\ x\in Z_B)
+ \ \text{under \ref{cd:slice}}.
+\]
+This is possible by finiteness and continuity on rectangular selections. Use the box and inner box
+\[
+ C=\prod_i[b_i,1],\qquad C_0=\prod_i[c_i,1-r],\qquad
+ (b_i,c_i)=
+ \begin{cases}
+ (m_i-\eta,m_i-\eta/2)& i\in K_0,\\
+ (0,r)&i\notin K_0 .
+ \end{cases}
+\]
+With this $C$ and these $D_B$ use the same formula for $E$ as in Section~\ref{sec:potential}. For every $z\in E$ we have $z\ge m-\eta\one$. Indeed, if $i\notin K_0$ its inequality is kept in every rectangular selection, and $y^\top$ dominates $m$.
+
+Use $M=\log(1/\eta)$, $\kappa=\eta$ and $\tau=\eta/(4(M+1))$. Keep the first type of exact move in Section~\ref{sec:potential}. For the second type, at any $x\in X$ and $y\ge\rho(x)$ in $C$, allow the mean $R$ of any distribution on joint exits and binding exits at $x$ for $y$, provided
+\begin{equation}\label{eq:low}
+             R_j\ge y_j\quad(j\in K_0,\ y_j<m_j).
+\end{equation}
+Use $0<h\le\tau$. In particular individual exits are allowed if they satisfy this condition. As before an allowed move can change its input by at most $\tau$ within $C$.
+
+We verify two facts used in the construction of $W$.
+\begin{itemize}
+\item Every allowed output belongs to $C$. For $i\in K_0$ and an excursion move at $y$, Lemma~\ref{lm:clip} gives $v_i\ge\min\{y_i,m_i\}$. Thus when $y_i<m_i$ the reward $R_i$ is at least $y_i\ge b_i$. For a second-type move the same statement follows from \eqref{eq:low}. When $y_i\ge m_i$, $v_i\ge m_i-\tau$ for either kind, so even the change in input keeps the output above $b_i$.
+\item For exact moves the separable penalty $\Psi$ used in Section~\ref{sec:potential}, with lower cutoffs $c_i$ instead of $r$, never increases. In coordinates $i\in K_0$ below $m_i$ the output cannot decrease, and above or at $m_i$ it cannot fall below $c_i$. All rewards $R$ are still in $[2r,1-2r]^N$, so the upper cutoffs and the remaining lower cutoffs work as before.
+\end{itemize}
+
+Suppose \eqref{eq:list} fails for these moves. The scoring and smoothing argument of Section~\ref{sec:potential} applies without change by the two facts, with the same $A=10(M+1)$. It gives \eqref{eq:strict} and, for every allowed second-type direction at an exact input below $A$,
+\begin{equation}\label{eq:dir2}
+                      \nabla W(y)\cdot(R-y)\le-1/2.
+\end{equation}
+For $B$ assigned \ref{cd:protection}, whenever $y$ is feasible at a point with a joint or a binding exit in $X_B$, such a direction exists there. If there are joint exits take the indicated combination of those. Otherwise take the combination for the binding player. Indeed $j\in K_0$ with $y_j<m_j$ is in $D_x$, and the binding player's own payoff stays equal to $y_i$. Thus at critical points there is no feasibility in nonrectangular selections by Lemma~\ref{lm:component}. In a rectangular selection assigned \ref{cd:protection}, feasibility at a critical point again means all exit inequalities are strict throughout that selection. This is equivalent to membership in $D_B$ by the choice of the omitted indices.
+
+On $Z_B$ under \ref{cd:slice}, feasibility is exactly $y_I\ge s_I$. If this holds with an equality for $i\in I$, use Lemma~\ref{lm:guard} for $i$. It yields a binding exit satisfying \eqref{eq:low}, since all coordinates of $I$ already dominate $m_I$. Thus at a critical point there is either strict feasibility on the slice or no feasibility there. For both kinds of rectangle, \eqref{eq:tangent} follows on $\partial D_B$ inside the box below $A$, by using an equality player and the corresponding direction in \eqref{eq:dir2}. For \ref{cd:protection} use a maximizing point for $t_i^B$. In each case the direction keeps the equality coordinate unchanged.
+
+\subsection{Counting fixed points with the lower bounds}\label{sec:countlow}
+
+We verify the fixed point hypotheses of Section~\ref{sec:descent} with cutoff $A'=8(M+1)$, leaving a strict margin below $A$. Use $p=P$ and let $V$ be the coordinatewise projection of $F(x)+(1-P(x))y$ onto $C$. For $t>0$ modify $T_y$ as follows. In disjoint neighborhoods of the selections assigned \ref{cd:slice}, write $a^*_{si}$ for the mixture fixed on $Z_B$ for $(s,i)$ with $i\in I$. Add to the comparison of any inside action $a_i\in B_{si}$ of such a player
+\begin{equation}\label{eq:smallbonus}
+                   t\,\chi_B(x)(a^*_{si}(a_i)-x_{si}(a_i)),
+\end{equation}
+where $\chi_B$ is continuous, one near $X_B$ and zero outside its neighborhood (use a piecewise linear function of distance to $X_B$). Make no other changes to comparisons. Denote the resulting projection map by $T^t_y$. We show that sufficiently small $t$ works for all $W(y)\le A'$.
+
+First, every positive-mass fixed point of $T^t_y$ has $W(V(y,x))<W(y)$ for all sufficiently small $t$. To prove this, consider any sequence of positive-mass fixed points $x^t$ with $t\downarrow0$ and $W(y^t)\le A'$. Pass to limits $x,y$. If $P(x)>0$, the limit is an unmodified fixed point. Its output is already in $C$ and \eqref{eq:strict} gives strict decrease, hence also decrease along the sequence eventually.
+
+Suppose instead $x\in X_B$. At the limit $y\ge\rho(x)$. A nonrectangular $B$ has no modification nearby, so the moves themselves satisfy \eqref{eq:strict}. The same applies for a rectangular $B$ assigned \ref{cd:protection}. For a rectangular $B$ assigned \ref{cd:slice} we give the additional argument. Write $P_t=P(x^t)>0$ and let $e_t=\sum_{s,i}x^t_{si}(A_i\setminus B_{si})$. Then for some constants $c,C'>0$ and all large indices
+\[
+                         c e_t\le P_t\le C'e_t.
+\]
+For the lower bound take profiles with exactly one outside action at a state. Their probability is at least half the sum of outside probabilities there for small $t$, and their absorption rates are uniformly positive by rectangularity. Use the visit formula in Section~\ref{sec:round} and positivity of all limiting visit counts. The upper bound follows from the union bound and bounded visit counts. The contribution from two or more outside actions on the same move is $O(e_t^2)$ by independence and the visit formula.
+
+It follows that any limit $R$ of $F(x^t)/P_t$ is a convex combination of unilateral exit rewards at $x$. Indeed, group the absorption masses by state, sole outside player and action, divide by $P_t$, and take convergent subsequences of the weights. The rival mixtures conditional on inside play converge to those at $x$. Every listed exit with positive limiting weight was played with positive probability along the subsequence. Equality of its comparison with that of a supported inside action and vanishing of the bonus show it is binding for $y$.
+
+For any $j\in K_0$ with $y_j<m_j$ we have $j\notin I$ since $\rho_i(x)\ge m_i$ on $X_B$ for $i\in I$. Player $j$ has no bonus, hence is playing an optimal excursion response at $x^t$ with return credit $y_j^t$. Lemma~\ref{lm:clip} gives
+\[
+                 F_j(x^t)+(1-P_t)y_j^t\ge y_j^t
+\]
+for large indices. Consequently $R$ satisfies \eqref{eq:low} and \eqref{eq:dir2} applies. As $y$ is interior, projection does nothing for large indices. Along the subsequence,
+\[
+ \frac{W(V(y^t,x^t))-W(y^t)}{P_t}
+           \longrightarrow \nabla W(y)\cdot(R-y)\le-1/2 .
+\]
+A sequence violating strict decrease is now impossible. This argument also shows that no such positive-mass sequence can have a zero-mass limit with $y$ critical for a selection assigned \ref{cd:slice}.
+
+At a critical point $s$ below $A'$, the zero-mass fixed points of the modified map are now exactly $X_B$ for the feasible selections assigned \ref{cd:protection}, and $Z_B$ for the feasible slices assigned \ref{cd:slice}. Indeed inside comparisons before the bonus always tie at a safe profile. To maximize the modified ones an inside mixture $x_{si}$ must be supported on maximizers of $a^*_{si}-x_{si}$. Taking the scalar product with $x_{si}-a^*_{si}$ gives $-\sum_{a_i}(x_{si}(a_i)-a^*_{si}(a_i))^2\ge0$, forcing equality of the mixtures. On the slice all bonuses are zero. Feasibility is strict on each of the indicated sets and infeasibility on the other sets persists nearby, by compactness.
+
+Each such part has index one. For an unchanged selection the earlier proof applies. For a slice, all outside actions are strictly worse on it. Thus in a neighborhood of the slice, for $y$ near $s$ and small $t$, the projection $T^t_y$ takes values in $X_B$, by the projection formula and compactness. Choose a smaller neighborhood with closure there. Deform the map by straight lines to a fixed point $z\in Z_B$ held constant as a map. Any fixed point of this homotopy in the closure must lie in $X_B$ by convexity. There, on inside actions, $T^t_y$ has coordinate mixtures $(1-t)x_{si}+t a^*_{si}$ for $i\in I$ and $x_{sj}$ for $j\in J$, since the original inside comparisons tie and the projected profile is inside. Hence for every $0<t<1$ any fixed point of the homotopy in that closure must lie in $Z_B$, so none lies on the boundary. This gives the required index, also for nearby $y$. The neighborhoods can be disjoint. The number of critical points is finite, so a common sufficiently small $t$ gives (i) and (ii).
+
+Lemma~\ref{lm:descent} now gives exactly the contradiction in Section~\ref{sec:potential}. In detail the global minimizer is in some $D_B$, the segment to its projection onto $C_0$ stays in $D_B$, and the segment from there to $(c_i)_i$ reaches $\partial D_B$ because at least one inequality is kept and its threshold is strictly above its lower cutoff. The bound $W<3(M+2)<A'$ along this path is unchanged. This proves \eqref{eq:list} with the stated lower bounds.
+
+\subsection{Completing the signed-payoff proof}
+
+In place of fallback, end the finite prescription with credit $m$ on every interruption or alarm. Absorption pays its permanent reward. Within a block one may still call the next block. In Lemma~\ref{lm:exit} increase the required endpoint lower bound from $\rho(x)-a\one$ to
+\[
+                    \max\{\rho(x),m\}-a\one
+\]
+with componentwise maximum. The proof works with the new credit. Indeed an unsupported action against $x_{s,-i}$ now gives
+\[
+ g_s^i(a_i,x_{s,-i})+(1-p_s(a_i,x_{s,-i}))m_i
+                   \le\max\{\rho_i(x),m_i\}.
+\]
+On trials the same coupling adds at most $|J|\beta$ with $J$ the set of substituting players. A supported-trial alarm gives just $m_i$, so the bound for the cost on that event also holds. All pre-alarm scores are unchanged and honest alarms still have probability tending to zero.
+
+We give estimates for any allowed move at $z$ witnessed by an exact move at $y$ of mass $h$. Use $P,P',U,U'_i$ in the sense of Section~\ref{sec:blocks}, with the new credits. For every $\de>0$ the following bounds are attainable, with honest probability of an interruption at most $\de$:
+\begin{equation}\label{eq:adapted}
+ |P-(1-h)|\le\de,\qquad \norm{U-v}\le\de,\qquad
+ U'_i\le v_i+\de+4\tau h+4\eta(1-P').
+\end{equation}
+For excursion moves use the exact excursion from the unmodified map and the shift estimate in Section~\ref{sec:join}. For the other moves, order the finitely many exits of positive weights $\alpha_e$ in their proposed distribution. In play order, give each exit its own block with mass
+\[
+                  h_e=\frac{h\alpha_e}{1-\sum_{f\text{ earlier}}h\alpha_f}.
+\]
+This yields total mass $h$ and unconditional weights $h\alpha_e$ when errors are zero. Also $\sum_e h_e\le h/(1-h)\le2h$. Compute intermediate credits by backward substitution with end credit $z$, so the start credit is $v$. Each intermediate credit is within $h$ of $z$, since the remaining conditional mass after cumulative mass $u$ is $(h-u)/(1-u)\le h$.
+
+For each such exit first apply the adapted one-exit lemma with input $y$. The endpoints there dominate $\max\{\rho(x),m\}-(\eta+\tau)\one$ since $y\ge\rho(x)$, $y\ge m-\eta\one$ (for coordinates outside $K_0$ use $y_i\ge\rho_i(x)\ge m_i$), and $h_e\le h\le\tau$. Indifference for unilateral exits holds at $y$. Replacing the input by the required intermediate credit changes it by at most $\tau+h\le2\tau$. As in \eqref{eq:allowed}, the deviator's extra error on this block is at most $2\tau(h_e+1-P'_e)$ where $P'_e$ is its call probability. The honest errors remain arbitrarily small. Summing conditionally over this finite list gives \eqref{eq:adapted}, since $\eta+3\tau\le4\eta$, a reached block that makes no call ends play in the list, and the honest alarm probabilities can be made arbitrarily small. This also explains why a small move using several indifferent players needs no public lottery. We only use their indifference at the input and take $h\le\tau$.
+
+As in Section~\ref{sec:join}, cut the list on reaching total mass $M$, reverse it, and use $\de=\eta/m_{\rm len}$, with $m_{\rm len}$ the number of moves. On the final call credit $m$. The last input in play order is in $E$ and so dominates $m-\eta\one$. The honest last-call probability is at most $2\eta$ and the total honest probability of interruption is at most $\eta$. Hence the honest failure to absorb has probability at most $3\eta$. The honest credited payoff is within $4\eta$ of the first output. The upper error for an arbitrary deviator relative to this output is at most
+\[
+   m_{\rm len}\de+\kappa+4\tau(M+1)+4\eta+\eta\le8\eta ,
+\]
+including the final replacement. For each fixed construction, there are finitely many waits and excursions with the uniform tail bound of Section~\ref{sec:exits}, and finitely many trials. The prescription can thus be truncated at a deterministic depth with an additional error and increase of honest failure probability of at most $\eta$ even under arbitrary deviations. Apply \eqref{eq:finite} to this tree. Its honest credited payoff is within $5\eta$ of the first output, its deviation bound relative to that credited payoff is at most $14\eta$, and we may use $\delta=4\eta$ there. Letting $\eta\downarrow0$ and taking a common convergent subsequence for the finitely many initial states as in Section~\ref{sec:join} proves Theorem~\ref{th:signed}.\hfill$\square$

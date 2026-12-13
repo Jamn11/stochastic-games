@@ -1,0 +1,59 @@
+\section{Which fixed points can remain at critical levels?}\label{sec:application}
+
+We apply Lemma~\ref{lm:descent} to $W$ with $A=8$. For the list $\mathcal B$ use only the rectangular selections \emph{without} a lottery. For each such $B$ let $\bar x^B$ be the constant value in Lemma~\ref{lm:select} and put
+\[
+       D_B=\{y\in\R^N:y_i>\rho_i(\bar x^B)\text{ for every }i\}.
+\]
+These sets account for the total index of the zero-absorption fixed points at critical levels. Each $\bar x^B$ is protected by Lemma~\ref{lm:select}, so \eqref{eq:tangent} was verified in Section~\ref{sec:critical}.
+
+\subsection{The maps used for the count}
+
+Use $K=\calX$, $p=P$ and for $V(y,x)$ take the coordinatewise projection of $F(x)+(1-P(x))y$ onto $C$. This projection makes the formula defined into $C$ even away from fixed points. It is the identity on the outputs of exact moves. We use small perturbations of $T_y$ in the topological argument only. The trees use the unperturbed excursion game.
+
+In disjoint neighborhoods of the compact sets $X_B$ for rectangular selections, write $\hat x$ for $x$ with each coordinate restricted to its inside actions and normalized to sum to one. This is defined continuously near $X_B$. Let $\chi_B$ be a continuous function equal to one near $X_B$ and zero outside a smaller neighborhood whose closure is still in the stated neighborhood. One can use a piecewise linear function of distance to $X_B$. Add to the comparison for each inside action $a_i\in B_{si}$ the term
+\begin{equation}\label{eq:bonus}
+       t\chi_B(x)\left(f^B_{si}(\hat x_{-i})(a_i)-x_{si}(a_i)\right)
+\end{equation}
+for $0<t<1$, leaving all other comparisons unchanged. In particular there is no modification near any nonrectangular selection. Let $T^t_y$ be the resulting simplex projection map. It is continuous and converges uniformly to $T_y$ as $t\downarrow0$.
+
+\begin{lemma}\label{lm:perturb}
+For all sufficiently small $t>0$, if $W(y)\le8$ and $x=T^t_y(x)$ with $P(x)>0$, then $W(V(y,x))<W(y)$.
+\end{lemma}
+\begin{proof}
+Consider a contrary sequence with $t\downarrow0$ and $(x^t,y^t)\to(x,y)$ after passing to a subsequence. Then $x=T_y(x)$. If $P(x)>0$, the limiting output is an exact excursion move, so \eqref{eq:strict} gives a contradiction by continuity. If $x$ is in a nonrectangular selection then the maps along the sequence are unmodified near $x$, so \eqref{eq:strict} applies there as well.
+
+It remains that $x\in X_B$ in a rectangular selection, $P_t=P(x^t)>0$ and $P_t\to0$. We have $y\ge\rho(x)$ by the limiting comparisons. Put $e_t=\sum_{s,i}x^t_{si}(A_i\setminus B_{si})$. Then
+\begin{equation}\label{eq:order}
+                       c_1 e_t\le P_t\le c_2 e_t
+\end{equation}
+for some constants $c_1,c_2>0$ and all large indices. For the lower bound use profiles with exactly one outside action at a state. Their probability is at least half the sum of outside probabilities there for small $t$, and each has absorption rate uniformly bounded below. Use the visit formula of Section~\ref{sec:round} and positivity of all limiting visit counts. The upper bound follows by the union bound and bounded visit counts. By independence the contribution from two or more outside actions on the same move is $O(e_t^2)$.
+
+Therefore any subsequential limit $R$ of $F(x^t)/P_t$ is a convex combination of unilateral exit rewards at $x$. Indeed group expected absorption masses by state, sole outside player and outside action, divide by $P_t$, and take convergent subsequences of the resulting weights. The rival mixtures conditional on inside play converge to those at $x$. Each listed exit with positive limiting weight was played with positive probability along the subsequence. Its comparison equals that of a supported inside action, so after passing to the limit its positive absorption rate implies $R_e^i(x)=y_i$ for the exiting player. Hence it is binding.
+
+To verify \eqref{eq:low}, take $j$ with $y_j\le\mu_j$. Let $w^t_j=f_j^B(\hat x^t_{-j})$, an inside policy. At each state the comparison vector \emph{before} the bonus satisfies
+\[
+                 (x^t_{sj}-w^t_{sj})\cdot H_{sj}(\cdot\thinspace;x^t,y^t)\ge0 .
+\]
+Indeed against the modified vector this scalar product is nonnegative by maximization, and removing the bonus adds $t\sum_{a_j\in B_{sj}}(x^t_{sj}(a_j)-w^t_{sj}(a_j))^2$ for large indices. Iterating the unmodified inequalities to the end of the excursion shows that $x^t$ gives $j$ at least as much credited reward as switching to $w^t_j$ on the excursion. That alternative gives at least $y_j^t$ for large indices. To see this, if all rivals stay inside it gives exactly the return credit. Otherwise its excursion absorption probability is positive by the argument for \eqref{eq:order}, applied with just the outside probabilities of the rivals. Every limit of its conditional reward is then a convex combination of rewards of rival exits evaluated at $(f^B_j(x_{-j}),x_{-j})$. Since $\rho_j(x)\le y_j\le\mu_j$, Lemma~\ref{lm:select} bounds each such reward below by $M_j-\eta/8>y_j$. This proves the assertion, and consequently
+\[
+                       F_j(x^t)+(1-P_t)y_j^t\ge y_j^t .
+\]
+It follows that $R_j\ge y_j$. Thus \eqref{eq:direction} applies to $R-y$.
+
+Because $W(y)\le8$, $y$ is interior to $C$, and projection in $V$ does nothing for large indices. Along the convergent subsequence differentiability gives
+\[
+ \frac{W(V(y^t,x^t))-W(y^t)}{P_t}
+      \ \longrightarrow\ \nabla W(y)\cdot(R-y)\le-\delta/2 .
+\]
+This contradicts the choice of the sequence.
+\end{proof}
+
+\subsection{Zero-mass fixed points and the contradiction}
+
+Fix a sufficiently small $t$ from Lemma~\ref{lm:perturb}. At $x\in X_B$ in a rectangular selection, inside comparisons before the bonus always tie. To be a fixed point of $T^t_y$, each inside mixture $x_{si}$ must therefore be supported on maximizers of $f_{si}^B(x_{-i})-x_{si}$ among inside actions. Taking the scalar product with $x_{si}-f_{si}^B(x_{-i})$ forces the negative squared distance to be nonnegative. Hence $x=f^B(x)$. At this profile the bonus is zero, so feasibility is the only other requirement. In a nonrectangular selection the original feasibility criterion still holds.
+
+At a critical point $s$ with $W(s)<8$, Lemma~\ref{lm:protected} excludes the fixed points in rectangular selections with a lottery. Thus the zero-mass fixed points in rectangular selections are precisely $\bar x^B$ for $B\in\mathcal S(s)$. Every one of them has index one, also at all nearby payoff parameters. Indeed, near $\bar x^B$ and $s$, all outside actions are projected to zero by strictness and the simplex projection formula. Take disjoint small neighborhoods with closures in this region where $\chi_B=1$. Deform the map by straight lines to the constant $\bar x^B$. A fixed point of this homotopy in that closure must lie in $X_B$ by convexity. There the projected mixtures equal $(1-t)x+t\bar x^B$ since the unmodified inside comparisons tie and the bonus has sum zero on each factor. Thus the sole fixed point in the closure throughout the homotopy is $\bar x^B$, with none on the boundary. The index rules in Section~\ref{sec:descent} give one. No other zero-mass fixed points in rectangular selections arise nearby by compactness and continuity.
+
+In each nonrectangular selection, the zero-mass part has index zero at $s$ by Lemma~\ref{lm:vanish}, since the map is unchanged in its neighborhood. As proved in Section~\ref{sec:perturbation}, we can isolate this part in a neighborhood containing no positive-mass fixed points even for nearby parameters. This gives the same index for those parameters by homotopy, and all nearby zero-mass points in the selection remain in the neighborhood by compactness. Adding the contributions verifies both fixed point conditions of Lemma~\ref{lm:descent}.
+
+Take a global minimum $u$ of $W$ on $C$. It has $W(u)<2$ and is interior because $C_0$ is nonempty and the boundary penalty exceeds $20$. By strict decrease all fixed points of $T^t_u$ have zero mass. The total index of all fixed points is one, by straight homotopy of the full self-map of $\calX$ to any constant map. Thus $k(u)=1$ and some $B\in\mathcal S(u)$ exists. The segment from $u$ to its coordinatewise projection onto $C_0$ remains in $D_B$, since $\rho_i(\bar x^B)\le1-2r$. On this segment $\Psi$ never increases and at the start $\Psi(u)<3$, so $W<5$. From that projection proceed along a segment in $C_0$ toward $(c_i)_i$ until reaching the boundary of $D_B$. This is possible because some threshold at $\bar x^B$ exceeds $\mu_i>c_i$. This path lies in $\{W<6\}$ and meets the complement of $D_B$, contradicting Lemma~\ref{lm:descent}. We have proved Theorem~\ref{th:tree}.\hfill$\square$

@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,left=0.91in,right=0.91in,top=0.91in,bottom=0.85in,headheight=15pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,microtype,enumitem,fancyhdr,xcolor,booktabs,array,tabularx}
+\usepackage[scaled=0.92]{helvet}
+\definecolor{ink}{HTML}{142C42}
+\definecolor{sea}{HTML}{006B63}
+\definecolor{quiet}{HTML}{496072}
+\definecolor{paper}{HTML}{E9F4F1}
+\usepackage[pdftitle={Uniform equilibrium payoffs in Lean},colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}STOCHASTIC GAMES}
+\fancyhead[R]{\sffamily\small\color{quiet}Guide to the formal proofs\quad/\quad Lean 4.19.0}
+\fancyfoot[L]{\sffamily\small\color{quiet}Uniform equilibrium payoffs}
+\fancyfoot[R]{\sffamily\small\color{sea}\bfseries\thepage\enspace/\enspace 5}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=3pt,topsep=3pt}
+\newcommand{\lead}[2]{\pdfbookmark[1]{#2}{part\thepage}\noindent{\sffamily\bfseries\small\color{sea}#1}\par\vskip 2pt{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}#2\par}\vskip 5pt}
+\newcommand{\sub}[1]{\par\vskip 5pt{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\cd}[1]{{\small\ttfamily\color{ink}\detokenize{#1}}}
+\newcommand{\strip}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup\smallskip}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\statevec}{S\to(I\to\R)}
+\raggedbottom
+\begin{document}
+\color{ink}
+\lead{01 \quad THE CLAIM}{Uniform equilibrium payoffs in Lean}
+\strip{\textbf{Claim (a).} Every finite stochastic game in the question has a uniform equilibrium payoff. An independent proof establishes the one-live-state result and its quitting-game corollary.}
+
+Let $I$ be a finite set of players and $S$ a finite state space. Each $A_i$ is finite and nonempty. Write $A=\prod_{i\in I}A_i$. The reward array $r:S\times A\to\R^I$ is arbitrary. Each $q(\cdot\mid s,a)$ is a nonnegative real vector of mass one on $S$. After observing the history and current state, players randomize independently and simultaneously.
+
+\sub{One target for all tolerances}
+Write $\gamma_k^i(z,\sigma)$ for player $i$'s expected average of the first $k$ rewards under profile $\sigma$ from initial state $z$. For a strategy $\pi$ of player $i$, write $\sigma[i\leftarrow\pi]$ for the profile with that player's rule replaced at every history. The statement is
+\[
+\begin{gathered}
+ \exists\,g:S\to\R^I\quad
+ \forall\,\eps>0\quad
+ \exists\,\sigma,\ K\ge 1\quad
+ \forall\,k\ge K,\ z\in S,\ i\in I,\\
+ \big|\gamma_k^i(z,\sigma)-g_i(z)\big|\le\eps
+ \quad\text{and}\quad
+ \forall\,\pi,\quad \gamma_k^i(z,\sigma[i\leftarrow\pi])\le g_i(z)+\eps .
+\end{gathered}
+\]
+The threshold is an integer. Both the profile and every deviation may depend on the full public history. The deviation is quantified after the horizon. The profile and threshold must work simultaneously for all initial states.
+
+\sub{Which declarations to read}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.46\linewidth}X@{}}
+\toprule
+\textbf{Theorem}&\textbf{Scope}\\
+\midrule
+\cd{PublicGame.uniform}&General game in the finite trajectory model.\\
+\cd{SG.Game.uniform_explicit}&Same result with recursive expected totals.\\
+\cd{PublicGame.OneLive.uniform}&One live state with a unique safe pure profile.\\
+\cd{PublicGame.Quitting.immediate}&Boolean actions and permanent rewards paid starting on the first quitting move.\\
+\cd{Dated.general}&Literal $n\ge3$ specialization, with strategies taking time-indexed observation arrays.\\
+\bottomrule
+\end{tabularx}
+
+The general proof accepts any finite player type. The one-live-state proof accepts every finite nonempty player type. Neither proof claims stationary equilibrium. The example on page 4 rules it out for small errors.
+
+\newpage
+\lead{02 \quad CORRESPONDENCE}{What is a legal history?}
+For this page index time by $t=0,\ldots,k-1$. A public history at $t$ consists of
+\[
+ h_t=\big((z_0,a_0),\ldots,(z_{t-1},a_{t-1})\big)
+ \qquad\text{and the current state }z_t.
+\]
+A rule assigns probabilities $\sigma_i(b\mid h_t,z_t)$ to all $b\in A_i$. Nonnegativity and unit mass are imposed for every input, even at probability-zero histories. There is no signal shared between players other than the observed public history and current state.
+
+\sub{The direct finite sum}
+Fix $z_0=z$. A trajectory $\omega$ records $k$ pairs $(a_t,z_{t+1})$. The weight and expected payoff are
+\[
+ w(\omega)=\prod_{t=0}^{k-1}\left(q(z_{t+1}\mid z_t,a_t)
+       \prod_{i\in I}\sigma_i(a_{t,i}\mid h_t,z_t)\right),
+ \qquad
+ \gamma_k^i(z,\sigma)=\sum_\omega w(\omega)\,
+          \frac{\sum_{t=0}^{k-1}r_i(z_t,a_t)}{k}.
+\]
+The last successor state is included in the probability calculation. Its draw sums to one. The file \cd{GameTheory/Specification/Model.lean} gives the definitions. The theorem \cd{PublicGame.weights} proves by induction that the weights sum to one for every legal profile and transition array, with the empty trajectory having weight one.
+
+\sub{The recursion in the existence proofs}
+Let $V_k^i$ denote the expected sum at horizon $k$. Define $\sigma^{z,a}$ by prefixing $(z,a)$ to the subsequent public history. Partition the trajectories of length $k+1$ by their first pair $(a,u)$. Each remaining weight is the trajectory weight from $u$ under $\sigma^{z,a}$. The reward splits into the first reward and a tail sum. Normalization of the tail gives
+\[
+ V_{k+1}^i(z,\sigma)=
+ \sum_{a\in A}\left(\prod_j\sigma_j(a_j\mid [],z)\right)
+ \left(r_i(z,a)+\sum_{u\in S}q(u\mid z,a)V_k^i(u,\sigma^{z,a})\right),
+ \qquad V_0^i=0 .
+\]
+This proves equality of the two payoff calculations by induction. Replacing the rule of $i$ commutes with packing the probability arrays into Lean's probability vectors. It also commutes with passing to the corresponding continuation rule.
+
+\sub{Two checks of the model}
+\cd{HistoryAudit.lean} gives a strategy $t+1$ observed states and $t$ previous moves. Pairing the first $t$ states with their actions and keeping the last state separate gives a bijection with the list representation. This version sums over the state and action arrays separately.
+
+\cd{ConditionalAudit.lean} starts with distributions on prefixes. They agree under truncation. At positive-probability histories the conditional action law is the product of the players' choices. After any positive-probability move the draw follows $q$. Extensions of a zero-mass prefix have mass zero by nonnegativity. Induction then gives the unique law above.
+
+\strip{\cd{PublicGame.same_payoff}, \cd{Dated.same_target} and \cd{Conditional.same_target} prove equivalence for \emph{each} $g$, preserving all unilateral behavior deviations.}
+
+\newpage
+\lead{03 \quad READING THE PROOFS}{How the two proofs fit together}
+\sub{General stochastic games}
+The proof normalizes rewards and inducts on the number of states still treated as live. A terminal state repeats forever with a fixed reward. Initially the terminal set may be empty. Punishment levels $m_i(s)$ are constructed from a discounted equation in which the opponents choose independent mixed actions.
+
+\textbf{The finite-data alternative.} In \cd{SG.Game.finite_alternative} all rewards lie in $[0,1]$. For any designated set $T$ of terminal states at least one of the following conclusions holds.
+\begin{enumerate}
+\item A nonempty set of live states supports products that keep play in the set. Their invariant law gives a reward vector $v$. At each such state, every unilateral pure change of action gives an expected next punishment level at most the player's coordinate of $v$. At any positive slack there are also lists of staying products satisfying the relaxed tests and permitting travel between every pair of states. One entry for each possible destination suffices.
+\item At any positive tolerance there are bounded public plans stopping on entry into $T$ or at failure. Failure is rare under prescribed play. If the plan ends at state $s$, its credit is $m(s)$, equal to the permanent reward on $T$. The credit gain from any unilateral reply is at most the tolerance. The theorem \cd{SG.Plan.best_iff} identifies the exact test by backward maximization over individual actions.
+\end{enumerate}
+
+\textbf{Where existence enters.} A positive lower bound on the costs of admissible finite trees leads to smooth functions of payoff promises. The proof selects products at a common minimum and follows connected pieces of sublevel sets. The difficult case is a meeting of two such pieces while states can also be discarded. The theorem \cd{SG.Game.crossing} handles the meeting. It supplies the premise of \cd{SG.Game.uniform_of_crossing} without a hypothesis on the game. The count used here is built by oriented sums on grids. Only its required additivity, normalization and continuation properties are used.
+
+\textbf{Implementation.} Travel, long blocks and public tests implement the first alternative. The second uses finite plans followed by punishments on failure. In both cases the estimates on total rewards have an additive constant independent of the horizon and the reply. Division by the horizon and compactness yield the required single payoff vector.
+
+\sub{Independent proof for one live state}
+Exactly one pure profile keeps play live with certainty. Every other pure profile has a positive probability of absorption. In the nontrivial branch the proof minimizes the cost of finite chains of promises. A final leaf costs one, a change of promise costs its distance, and an allowed step multiplies the remaining cost by its survival probability. A continuation argument based on Brouwer's theorem rules out a positive minimum. A cutoff and failure assignment convert arbitrarily cheap plans to behavior strategies.
+
+\strip{The short proof uses 21 project modules. Its imports exclude the multistate construction. See \cd{ProofPaths.txt} and the two proof maps in \cd{README.md}.}
+
+\newpage
+\lead{04 \quad A QUANTITATIVE TEST}{A game that needs nonstationary play}
+\small
+Consider the three-player game of \href{https://doi.org/10.1007/BF01263273}{Flesch, Thuijsman and Vrieze}. Use indices modulo three. Live rewards are zero, including the move on which someone quits. After that move, rewards are permanent. If only $i$ quits, the reward in order $(i,i+1,i+2)$ is $(1,3,0)$. If precisely $i,i+1$ quit, it is $(1,0,1)$ in that order. If all quit, it is zero. All continuing repeats the live state.
+
+\sub{Why tolerance $1/48$ cannot be stationary}
+Suppose the inequalities on page 1 hold at $\eps\le 1/48$ with live quit probabilities $p_j$ constant on the possible live histories. For player $i$ put $a=p_{i-1}$, $b=p_{i+1}$, $c=p_i$ and let $g$ be that player's live target. Write
+\[
+ h=a+b-ab,\qquad D=c+(1-c)h,\qquad Q=1-a,\qquad A=a(3-2b).
+\]
+Quitting yields expected permanent reward $Q$. Continuing gives absorption probability $h$ and expected permanent reward times its absorption indicator $A$. Thus the unconditional reward times the absorption indicator is $C=cQ+(1-c)A$ and $0\le C\le3D$.
+
+The honest expected total $U_k$ satisfies $U_0=0$ and $U_{k+1}=kC+(1-D)U_k$. Hence $E_k=kC-DU_k$ satisfies $E_0=0$ and $E_{k+1}=C+(1-D)E_k$, so $0\le E_k\le3$ by induction. The same estimate holds after fixing either constant pure reply. Divide by $k$ and let $k$ grow. The honest lower bound and the two deviation bounds yield
+\[
+ D(g-\eps)\le C,\qquad Q\le g+\eps,\qquad A\le h(g+\eps).
+\]
+If all $p_j=0$, the honest payoff is zero, forcing $g\le\eps$, whereas $1\le g+\eps$. Thus $M=\max_j p_j>0$. Since $D\le3M$ and $h\le2M$, for $B(a,b)=A-hQ=2a-b+a^2(1-b)$ we obtain
+\[
+ (1-c)B=C-DQ\ge-2\eps D\ge-M/8,\qquad
+ cB=DA-hC\le2\eps hD\le M^2/4.
+\]
+Choose $i$ with $c=M$. At player $i+1$, the second inequality gives $bB(M,a)\le M^2/4$. As $B(M,a)\ge M$, this gives $b\le M/4$. At $i$ we have $2a-b\le B(a,b)\le M/4$, so $a\le M/4$. Finally $B(b,M)\le3b-M\le-M/4$ and $1-a\ge3/4$. At player $i-1$ the first inequality now requires $-M/8\le(1-a)B(b,M)\le-3M/16$, impossible.
+
+\sub{An explicit solution}
+At phase $j$ only $j$ may quit, with probability $1/2$. After continuation advance to $j+1$. Assign values $V_j=(1,2,1)$ in cyclic order from $j$. If the deviating player quits with probability $t$, the expected permanent reward on stopping plus the surviving next-phase value, in that player's coordinate, is respectively $1$, $2-3t/2$ or $1$ for positions $j$, $j+1$ or $j+2$. These bounds are tight under honest play. Induction using the same first-move recursion bounds every deviating expected total by $kV_j^i$. The honest deficit at horizon $k+1$ is $V_j^i$ plus half the next-phase deficit at horizon $k$, hence is in $[0,4]$. This proves the claim with average error at most $4/k$. See \cd{SG.FTV.cyclic} and \cd{SG.FTV.obstruction}.
+\normalsize
+
+\newpage
+\lead{05 \quad VERIFICATION}{How to repeat the checks}
+The source archive pins the compiler and the library revisions. With Git and \href{https://github.com/leanprover/elan}{elan} installed, run the following from the directory containing \cd{lean-toolchain}.
+\strip{\cd{sh verify.sh --cache}\par\cd{python3 proof_paths.py}}
+
+The first command builds the project, checks the audit files and runs two kernel replays. It downloads the dependency cache on the first run. The second checks the source import graph. To follow references from the compiled proof terms, open \cd{ProofBrowser.html} locally.
+
+\sub{What the reports verify}
+\begin{itemize}[leftmargin=1.45em,itemsep=4pt,topsep=3pt]
+\item \textbf{Lean.} The project consists of 233 modules, including the three vendored modules for the fixed point theorem for a cube. The proof sources contain no admissions. The only axioms in the selected theorem dependencies are propositional extensionality, classical choice and quotient soundness.
+\item \textbf{Kernel replay.} The first replay checks the mathematical declarations of the project against the external libraries. The second begins with an empty environment and checks the full dependencies of 21 selected theorems, including the required core and mathlib declarations. See \cd{Replay.txt}, \cd{Fresh.txt} and \cd{targets.txt}.
+\item \textbf{Independent type checking.} \href{https://github.com/ammkrn/nanoda_lib}{Nanoda}, a Rust implementation, checked 45,982 exported declarations with no errors. Its configuration forbids any additional axiom. The exported format also records associated declarations of inductive types. A separate test changed one proof in a copy of the export. Nanoda rejected that copy.
+\item \textbf{A further cross-check.} \href{https://github.com/digama0/lean4lean}{Lean4Lean} passed all 233 modules in per-module mode. Its optional from-scratch run stopped at the built-in \cd{Nat.gcd}. A file containing only \cd{import Init} reproduced the same error. The successful replay from an empty environment used Lean's own kernel.
+\end{itemize}
+
+\sub{Scope of the formal claim}
+The checked result is existence. The arguments in the two papers were adapted for Lean. In particular the general proof uses a cubical count, the short proof uses separation of parts of a fixed point set, and the punishment proof uses estimates for positive polynomial expressions. The project does not claim to verify every step of the manuscripts' prose or the appendix on algorithmic search with algebraic input.
+
+The cube fixed point proof is a port of \href{https://github.com/harfe/fixed-point-theorems-lean4/tree/11a9f041246d28374edae384241757f9a0cbd5e4}{harfe's MIT-licensed Lean development}. The source and license are included. See \cd{Verification.md} for exact tool revisions, commands and the negative control. External checkers are optional for rebuilding the proofs in Lean.
+\end{document}
+

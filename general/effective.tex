@@ -1,0 +1,47 @@
+\section{Checking the alternative and finding approximations}\label{app:effective}
+
+This appendix describes a consequence for real algebraic input data, including rational games. Only the results already proved and effective quantifier elimination over the reals are used. No search over the smooth costs of the existence proof is required.
+
+\begin{proposition}\label{prop:effective}
+With real algebraic input, assertion \ref{alt:stay} of Theorem~\ref{thm:alt} is decidable. At each rational tolerance $\eps>0$ one can find a target $G^\eps$, a finite description of behavior strategies, and a horizon $K$ satisfying the two inequalities of Theorem~\ref{thm:main} at that tolerance with $G^\eps$ in place of $G$. The description computes algebraic probabilities at each supplied finite history.
+\end{proposition}
+
+The searches may return different targets $G^\eps$ with no convergence guarantee. Compactness in the main proof supplies a common target by taking a subsequence.
+
+\begin{proof}
+We may normalize into $[2r,1-2r]$ using rational coefficients, changing the tolerance accordingly. The discounted fixed point equations and the definition of the limit $m$ by quantified inequalities give first-order formulas over the reals with algebraic coefficients. A unique real number defined this way is algebraic, by quantifier elimination and the univariate sign description. It can be found by real algebraic arithmetic or by enumeration of algebraic numbers with the defining test.
+
+For \ref{alt:stay}, enumerate the nonempty subsets $B$ of $L$. It suffices to consider lists of length at most $|B|$ at each state, since one can retain a witnessing product for each outgoing arrow. One can pad the lists with $x_s$. Strong connectivity is a finite Boolean condition on positive entries, by considering simple paths. Thus the products, invariance, payoff bounds and existence of lists for every $\xi>0$ all use a first-order formula. This proves decidability. Whenever the assertion holds, one can also find algebraic witnesses $x_s,\pi^*,v^*$ and, at any positive rational $\xi$, suitable algebraic lists. Indeed after eliminating the quantifiers following these existential choices, a nonempty semialgebraic set over the real algebraic numbers has an algebraic point, by quantifier elimination for real closed fields. Enumeration with the formula test suffices.
+
+If \ref{alt:stay} fails, search for finite plans from all states with the two errors in \ref{alt:exit} below given positive rational bounds. Enumerate finite trees and rational prescriptions by total encoding length. On a fixed tree the honest expectation, the probability of failure and the maximal deviation credit are continuous in the prescriptions. For the latter quantity use the maximum over a finite set of pure plans, equivalently backward maximization at each history. Assertion \ref{alt:exit} therefore guarantees success, taking strict tolerances and approximating the probabilities while keeping their supports. The assignments in Lemma~\ref{lm:identify} can be found by testing the finitely many possibilities against pure plans. The same applies to any individual travel assignment. These steps use only real algebraic comparisons.
+
+\paragraph{Punishments.}
+For clarity, the constants used in Lemma~\ref{lm:minmax} can also be chosen effectively. Take positive rational $\epsilon<1/3$ there, seeking accuracy $3\epsilon$. Search over rational $p>1$ and integers $D>3$ for
+\[
+ \norm{u_{\lambda(0)}-m_i}
+       +\frac{D^{1-p}}{(p-1)(1-D^{-p})}\le\epsilon
+\]
+and, for $x\le0$ and $x_j\le1$, $|x_j-x|\le2$ for $j=1,2$,
+\[
+ \norm{u_{\lambda(x_1)}-u_{\lambda(x)}}+
+           2|a(x_2)-a(x)|\le(\epsilon/2)a(x).
+\]
+Here $u_\lambda$ is for the player being punished, and $a,\lambda(\cdot)$ are the functions of Section~\ref{sec:punishment}. For fixed rational $p$ the tests are first-order and the estimates there guarantee success. The first fraction bounds $B(0)$ by direct integration. The second test bounds both the change of discounted vector and the integral error on a segment of length at most two. Since $Y_1\le2$, a horizon of $\lceil 2/(\epsilon a(0))\rceil$ suffices. The running variable $X_t$ stays algebraic at all finite histories, and one can choose a minimizing tuple at every stage by the algebraic witness argument.
+
+\paragraph{Live play.}
+In Section~\ref{sec:play} a solution of each bias equation can be found by linear algebra. The irreducible classes, weights and integer part lengths can all be computed using algebraic comparisons. Take $L_0$ from a geometric series bound on \eqref{eq:timeout}. In the dyadic alarm estimate the sum for $b\ge b_0$ is at most $4n D_0^2\,2^{-b_0}/\xi^2$. Choose $b_0$ to make this at most $\xi/2$, then choose $M_0$ to bound the finite initial sum by $\xi/2$.
+
+Here are explicit bounds for the horizon choice. Write $D_*=\max_{i\in N,\,1\le j\le h}\max_{s\in B_j}|d_i^j(s)|$, taking the maximum over all players, classes and states in the indicated class. For any $k\ge1$ put
+\[
+   l_k=2+8h+(8k)^{1/4},\qquad
+   N_k=h l_k,\qquad T_k=h l_k(L_0+l_k).
+\]
+At most $l_k$ cycles have begun by time $k$ before switching, since for $j\ge 8h$ completed cycles the prescribed live lengths total at least $j^4/4-hj\ge j^4/8$. Thus there are at most $N_k$ parts and $T_k$ travel stages. The benchmark error is at most $T_k+h l_k+l_k^3$ for any prefix, by rounding and the last incomplete cycle. The additional cost for arbitrary travel rewards and the bias endpoints is at most $T_k+2D_* N_k$. If $K_\xi$ bounds the punishment thresholds, the error terms beyond the multiples of $\xi$ in both live estimates are consequently bounded by
+\[
+       \frac{2T_k+h l_k+l_k^3+2D_*N_k+M_0+D_0+1+K_\xi}{k}.
+\]
+This is decreasing to zero, as is seen by expanding the numerator into nonnegative multiples of powers of $k$ with exponents at most $3/4$. A sufficient $K$ is found by integer search.
+
+Finally in the case \ref{alt:stay} replace $B$ by terminals at the algebraic vector $v^*$ and recurse as in Section~\ref{sec:play}, allotting, for example, one third of the current tolerance to each solution and one third to the short-horizon error. In case \ref{alt:exit} use the honest expected credits of the finite plans as targets and the explicit bounds in that section. This gives the asserted descriptions. A travel assignment need only be computed when its trip begins and has a finite search for each trip. All choices by enumeration can use a fixed order, so the strategies are functions of public histories.
+\end{proof}
+

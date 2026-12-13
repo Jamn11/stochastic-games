@@ -1,0 +1,120 @@
+def SG.Game.Normal : {I S : Type} → {A : I → Type} → [inst : Fintype S] → SG.Game S A → Prop :=
+fun {I S} {A} [Fintype S] G => ∀ (s : S) (a : SG.Joint A) (i : I), G.r s a i ∈ Set.Icc 0 1
+def SG.Game.AbsorbingOn : {I S : Type} → {A : I → Type} → [inst : Fintype S] → SG.Game S A → Set S → Prop :=
+fun {I S} {A} [Fintype S] G T => ∀ s ∈ T, ∃ v, G.Terminal s v
+def SG.Game.Test : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] →
+          [inst_3 : Fintype S] → SG.Game S A → (S → I → ℝ) → S → SG.Profile A → (I → ℝ) → ℝ → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G m s x v e =>
+  ∀ (i : I) (b : A i),
+    ((SG.joint (Function.update x i (SG.Law.dirac b))).avg fun a => (G.q s a).avg fun t => m t i) ≤ v i + e
+def SG.Game.Legal : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] →
+          [inst_3 : Fintype S] → SG.Game S A → Set S → (S → I → ℝ) → (I → ℝ) → ℝ → S → SG.Profile A → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G B m v e s x =>
+  G.Stays B s x ∧ G.Test m s x v e
+def SG.Game.ListedMoves : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] →
+          [inst_3 : Fintype S] → SG.Game S A → (B : Set S) → (S → ↑B → SG.Profile A) → S → S → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G B L s t =>
+  s ∈ B ∧ t ∈ B ∧ ∃ j, 0 < ↑(G.trans s (L s j)) t
+def SG.Game.FiniteLive : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] → [inst : DecidableEq I] → [inst : Fintype S] → SG.Game S A → Set S → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] G T m =>
+  ∃ B v x p,
+    B.Nonempty ∧
+      B ⊆ Tᶜ ∧
+        (∀ (s : S), 0 < ↑p s → s ∈ B) ∧
+          G.Invariant x p ∧
+            (∀ s ∈ B, G.Legal B m v 0 s (x s)) ∧
+              (∀ (i : I), (p.avg fun s => (SG.joint (x s)).avg fun a => G.r s a i) = v i) ∧
+                ∀ (e : ℝ),
+                  0 < e →
+                    ∃ L,
+                      (∀ s ∈ B, ∀ (j : ↑B), G.Legal B m v e s (L s j)) ∧
+                        ∀ s ∈ B, ∀ t ∈ B, Relation.ReflTransGen (G.ListedMoves B L) s t
+def SG.Plan.Until : {I S : Type} →
+  {A : I → Type} → [inst : (i : I) → Fintype (A i)] → Set S → SG.Plan S A → S → ℕ → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] T x x_1 x_2 =>
+  SG.Plan.brecOn (motive := fun x => S → ℕ → Prop) x
+    (fun x f x_3 x_4 =>
+      (match (motive := (x : SG.Plan S A) → S → ℕ → SG.Plan.below (motive := fun x => S → ℕ → Prop) x → Prop) x, x_3,
+          x_4 with
+        | SG.Plan.stop, x, x_5 => fun x => True
+        | SG.Plan.play x tail, s, n => fun x => s ∉ T ∧ ∃ k < n, ∀ (a : SG.Joint A) (t : S), x.1 a t t k)
+        f)
+    x_1 x_2
+def SG.Plan.best : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst_1 : Fintype I] →
+        [inst_2 : DecidableEq I] →
+          [inst_3 : Fintype S] →
+            [inst_4 : ∀ (j : I), Nonempty (A j)] → SG.Game S A → I → (S → ℝ) → SG.Plan S A → S → ℝ :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] [∀ (j : I), Nonempty (A j)] G i f x
+    x_1 =>
+  SG.Plan.brecOn (motive := fun x => S → ℝ) x
+    (fun x f_1 x_2 =>
+      (match (motive := (x : SG.Plan S A) → S → SG.Plan.below (motive := fun x => S → ℝ) x → ℝ) x, x_2 with
+        | SG.Plan.stop, s => fun x => f s
+        | SG.Plan.play x tail, s => fun x_3 =>
+          SG.maximum fun b =>
+            (SG.joint (Function.update x i (SG.Law.dirac b))).avg fun a => (G.q s a).avg fun t => x_3.1 a t t)
+        f_1)
+    x_1
+def SG.Game.FiniteExits : {I S : Type} →
+  {A : I → Type} →
+    [inst : (i : I) → Fintype (A i)] →
+      [inst : Fintype I] →
+        [inst : DecidableEq I] →
+          [inst : Fintype S] → [inst_1 : ∀ (i : I), Nonempty (A i)] → SG.Game S A → Set S → (S → I → ℝ) → Prop :=
+fun {I S} {A} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S] [∀ (i : I), Nonempty (A i)] G T m =>
+  ∀ (e : ℝ),
+    0 < e →
+      ∃ n P,
+        ∀ (s : S),
+          SG.Plan.Until T (P s) s n ∧
+            SG.Plan.mean G (P s) s (SG.failAt T) ≤ e ∧
+              ∀ (i : I), SG.Plan.best G i (fun t => m t i) (P s) s ≤ SG.Plan.credit G (P s) s m i + e
+SG.Plan.stop_mean {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} (ht : G.AbsorbingOn T) (P : SG.Plan S A) (s : S) (f : S → ℝ) :
+  SG.Plan.mean G (SG.Plan.stopAt T P s) s f = SG.Plan.mean G P s f
+SG.Plan.stop_response {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} (ht : G.AbsorbingOn T) (P : SG.Plan S A) (s : S) (i : I) (π : SG.Reply S A i)
+  (f : S → ℝ) : SG.Plan.response G (SG.Plan.stopAt T P s) s i π f = SG.Plan.response G P s i π f
+SG.Plan.best_pure {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (j : I), Nonempty (A j)] (G : SG.Game S A) (i : I) (f : S → ℝ) (P : SG.Plan S A) (s : S) :
+  ∃ π, SG.Plan.Pure π ∧ SG.Plan.response G P s i π f = SG.Plan.best G i f P s
+SG.Plan.best_iff {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (j : I), Nonempty (A j)] (G : SG.Game S A) (i : I) (f : S → ℝ) (P : SG.Plan S A) (s : S) (w : ℝ) :
+  SG.Plan.best G i f P s ≤ w ↔ ∀ (π : SG.Reply S A i), SG.Plan.response G P s i π f ≤ w
+SG.Game.finiteLive_iff {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} {m : S → I → ℝ} : G.FiniteLive T m ↔ G.StaysSome T m
+SG.Game.finiteExits_iff {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  {G : SG.Game S A} {T : Set S} [∀ (i : I), Nonempty (A i)] (ht : G.AbsorbingOn T) {m : S → I → ℝ} :
+  G.FiniteExits T m ↔ G.Exits T m
+SG.Game.full_continuation {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] (G : SG.Game S A) : G.Continuation
+SG.Game.full_alternative {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] (G : SG.Game S A) (hb : G.Normal) (T : Set S) (ht : G.AbsorbingOn T) :
+  G.Alternative T G.level
+SG.Game.finite_alternative {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] (G : SG.Game S A) (hb : G.Normal) (T : Set S) (ht : G.AbsorbingOn T) :
+  G.Terminals T G.level ∧ (G.FiniteLive T G.level ∨ G.FiniteExits T G.level)
+SG.Game.finite_live {I S : Type} {A : I → Type} [(i : I) → Fintype (A i)] [Fintype I] [DecidableEq I] [Fintype S]
+  [∀ (i : I), Nonempty (A i)] [Nonempty S] (G : SG.Game S A) (hb : G.Normal) : G.FiniteLive ∅ G.level
+'SG.Plan.best_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.full_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.finite_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SG.Game.finite_live' depends on axioms: [propext, Classical.choice, Quot.sound]

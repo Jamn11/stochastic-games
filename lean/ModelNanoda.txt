@@ -1,0 +1,394 @@
+def Dated.Move :
+  forall {I : Type 0}, (I → Type 0) → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) => forall (i : I), A i
+
+def Dated.Rule (S : Type 0) : forall {I : Type 0}, (I → Type 0) → I → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) (i : I) =>
+  forall (t : Nat),
+  (Fin (HAdd.hAdd t (OfNat.ofNat 1)) → S) → (Fin t → Dated.Move A) → A i → Real
+
+def Dated.Profile (S : Type 0) : forall {I : Type 0}, (I → Type 0) → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) => forall (i : I), Dated.Rule S A i
+
+def Dated.Legal :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.102 : (forall (i : I), Fintype (A i))]
+    (i : I),
+  Dated.Rule S A i → Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.102 : (forall (i : I), Fintype (A i))]
+    (i : I) (π : Dated.Rule S A i) =>
+  forall (t : Nat) (states : Fin (HAdd.hAdd t (OfNat.ofNat 1)) → S) (actions : Fin t → Dated.Move A),
+  And (forall (b : A i), LE.le (OfNat.ofNat 0) (π t states actions b))
+    (Eq (Finset.sum Finset.univ (fun (b : A i) => π t states actions b)) (OfNat.ofNat 1))
+
+def Dated.states :
+  forall {S : Type 0} {k : Nat}, S → (Fin k → S) → Fin (HAdd.hAdd k (OfNat.ofNat 1)) → S :=
+  fun {S : Type 0} {k : Nat} (z : S) (y : Fin k → S) => Fin.cons z y
+
+def Dated.chance :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.196 : Fintype I],
+  (S → Dated.Move A → S → Real) → Dated.Profile S A → (forall {k : Nat},
+  S → (Fin k → S) → (Fin k → Dated.Move A) → Real) :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.196 : Fintype I]
+    (q : S → Dated.Move A → S → Real) (σ : Dated.Profile S A) {k : Nat} (z : S) (y : Fin k → S)
+    (a : Fin k → Dated.Move A) =>
+  Finset.prod Finset.univ
+    (fun (t : Fin k) =>
+    HMul.hMul (q (Dated.states z y (Fin.castSucc t)) (a t) (y t))
+      (Finset.prod Finset.univ
+        (fun (i : I) =>
+        σ i (Fin.val t)
+          (fun (j : Fin (HAdd.hAdd (Fin.val t) (OfNat.ofNat 1))) => Dated.states z y (Fin.castLE _ j))
+          (fun (j : Fin (Fin.val t)) => a (Fin.castLE _ j)) (a t i))))
+
+def Dated.gamma :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.308 : Fintype I]
+    [inst._@.HistoryAudit._hyg.311 : DecidableEq I] [inst._@.HistoryAudit._hyg.314 : Fintype S]
+    [inst._@.HistoryAudit._hyg.317 : (forall (i : I), Fintype (A i))],
+  (S → Dated.Move A → I → Real) → (S → Dated.Move A → S → Real) → Nat → S → Dated.Profile
+      S A →
+  I → Real :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.308 : Fintype I]
+    [inst._@.HistoryAudit._hyg.311 : DecidableEq I] [inst._@.HistoryAudit._hyg.314 : Fintype S]
+    [inst._@.HistoryAudit._hyg.317 : (forall (i : I), Fintype (A i))] (r : S → Dated.Move A → I → Real)
+    (q : S → Dated.Move A → S → Real) (k : Nat) (z : S) (σ : Dated.Profile S A) (i : I) =>
+  HDiv.hDiv
+    (Finset.sum Finset.univ
+      (fun (y : Fin k → S) =>
+      Finset.sum Finset.univ
+        (fun (a : Fin k → Dated.Move A) =>
+        HMul.hMul (Dated.chance q σ z y a)
+          (Finset.sum Finset.univ (fun (t : Fin k) => r (Dated.states z y (Fin.castSucc t)) (a t) i)))))
+    (Nat.cast k)
+
+def Dated.Payoff :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.436 : Fintype I]
+    [inst._@.HistoryAudit._hyg.439 : DecidableEq I] [inst._@.HistoryAudit._hyg.442 : Fintype S]
+    [inst._@.HistoryAudit._hyg.445 : (forall (i : I), Fintype (A i))],
+  (S → Dated.Move A → I → Real) → (S → Dated.Move A → S → Real) → (S → I → Real) →
+  Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.436 : Fintype I]
+    [inst._@.HistoryAudit._hyg.439 : DecidableEq I] [inst._@.HistoryAudit._hyg.442 : Fintype S]
+    [inst._@.HistoryAudit._hyg.445 : (forall (i : I), Fintype (A i))] (r : S → Dated.Move A → I → Real)
+    (q : S → Dated.Move A → S → Real) (g : S → I → Real) =>
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (σ : Dated.Profile S A) =>
+    Exists
+      (fun (K : Nat) =>
+      And (LT.lt (OfNat.ofNat 0) K)
+        (And (forall (i : I), Dated.Legal i (σ i))
+          (forall (z : S) (i : I) (k : Nat),
+          LE.le K k → And (LE.le (abs (HSub.hSub (Dated.gamma r q k z σ i) (g z i))) ε)
+            (forall (π : Dated.Rule S A i),
+            Dated.Legal i π → LE.le (Dated.gamma r q k z (Function.update σ i π) i)
+              (HAdd.hAdd (g z i) ε))))))
+
+def PublicGame.Rule (S : Type 0) : forall {I : Type 0}, (I → Type 0) → I → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) (i : I) => List (Prod S (PublicGame.Actions A)) → S → A i → Real
+
+def PublicGame.Allowed :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Specification.Model._hyg.261 : (forall (i : I), Fintype (A i))] (i : I),
+  PublicGame.Rule S A i → Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Specification.Model._hyg.261 : (forall (i : I), Fintype (A i))] (i : I)
+    (π : PublicGame.Rule S A i) =>
+  forall (hist : List (Prod S (PublicGame.Actions A))) (s : S),
+  PublicGame.Probability (π hist s)
+
+def PublicGame.Transitions :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.293 : Fintype S],
+  (S → PublicGame.Actions A → S → Real) → Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.293 : Fintype S]
+    (q : S → PublicGame.Actions A → S → Real) =>
+  forall (s : S) (a : PublicGame.Actions A),
+  PublicGame.Probability (q s a)
+
+def PublicGame.weight :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.334 : Fintype I]
+    {k : Nat},
+  (S → PublicGame.Actions A → S → Real) → PublicGame.Strategies S A → S → PublicGame.Play S A
+      k →
+  Real :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.334 : Fintype I]
+    {k : Nat} (q : S → PublicGame.Actions A → S → Real) (σ : PublicGame.Strategies S A) (z : S)
+    («ω» : PublicGame.Play S A k) =>
+  Finset.prod Finset.univ
+    (fun (t : Fin k) =>
+    HMul.hMul
+      (Finset.prod Finset.univ
+        (fun (i : I) =>
+        σ i (PublicGame.past z «ω» t) (PublicGame.current z «ω» t) (Prod.fst («ω» t) i)))
+      (q (PublicGame.current z «ω» t) (Prod.fst («ω» t)) (Prod.snd («ω» t))))
+
+def PublicGame.average :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.504 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.507 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.510 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.513 : (forall (i : I), Fintype (A i))],
+  (S → PublicGame.Actions A → I → Real) → (S → PublicGame.Actions A → S → Real) → Nat →
+  S → PublicGame.Strategies S A → I → Real :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.504 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.507 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.510 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.513 : (forall (i : I), Fintype (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real) (k : Nat)
+    (z : S) (σ : PublicGame.Strategies S A) (i : I) =>
+  Finset.sum Finset.univ
+    (fun («ω» : PublicGame.Play S A k) =>
+    HMul.hMul (PublicGame.weight q σ z «ω») (HDiv.hDiv (PublicGame.rewards r z i «ω») (Nat.cast k)))
+
+def PublicGame.UniformPayoff :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.595 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.598 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.601 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.604 : (forall (i : I), Fintype (A i))],
+  (S → PublicGame.Actions A → I → Real) → (S → PublicGame.Actions A → S → Real) → (S → I →
+    Real) →
+  Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.595 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.598 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.601 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.604 : (forall (i : I), Fintype (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real)
+    (g : S → I → Real) =>
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (σ : PublicGame.Strategies S A) =>
+    Exists
+      (fun (K : Nat) =>
+      And (forall (i : I), PublicGame.Allowed i (σ i))
+        (And (LT.lt (OfNat.ofNat 0) K)
+          (forall (k : Nat),
+          LE.le K k → (forall (z : S) (i : I),
+          And (LE.le (abs (HSub.hSub (PublicGame.average r q k z σ i) (g z i))) ε)
+            (forall (π : PublicGame.Rule S A i),
+            PublicGame.Allowed i π → LE.le (PublicGame.average r q k z (Function.update σ i π) i)
+              (HAdd.hAdd (g z i) ε)))))))
+
+def Conditional.Laws (S : Type 0) : forall {I : Type 0}, (I → Type 0) → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) => forall (k : Nat), PublicGame.Play S A k → Real
+
+def Conditional.extend :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat},
+  PublicGame.Play S A k → PublicGame.Actions A → S → PublicGame.Play S A
+    (HAdd.hAdd k (OfNat.ofNat 1)) :=
+  fun {I S : Type 0} {A : I → Type 0} {k : Nat} (h : PublicGame.Play S A k) (a : PublicGame.Actions A)
+    (s : S) =>
+  Fin.snoc h (Prod.mk a s)
+
+def Conditional.now :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat}, S → PublicGame.Play S A k → S :=
+  fun {I S : Type 0} {A : I → Type 0} {k : Nat} (z : S) (h : PublicGame.Play S A k) =>
+  Fin.cons z (fun (t : Fin k) => Prod.snd (h t)) (Fin.last k)
+
+def Conditional.history :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat},
+  S → PublicGame.Play S A k → List (Prod S (PublicGame.Actions A)) :=
+  fun {I S : Type 0} {A : I → Type 0} {k : Nat} (z : S) (h : PublicGame.Play S A k) =>
+  List.ofFn (fun (t : Fin k) => Prod.mk (PublicGame.current z h t) (Prod.fst (h t)))
+
+def Conditional.move :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat} [inst._@.ConditionalAudit._hyg.170 : Fintype S],
+  Conditional.Laws S A → PublicGame.Play S A k → PublicGame.Actions A → Real :=
+  fun {I S : Type 0} {A : I → Type 0} {k : Nat} [inst._@.ConditionalAudit._hyg.170 : Fintype S]
+    (P : Conditional.Laws S A) (h : PublicGame.Play S A k) (a : PublicGame.Actions A) =>
+  Finset.sum Finset.univ (fun (s : S) => P (HAdd.hAdd k (OfNat.ofNat 1)) (Conditional.extend h a s))
+
+inductive Conditional.Matches {I S : Type 0} {A : I → Type 0}
+  [inst._@.ConditionalAudit._hyg.247 : Fintype I] [inst._@.ConditionalAudit._hyg.250 : DecidableEq I]
+  [inst._@.ConditionalAudit._hyg.253 : Fintype S]
+  [inst._@.ConditionalAudit._hyg.256 : (forall (i : I), Fintype (A i))] :
+  (S → PublicGame.Actions A → S → Real) → PublicGame.Strategies S A → S → Conditional.Laws S A →
+  Sort 0
+
+def Conditional.payoff :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.455 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.458 : DecidableEq I] [inst._@.ConditionalAudit._hyg.461 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.464 : (forall (i : I), Fintype (A i))],
+  (S → PublicGame.Actions A → I → Real) → Conditional.Laws S A → Nat → S → I → Real :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.455 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.458 : DecidableEq I] [inst._@.ConditionalAudit._hyg.461 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.464 : (forall (i : I), Fintype (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (P : Conditional.Laws S A) (k : Nat) (z : S) (i : I) =>
+  HDiv.hDiv
+    (Finset.sum Finset.univ
+      (fun (h : PublicGame.Play S A k) =>
+      HMul.hMul (P k h)
+        (Finset.sum Finset.univ (fun (t : Fin k) => r (PublicGame.current z h t) (Prod.fst (h t)) i))))
+    (Nat.cast k)
+
+def Conditional.Uniform :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.595 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.598 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.601 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.604 : (forall (i : I), Fintype (A i))],
+  (S → PublicGame.Actions A → I → Real) → (S → PublicGame.Actions A → S → Real) → (S → I →
+    Real) →
+  Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.554 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.557 : DecidableEq I] [inst._@.ConditionalAudit._hyg.560 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.563 : (forall (i : I), Fintype (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real)
+    (g : S → I → Real) =>
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (σ : PublicGame.Strategies S A) =>
+    Exists
+      (fun (K : Nat) =>
+      And (forall (i : I), PublicGame.Allowed i (σ i))
+        (And (LT.lt (OfNat.ofNat 0) K)
+          (forall (k : Nat),
+          LE.le K k → (forall (z : S) (i : I),
+          And
+            (forall (P : Conditional.Laws S A),
+            Conditional.Matches q σ z P → LE.le (abs (HSub.hSub (Conditional.payoff r P k z i) (g z i)))
+              ε)
+            (forall (π : PublicGame.Rule S A i),
+            PublicGame.Allowed i π → (forall (P : Conditional.Laws S A),
+            Conditional.Matches q (Function.update σ i π) z P → LE.le (Conditional.payoff r P k z i)
+              (HAdd.hAdd (g z i) ε))))))))
+
+theorem Dated.bijective : forall {I S : Type 0} {A : I → Type 0}, Function.Bijective Dated.encode := _
+
+theorem Dated.same_mass :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat} [inst._@.HistoryAudit._hyg.1288 : Fintype I]
+    (q : S → Dated.Move A → S → Real) (σ : PublicGame.Strategies S A) (z : S) (y : Fin k → S)
+    (a : Fin k → Dated.Move A),
+  Eq (PublicGame.weight q σ z (DFunLike.coe (Dated.paths S A k) (Prod.mk y a)))
+    (Dated.chance q (Dated.convert σ) z y a) :=
+  _
+
+theorem Dated.same_average :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.1383 : Fintype I]
+    [inst._@.HistoryAudit._hyg.1386 : DecidableEq I] [inst._@.HistoryAudit._hyg.1389 : Fintype S]
+    [inst._@.HistoryAudit._hyg.1392 : (forall (i : I), Fintype (A i))] (r : S → Dated.Move A → I → Real)
+    (q : S → Dated.Move A → S → Real) (k : Nat) (z : S) (σ : PublicGame.Strategies S A) (i : I),
+  Eq (PublicGame.average r q k z σ i) (Dated.gamma r q k z (Dated.convert σ) i) :=
+  _
+
+theorem Dated.same_deviation :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.1459 : Fintype I]
+    [inst._@.HistoryAudit._hyg.1462 : DecidableEq I] [inst._@.HistoryAudit._hyg.1465 : Fintype S]
+    [inst._@.HistoryAudit._hyg.1468 : (forall (i : I), Fintype (A i))] (r : S → Dated.Move A → I → Real)
+    (q : S → Dated.Move A → S → Real) (k : Nat) (z : S) (σ : PublicGame.Strategies S A) (i : I)
+    (π : PublicGame.Rule S A i),
+  Eq (PublicGame.average r q k z (Function.update σ i π) i)
+    (Dated.gamma r q k z (Function.update (Dated.convert σ) i (Dated.timed π)) i) :=
+  _
+
+theorem Dated.same_target :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.HistoryAudit._hyg.1552 : Fintype I]
+    [inst._@.HistoryAudit._hyg.1555 : DecidableEq I] [inst._@.HistoryAudit._hyg.1558 : Fintype S]
+    [inst._@.HistoryAudit._hyg.1561 : (forall (i : I), Fintype (A i))] (r : S → Dated.Move A → I → Real)
+    (q : S → Dated.Move A → S → Real) (g : S → I → Real),
+  Iff (PublicGame.UniformPayoff r q g) (Dated.Payoff r q g) :=
+  _
+
+theorem Dated.general (n : Nat) (_hn : LE.le (OfNat.ofNat 3) n) (Z : Type 0) :
+  forall [inst._@.HistoryAudit._hyg.1645 : Fintype Z] (B : Fin n → Type 0)
+    [inst._@.HistoryAudit._hyg.1652 : (forall (j : Fin n), Fintype (B j))]
+    [inst._@.HistoryAudit._hyg.1661 : (forall (j : Fin n), Nonempty (B j))]
+    (r : Z → (forall (j : Fin n), B j) → Fin n → Real)
+    (q : Z → (forall (j : Fin n), B j) → Z → Real),
+  (forall (s : Z) (a : (forall (j : Fin n), B j)),
+    And (forall (u : Z), LE.le (OfNat.ofNat 0) (q s a u))
+      (Eq (Finset.sum Finset.univ (fun (u : Z) => q s a u)) (OfNat.ofNat 1))) →
+  Exists
+    (fun (g : Z → Fin n → Real) =>
+    forall (ε : Real),
+    LT.lt (OfNat.ofNat 0) ε → Exists
+      (fun (σ : Dated.Profile Z B) =>
+      Exists
+        (fun (K : Nat) =>
+        And (LT.lt (OfNat.ofNat 0) K)
+          (And (forall (j : Fin n), Dated.Legal j (σ j))
+            (forall (z : Z) (i : Fin n) (k : Nat),
+            LE.le K k → And (LE.le (abs (HSub.hSub (Dated.gamma r q k z σ i) (g z i))) ε)
+              (forall (π : Dated.Rule Z B i),
+              Dated.Legal i π → LE.le (Dated.gamma r q k z (Function.update σ i π) i)
+                (HAdd.hAdd (g z i) ε))))))) :=
+  _
+
+theorem Dated.quitting :
+  forall {I : Type 0} [inst._@.HistoryAudit._hyg.1883 : Fintype I]
+    [inst._@.HistoryAudit._hyg.1886 : DecidableEq I] [inst._@.HistoryAudit._hyg.1901 : Nonempty I]
+    (r : (I → Bool) → I → Real) (R : (I → Bool) → I → Real),
+  Exists
+    (fun (g : PublicGame.Quitting.State I → I → Real) =>
+    Dated.Payoff (PublicGame.Quitting.reward r R) PublicGame.Quitting.q g) :=
+  _
+
+theorem Conditional.unique :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.1974 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.1977 : DecidableEq I] [inst._@.ConditionalAudit._hyg.1980 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.1983 : (forall (i : I), Fintype (A i))]
+    {q : S → PublicGame.Actions A → S → Real} {σ : PublicGame.Strategies S A},
+  PublicGame.Transitions q → (forall (j : I), PublicGame.Allowed j (σ j)) → (forall (z : S),
+  ExistsUnique (fun (P : Conditional.Laws S A) => Conditional.Matches q σ z P)) :=
+  _
+
+theorem Conditional.determined :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.1916 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.1919 : DecidableEq I] [inst._@.ConditionalAudit._hyg.1922 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.1925 : (forall (i : I), Fintype (A i))]
+    {q : S → PublicGame.Actions A → S → Real} {σ : PublicGame.Strategies S A} {z : S}
+    {P : Conditional.Laws S A},
+  Conditional.Matches q σ z P → Eq P (Conditional.formula q σ z) :=
+  _
+
+theorem Conditional.value :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.2046 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.2049 : DecidableEq I] [inst._@.ConditionalAudit._hyg.2052 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.2055 : (forall (i : I), Fintype (A i))]
+    {q : S → PublicGame.Actions A → S → Real} {σ : PublicGame.Strategies S A} {z : S}
+    {P : Conditional.Laws S A},
+  Conditional.Matches q σ z P → (forall (r : S → PublicGame.Actions A → I → Real) (k : Nat) (i : I),
+  Eq (Conditional.payoff r P k z i) (PublicGame.average r q k z σ i)) :=
+  _
+
+theorem Conditional.same_target :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.2253 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.2256 : DecidableEq I] [inst._@.ConditionalAudit._hyg.2259 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.2262 : (forall (i : I), Fintype (A i))]
+    {q : S → PublicGame.Actions A → S → Real},
+  PublicGame.Transitions q → (forall (r : S → PublicGame.Actions A → I → Real) (g : S → I → Real),
+  Iff (Conditional.Uniform r q g) (PublicGame.UniformPayoff r q g)) :=
+  _
+
+theorem Conditional.general :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.ConditionalAudit._hyg.2328 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.2331 : DecidableEq I] [inst._@.ConditionalAudit._hyg.2334 : Fintype S]
+    [inst._@.ConditionalAudit._hyg.2337 : (forall (i : I), Fintype (A i))]
+    [inst._@.ConditionalAudit._hyg.2363 : (forall (i : I), Nonempty (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real),
+  PublicGame.Transitions q → And
+    (forall (σ : PublicGame.Strategies S A),
+    (forall (i : I), PublicGame.Allowed i (σ i)) → (forall (z : S),
+    ExistsUnique (fun (P : Conditional.Laws S A) => Conditional.Matches q σ z P)))
+    (Exists (fun (g : S → I → Real) => Conditional.Uniform r q g)) :=
+  _
+
+theorem Conditional.quitting :
+  forall {I : Type 0} [inst._@.ConditionalAudit._hyg.2450 : Fintype I]
+    [inst._@.ConditionalAudit._hyg.2453 : DecidableEq I] [inst._@.ConditionalAudit._hyg.2485 : Nonempty I]
+    (r : (I → Bool) → I → Real) (R : (I → Bool) → I → Real),
+  And
+    (forall (σ : PublicGame.Strategies (PublicGame.Quitting.State I) (fun (x : I) => Bool)),
+    (forall (i : I), PublicGame.Allowed i (σ i)) → (forall (z : PublicGame.Quitting.State I),
+    ExistsUnique
+      (fun (P : Conditional.Laws (PublicGame.Quitting.State I) (fun (a : I) => Bool)) =>
+      Conditional.Matches PublicGame.Quitting.q σ z P)))
+    (Exists
+      (fun (g : PublicGame.Quitting.State I → I → Real) =>
+      Conditional.Uniform (PublicGame.Quitting.reward r R) PublicGame.Quitting.q g)) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 45906 declarations with no errors

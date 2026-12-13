@@ -1,0 +1,31 @@
+\section{Transferring the index down one level}\label{sec:transfer}
+
+\begin{proposition}\label{prop:zero}
+The minimum of $U$ on $C$ is zero.
+\end{proposition}
+\begin{proof}
+Suppose instead that its minimum is $\delta>0$. For real $a$ put $O_a=\{y\in C:U(y)<a\}$. Every connected component of $O_a$ is relatively open and path connected, by local path connectivity of open subsets of a box in its relative topology. A component is closed relative to $O_a$, so $U$ has a minimum there. Indeed any limiting point in its closure of cost less than $a$ still belongs to it, and the closure is compact.
+
+For any component $V$ of $O_a$, and any input $y\in V$, count by index the one-stage equilibria at $y$ whose outputs $H(x,y)$ belong to $V$. Call the count $I(V)$. It is independent of the chosen input in $V$. In fact on a path of inputs all equilibrium outputs are in $O_a$ by Lemma~\ref{lm:step}, so membership in $V$ separates a relatively open and closed part of the parameter--fixed point set. This is exactly the situation of the index homotopy rule. At an input with $s(y)>0$, the fixed point $c$ is isolated and has index one. Near $c$ the projection map is constant at $c$, by strictness and the projection formula. This local statement holds uniformly on compact sets of inputs with positive slack.
+
+There is a number $\upsilon>0$ such that at any $y\in C$ with $s(y)\ge\tau/2$, every one-stage equilibrium other than $c$ satisfies $p(x)\ge\upsilon$. Otherwise a sequence of such equilibria converges along a subsequence to $c$ at a limiting input with strict slack, impossible by the local statement. If there are no such equilibria other than $c$, take $\upsilon=1$. Fix
+\[
+                 \Delta=\tfrac{\delta}{2}\min\{\upsilon,h_0\kappa\}>0 .
+\]
+
+We claim that $I(V)\ne0$ implies $s(y)>\tau$ throughout $V$. If this fails for a component at level $a$, we construct another failure at level $a-\Delta$. This can be iterated only finitely often because $O_b$ is empty for $b\le\delta$.
+
+Let $y^0$ minimize $U$ in such a $V$. The only equilibrium that could have output in $V$ at $y^0$ is $c$, since all others give strictly smaller cost by \eqref{eq:drop}. Hence $c$ is an equilibrium there, and $s(y^0)\ge0$. If $s(y^0)\le\tau$, the segment of Lemma~\ref{lm:pulse} lies in $V$ by connectedness and ends at a point of strictly smaller cost. This is impossible. Thus $s(y^0)>\tau$.
+
+Follow a path in $V$ from $y^0$ until the first point $y$ with $s(y)=\tau$. Append the segment $y(h)$ of Lemma~\ref{lm:pulse} up to $h_0$. It stays in $V$ and has slack at least $\tau-h_0\ge\tau/2$. Its endpoint $z=y(h_0)$ satisfies
+\[
+        U(z)\le U(y)-\delta h_0\kappa<a-\Delta,\qquad
+        s(z)\le (1-h_0p^*)\tau<\tau .
+\]
+Let $V'$ be the component of $O_{a-\Delta}$ containing $z$. It lies in $V$ since the two meet and $O_{a-\Delta}\subset O_a$.
+
+Along the whole extended path, every equilibrium \emph{other than} $c$ has output in $O_{a-\Delta}$, by the uniform bound $\upsilon$ and \eqref{eq:drop}. These equilibria are separated from $c$ throughout. Their index contribution into $V'$ is therefore constant along the path, by the homotopy rule. It is zero at $y^0$ since no such output can belong to $V$. At $z$ the equilibrium $c$ contributes one into $V'$, since its output is $z$ itself. Hence $I(V')=1$. As $s(z)<\tau$, this is the claimed failure at the smaller level, proving the claim by descent.
+
+Finally $O_2=C$ has just one component with index one, the total index of a self-map of a compact convex set by straight homotopy to a constant. But $C$ contains points with $y_j=m_j-d<\rho_j$. This contradicts the claim.
+\end{proof}
+

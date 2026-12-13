@@ -1,0 +1,497 @@
+def PublicGame.Actions :
+  forall {I : Type 0}, (I → Type 0) → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) => forall (x : I), A x
+
+def PublicGame.Play (S : Type 0) : forall {I : Type 0}, (I → Type 0) → Nat → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) (k : Nat) => Fin k → Prod (PublicGame.Actions A) S
+
+def PublicGame.Rule (S : Type 0) : forall {I : Type 0}, (I → Type 0) → I → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) (i : I) => List (Prod S (PublicGame.Actions A)) → S → A i → Real
+
+def PublicGame.Strategies (S : Type 0) : forall {I : Type 0}, (I → Type 0) → Type 0 :=
+  fun {I : Type 0} (A : I → Type 0) => forall (i : I), PublicGame.Rule S A i
+
+def PublicGame.current :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat}, S → PublicGame.Play S A k → Fin k → S :=
+  fun {I S : Type 0} {A : I → Type 0} {k : Nat} (z : S) («ω» : PublicGame.Play S A k) (t : Fin k) =>
+  ite (Eq (Fin.val t) (OfNat.ofNat 0)) z
+    (Prod.snd («ω» (Fin.mk (HSub.hSub (Fin.val t) (OfNat.ofNat 1)) _)))
+
+def PublicGame.past :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat},
+  S → PublicGame.Play S A k → Fin k → List (Prod S (PublicGame.Actions A)) :=
+  fun {I S : Type 0} {A : I → Type 0} {k : Nat} (z : S) («ω» : PublicGame.Play S A k) (t : Fin k) =>
+  List.ofFn
+    (fun (j : Fin (Fin.val t)) =>
+    let u : Fin k := Fin.castLT j _; Prod.mk (PublicGame.current z «ω» u) (Prod.fst («ω» u)))
+
+def PublicGame.Probability :
+  forall {B : Type 0} [inst._@.GameTheory.Specification.Model._hyg.217 : Fintype B],
+  (B → Real) → Sort 0 :=
+  fun {B : Type 0} [inst._@.GameTheory.Specification.Model._hyg.217 : Fintype B] (p : B → Real) =>
+  And (forall (b : B), LE.le (OfNat.ofNat 0) (p b))
+    (Eq (Finset.sum Finset.univ (fun (val : B) => p val)) (OfNat.ofNat 1))
+
+def PublicGame.Allowed :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Specification.Model._hyg.261 : (forall (i : I), Fintype (A i))] (i : I),
+  PublicGame.Rule S A i → Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Specification.Model._hyg.261 : (forall (i : I), Fintype (A i))] (i : I)
+    (π : PublicGame.Rule S A i) =>
+  forall (hist : List (Prod S (PublicGame.Actions A))) (s : S),
+  PublicGame.Probability (π hist s)
+
+def PublicGame.Transitions :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.293 : Fintype S],
+  (S → PublicGame.Actions A → S → Real) → Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.293 : Fintype S]
+    (q : S → PublicGame.Actions A → S → Real) =>
+  forall (s : S) (a : PublicGame.Actions A),
+  PublicGame.Probability (q s a)
+
+def PublicGame.weight :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.334 : Fintype I]
+    {k : Nat},
+  (S → PublicGame.Actions A → S → Real) → PublicGame.Strategies S A → S → PublicGame.Play S A
+      k →
+  Real :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.334 : Fintype I]
+    {k : Nat} (q : S → PublicGame.Actions A → S → Real) (σ : PublicGame.Strategies S A) (z : S)
+    («ω» : PublicGame.Play S A k) =>
+  Finset.prod Finset.univ
+    (fun (t : Fin k) =>
+    HMul.hMul
+      (Finset.prod Finset.univ
+        (fun (i : I) =>
+        σ i (PublicGame.past z «ω» t) (PublicGame.current z «ω» t) (Prod.fst («ω» t) i)))
+      (q (PublicGame.current z «ω» t) (Prod.fst («ω» t)) (Prod.snd («ω» t))))
+
+def PublicGame.rewards :
+  forall {I S : Type 0} {A : I → Type 0} {k : Nat},
+  (S → PublicGame.Actions A → I → Real) → S → I → PublicGame.Play S A k → Real :=
+  fun {I S : Type 0} {A : I → Type 0} {k : Nat} (r : S → PublicGame.Actions A → I → Real) (z : S)
+    (i : I) («ω» : PublicGame.Play S A k) =>
+  Finset.sum Finset.univ (fun (t : Fin k) => r (PublicGame.current z «ω» t) (Prod.fst («ω» t)) i)
+
+def PublicGame.average :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.504 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.507 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.510 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.513 : (forall (i : I), Fintype (A i))],
+  (S → PublicGame.Actions A → I → Real) → (S → PublicGame.Actions A → S → Real) → Nat →
+  S → PublicGame.Strategies S A → I → Real :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.504 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.507 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.510 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.513 : (forall (i : I), Fintype (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real) (k : Nat)
+    (z : S) (σ : PublicGame.Strategies S A) (i : I) =>
+  Finset.sum Finset.univ
+    (fun («ω» : PublicGame.Play S A k) =>
+    HMul.hMul (PublicGame.weight q σ z «ω») (HDiv.hDiv (PublicGame.rewards r z i «ω») (Nat.cast k)))
+
+def PublicGame.UniformPayoff :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.595 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.598 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.601 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.604 : (forall (i : I), Fintype (A i))],
+  (S → PublicGame.Actions A → I → Real) → (S → PublicGame.Actions A → S → Real) → (S → I →
+    Real) →
+  Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Model._hyg.595 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.598 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.601 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.604 : (forall (i : I), Fintype (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real)
+    (g : S → I → Real) =>
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (σ : PublicGame.Strategies S A) =>
+    Exists
+      (fun (K : Nat) =>
+      And (forall (i : I), PublicGame.Allowed i (σ i))
+        (And (LT.lt (OfNat.ofNat 0) K)
+          (forall (k : Nat),
+          LE.le K k → (forall (z : S) (i : I),
+          And (LE.le (abs (HSub.hSub (PublicGame.average r q k z σ i) (g z i))) ε)
+            (forall (π : PublicGame.Rule S A i),
+            PublicGame.Allowed i π → LE.le (PublicGame.average r q k z (Function.update σ i π) i)
+              (HAdd.hAdd (g z i) ε)))))))
+
+def PublicGame.Existence :
+  Sort 0 :=
+  forall (I S : Type 0) (A : I → Type 0) [inst._@.GameTheory.Specification.Model._hyg.798 : Fintype I]
+    [inst._@.GameTheory.Specification.Model._hyg.801 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Model._hyg.804 : Fintype S]
+    [inst._@.GameTheory.Specification.Model._hyg.807 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Specification.Model._hyg.816 : (forall (i : I), Nonempty (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real),
+  PublicGame.Transitions q → Exists (fun (g : S → I → Real) => PublicGame.UniformPayoff r q g)
+
+def PublicGame.OneLive.q :
+  forall {I B : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.OneLive._hyg.210 : Fintype B],
+  (PublicGame.Actions A → B → Real) → Option B → PublicGame.Actions A → Option B → Real :=
+  fun {I B : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.OneLive._hyg.210 : Fintype B]
+    (p : PublicGame.Actions A → B → Real) (s : Option B) (a : PublicGame.Actions A) (t : Option B) =>
+  PublicGame.OneLive.q.match_1 (fun (s._@.GameTheory.Specification.OneLive._hyg.236 : Option B) => Real) s
+    (fun (_ : Unit) =>
+    Option.elim t (HSub.hSub (OfNat.ofNat 1) (Finset.sum Finset.univ (fun (b : B) => p a b))) (p a))
+    (fun (val._@.GameTheory.Specification.OneLive._hyg.268 : B) =>
+    ite (Eq t s) (OfNat.ofNat 1) (OfNat.ofNat 0))
+
+def PublicGame.OneLive.reward :
+  forall {I B : Type 0} {A : I → Type 0},
+  (PublicGame.Actions A → I → Real) → (B → I → Real) → Option B → PublicGame.Actions A → I →
+  Real :=
+  fun {I B : Type 0} {A : I → Type 0} (r : PublicGame.Actions A → I → Real) (R : B → I → Real)
+    (s : Option B) (a : PublicGame.Actions A) =>
+  Option.elim s (r a) R
+
+def PublicGame.Quitting.Terminal (I : Type 0) : Type 0 :=
+  Subtype (fun (a : I → Bool) => Ne a (fun (x._@.GameTheory.Quitting._hyg.158 : I) => Bool.false))
+
+def PublicGame.Quitting.State (I : Type 0) : Type 0 := Option (PublicGame.Quitting.Terminal I)
+
+def PublicGame.Quitting.next :
+  forall {I : Type 0} [inst._@.GameTheory.Specification.Quitting._hyg.76 : Fintype I],
+  PublicGame.Quitting.State I → (I → Bool) → PublicGame.Quitting.State I :=
+  fun {I : Type 0} [inst._@.GameTheory.Specification.Quitting._hyg.76 : Fintype I]
+    (s : PublicGame.Quitting.State I) (a : I → Bool) =>
+  PublicGame.Quitting.next.match_1
+    (fun (s._@.GameTheory.Specification.Quitting._hyg.96 : PublicGame.Quitting.State I) =>
+    PublicGame.Quitting.State I) s (fun (b : PublicGame.Quitting.Terminal I) => Option.some b)
+    (fun (_ : Unit) =>
+    dite (Eq a (fun (x._@.GameTheory.Quitting._hyg.374 : I) => Bool.false))
+      (fun (h : Eq a (fun (x._@.GameTheory.Quitting._hyg.374 : I) => Bool.false)) => Option.none)
+      (fun (h : Not (Eq a (fun (x._@.GameTheory.Quitting._hyg.374 : I) => Bool.false))) =>
+      Option.some (Subtype.mk a _)))
+
+def PublicGame.Quitting.q :
+  forall {I : Type 0} [inst._@.GameTheory.Specification.Quitting._hyg.143 : Fintype I],
+  PublicGame.Quitting.State I → (I → Bool) → PublicGame.Quitting.State I → Real :=
+  fun {I : Type 0} [inst._@.GameTheory.Specification.Quitting._hyg.143 : Fintype I]
+    (s : PublicGame.Quitting.State I) (a : I → Bool) (t : PublicGame.Quitting.State I) =>
+  ite (Eq t (PublicGame.Quitting.next s a)) (OfNat.ofNat 1) (OfNat.ofNat 0)
+
+def PublicGame.Quitting.reward :
+  forall {I : Type 0},
+  ((I → Bool) → I → Real) → ((I → Bool) → I → Real) → PublicGame.Quitting.State I → (I →
+    Bool) →
+  I → Real :=
+  fun {I : Type 0} (r : (I → Bool) → I → Real) (R : (I → Bool) → I → Real)
+    (s : PublicGame.Quitting.State I) (a : I → Bool) =>
+  Option.elim s (r a) (fun (b : PublicGame.Quitting.Terminal I) => R (Subtype.val b))
+
+def SG.Game.Uniform :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Game._hyg.980 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Game._hyg.989 : DecidableEq I] [inst._@.GameTheory.Game._hyg.992 : Fintype I]
+    [inst._@.GameTheory.Game._hyg.995 : Fintype S],
+  SG.Game S A → (S → I → Real) → Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Game._hyg.980 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Game._hyg.989 : DecidableEq I] [inst._@.GameTheory.Game._hyg.992 : Fintype I]
+    [inst._@.GameTheory.Game._hyg.995 : Fintype S] (G : SG.Game S A) (g : S → I → Real) =>
+  forall (ε : Real),
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (σ : SG.Behavior S A) =>
+    Exists
+      (fun (K : Nat) =>
+      forall (k : Nat),
+      LE.le K k → (forall (z : S) (i : I),
+      And (LE.le (abs (HSub.hSub (SG.Game.gamma G k z σ i) (g z i))) ε)
+        (forall (π : SG.Reply S A i),
+        LE.le (SG.Game.gamma G k z (SG.deviate σ i π) i) (HAdd.hAdd (g z i) ε)))))
+
+def SG.Game.HasUniform :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Game._hyg.1110 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Game._hyg.1119 : DecidableEq I] [inst._@.GameTheory.Game._hyg.1122 : Fintype I]
+    [inst._@.GameTheory.Game._hyg.1125 : Fintype S],
+  SG.Game S A → Sort 0 :=
+  fun {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Game._hyg.1110 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Game._hyg.1119 : DecidableEq I] [inst._@.GameTheory.Game._hyg.1122 : Fintype I]
+    [inst._@.GameTheory.Game._hyg.1125 : Fintype S] (G : SG.Game S A) =>
+  Exists (fun (g : S → I → Real) => SG.Game.Uniform G g)
+
+def SG.Absorbing.SingleSafe :
+  forall {I B : Type 0} {A : I → Type 0} [inst._@.GameTheory.Absorbing.Model._hyg.156 : Fintype B],
+  SG.Absorbing B A → Sort 0 :=
+  fun {I B : Type 0} {A : I → Type 0} [inst._@.GameTheory.Absorbing.Model._hyg.156 : Fintype B]
+    (G : SG.Absorbing B A) =>
+  Exists
+    (fun (c : SG.Joint A) =>
+    forall (a : SG.Joint A),
+    Iff (Eq (Subtype.val (SG.Absorbing.q G a) Option.none) (OfNat.ofNat 1)) (Eq a c))
+
+def SG.Quitting.model :
+  forall {I : Type 0} [inst._@.GameTheory.Quitting._hyg.171 : Fintype I]
+    [inst._@.GameTheory.Quitting._hyg.174 : DecidableEq I],
+  ((I → Bool) → I → Real) → ((I → Bool) → I → Real) → SG.Absorbing (SG.Quitting.Exit I)
+    (fun (x._@.GameTheory.Quitting._hyg.222 : I) => Bool) :=
+  fun {I : Type 0} [inst._@.GameTheory.Quitting._hyg.171 : Fintype I]
+    [inst._@.GameTheory.Quitting._hyg.174 : DecidableEq I] (r : (I → Bool) → I → Real)
+    (R : (I → Bool) → I → Real) =>
+  SG.Absorbing.mk r (fun (b : SG.Quitting.Exit I) => R (Subtype.val b))
+    (fun (a : SG.Joint (fun (x._@.GameTheory.Quitting._hyg.222 : I) => Bool)) =>
+    dite (Eq a (fun (x._@.GameTheory.Quitting._hyg.158 : I) => Bool.false))
+      (fun (h : Eq a (fun (x._@.GameTheory.Quitting._hyg.158 : I) => Bool.false)) => SG.Law.dirac Option.none)
+      (fun (h : Not (Eq a (fun (x._@.GameTheory.Quitting._hyg.158 : I) => Bool.false))) =>
+      SG.Law.dirac (Option.some (Subtype.mk a _))))
+
+theorem SG.Game.uniform :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Uniform._hyg.53 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Uniform._hyg.62 : Fintype I] [inst._@.GameTheory.Uniform._hyg.65 : DecidableEq I]
+    [inst._@.GameTheory.Uniform._hyg.68 : Fintype S]
+    [inst._@.GameTheory.Uniform._hyg.71 : (forall (i : I), Nonempty (A i))] (G : SG.Game S A),
+  SG.Game.HasUniform G :=
+  _
+
+theorem SG.Game.uniform_explicit :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Uniform._hyg.91 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Uniform._hyg.100 : Fintype I] [inst._@.GameTheory.Uniform._hyg.103 : DecidableEq I]
+    [inst._@.GameTheory.Uniform._hyg.106 : Fintype S]
+    [inst._@.GameTheory.Uniform._hyg.109 : (forall (i : I), Nonempty (A i))] (G : SG.Game S A),
+  Exists
+    (fun (g : S → I → Real) =>
+    forall (ε : Real),
+    LT.lt (OfNat.ofNat 0) ε → Exists
+      (fun (σ : SG.History S A → S → (forall (j : I), SG.Law (A j))) =>
+      Exists
+        (fun (K : Nat) =>
+        And (LT.lt (OfNat.ofNat 0) K)
+          (forall (k : Nat),
+          LE.le K k → (forall (z : S) (i : I),
+          And (LE.le (abs (HSub.hSub (HDiv.hDiv (SG.Game.total G k z σ i) (Nat.cast k)) (g z i))) ε)
+            (forall (π : SG.History S A → S → SG.Law (A i)),
+            LE.le
+              (HDiv.hDiv
+                (SG.Game.total G k z (fun (h : SG.History S A) (s : S) => Function.update (σ h s) i (π h s))
+                  i) (Nat.cast k)) (HAdd.hAdd (g z i) ε))))))) :=
+  _
+
+theorem SG.Absorbing.uniform_single_safe :
+  forall {I B : Type 0} {A : I → Type 0} [inst._@.GameTheory.Quitting._hyg.84 : Fintype B]
+    [inst._@.GameTheory.Quitting._hyg.87 : Fintype I] [inst._@.GameTheory.Quitting._hyg.90 : DecidableEq I]
+    [inst._@.GameTheory.Quitting._hyg.93 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Quitting._hyg.102 : Nonempty I] (G : SG.Absorbing B A),
+  SG.Absorbing.SingleSafe G → SG.Game.HasUniform (SG.Absorbing.game G) :=
+  _
+
+theorem SG.Quitting.uniform :
+  forall {I : Type 0} [inst._@.GameTheory.Quitting._hyg.377 : Fintype I]
+    [inst._@.GameTheory.Quitting._hyg.380 : DecidableEq I] [inst._@.GameTheory.Quitting._hyg.392 : Nonempty I]
+    (r : (I → Bool) → I → Real) (R : (I → Bool) → I → Real),
+  SG.Game.HasUniform (SG.Absorbing.game (SG.Quitting.model r R)) :=
+  _
+
+theorem PublicGame.same_payoff :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Bridge._hyg.1383 : Fintype I]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1386 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1389 : Fintype S]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1392 : (forall (i : I), Fintype (A i))] (G : SG.Game S A)
+    (g : S → I → Real),
+  Iff (PublicGame.UniformPayoff (SG.Game.r G) (PublicGame.draw G) g) (SG.Game.Uniform G g) :=
+  _
+
+theorem PublicGame.existence : PublicGame.Existence := _
+
+theorem PublicGame.uniform :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.General._hyg.15 : Fintype I]
+    [inst._@.GameTheory.Specification.General._hyg.18 : DecidableEq I]
+    [inst._@.GameTheory.Specification.General._hyg.21 : Fintype S]
+    [inst._@.GameTheory.Specification.General._hyg.24 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Specification.General._hyg.33 : (forall (i : I), Nonempty (A i))]
+    (r : S → PublicGame.Actions A → I → Real) (q : S → PublicGame.Actions A → S → Real),
+  PublicGame.Transitions q → Exists
+    (fun (g : S → I → Real) =>
+    forall (ε : Real),
+    LT.lt (OfNat.ofNat 0) ε → Exists
+      (fun (σ : PublicGame.Strategies S A) =>
+      Exists
+        (fun (K : Nat) =>
+        And (forall (j : I), PublicGame.Allowed j (σ j))
+          (And (LT.lt (OfNat.ofNat 0) K)
+            (forall (k : Nat),
+            LE.le K k → (forall (z : S) (i : I),
+            And (LE.le (abs (HSub.hSub (PublicGame.average r q k z σ i) (g z i))) ε)
+              (forall (π : PublicGame.Rule S A i),
+              PublicGame.Allowed i π → LE.le (PublicGame.average r q k z (Function.update σ i π) i)
+                (HAdd.hAdd (g z i) ε)))))))) :=
+  _
+
+theorem PublicGame.OneLive.uniform :
+  forall {I B : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.OneLive._hyg.342 : Fintype B]
+    [inst._@.GameTheory.Specification.OneLive._hyg.345 : Fintype I]
+    [inst._@.GameTheory.Specification.OneLive._hyg.348 : DecidableEq I]
+    [inst._@.GameTheory.Specification.OneLive._hyg.351 : Nonempty I]
+    [inst._@.GameTheory.Specification.OneLive._hyg.354 : (forall (i : I), Fintype (A i))]
+    (r : PublicGame.Actions A → I → Real) (R : B → I → Real)
+    (p : PublicGame.Actions A → B → Real),
+  (forall (a : PublicGame.Actions A) (b : B), LE.le (OfNat.ofNat 0) (p a b)) → (forall (a :
+        PublicGame.Actions A),
+    LE.le (Finset.sum Finset.univ (fun (y : B) => p a y)) (OfNat.ofNat 1)) →
+  Exists
+      (fun (c : PublicGame.Actions A) =>
+      forall (a : PublicGame.Actions A),
+      Iff (Eq (Finset.sum Finset.univ (fun (y : B) => p a y)) (OfNat.ofNat 0)) (Eq a c)) →
+  Exists
+    (fun (v : I → Real) =>
+    PublicGame.UniformPayoff (PublicGame.OneLive.reward r R) (PublicGame.OneLive.q p)
+      (fun (s : Option B) => Option.elim s v R)) :=
+  _
+
+theorem PublicGame.Quitting.uniform :
+  forall {I : Type 0} [inst._@.GameTheory.Specification.Quitting._hyg.349 : Fintype I]
+    [inst._@.GameTheory.Specification.Quitting._hyg.352 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Quitting._hyg.355 : Nonempty I] (r : (I → Bool) → I → Real)
+    (R : (I → Bool) → I → Real),
+  Exists
+    (fun (g : PublicGame.Quitting.State I → I → Real) =>
+    PublicGame.UniformPayoff (PublicGame.Quitting.reward r R) PublicGame.Quitting.q g) :=
+  _
+
+theorem PublicGame.Quitting.immediate :
+  forall {I : Type 0} [inst._@.GameTheory.Specification.Quitting._hyg.404 : Fintype I]
+    [inst._@.GameTheory.Specification.Quitting._hyg.407 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Quitting._hyg.410 : Nonempty I] (c : I → Real)
+    (R : (I → Bool) → I → Real),
+  Exists
+    (fun (g : PublicGame.Quitting.State I → I → Real) =>
+    PublicGame.UniformPayoff
+      (PublicGame.Quitting.reward
+        (fun (a : I → Bool) =>
+        ite (Eq a (fun (x._@.GameTheory.Quitting._hyg.158 : I) => Bool.false)) c (R a)) R)
+      PublicGame.Quitting.q g) :=
+  _
+
+theorem SG.FTV.no_stationary (σ : SG.Behavior SG.FTV.S SG.FTV.A)
+  (stationary :
+    Exists
+      (fun (x : SG.Profile SG.FTV.A) => forall (h : SG.History SG.FTV.S SG.FTV.A), Eq (σ h Option.none) x))
+  (g : SG.FTV.S → SG.FTV.I → Real) (K : Nat) (ε : Real)
+  (hε : LE.le ε (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 48))) :
+  Not (SG.FTV.Acceptable σ g K ε) :=
+  _
+
+theorem SG.FTV.cyclic (j : SG.FTV.I) (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Exists
+    (fun (K : Nat) =>
+    And (LT.lt (OfNat.ofNat 0) K)
+      (forall (k : Nat),
+      LE.le K k → (forall (z : SG.FTV.S) (i : SG.FTV.I),
+      And
+        (LE.le (abs (HSub.hSub (SG.Game.gamma SG.FTV.game k z (SG.FTV.rotate j) i) (SG.FTV.target j z i))) ε)
+        (forall (π : SG.Reply SG.FTV.S SG.FTV.A i),
+        LE.le (SG.Game.gamma SG.FTV.game k z (SG.deviate (SG.FTV.rotate j) i π) i)
+          (HAdd.hAdd (SG.FTV.target j z i) ε))))) :=
+  _
+
+theorem SG.FTV.payoff :
+  PublicGame.UniformPayoff SG.FTV.stages SG.FTV.draws (SG.FTV.target (OfNat.ofNat 0)) :=
+  _
+
+theorem SG.FTV.no_stationary_payoff (σ : PublicGame.Strategies SG.FTV.S SG.FTV.A)
+  (hs : (forall (j : SG.FTV.I), PublicGame.Allowed j (σ j)))
+  (stationary :
+    (forall (i : SG.FTV.I) (h : List (Prod SG.FTV.S (PublicGame.Actions SG.FTV.A))),
+    Eq (σ i h Option.none) (σ i List.nil Option.none))) (g : SG.FTV.S → SG.FTV.I → Real) (K : Nat)
+  (ε : Real) (he : LE.le ε (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 48))) :
+  Not
+    (forall (k : Nat),
+    LE.le K k → (forall (z : SG.FTV.S) (i : SG.FTV.I),
+    And (LE.le (abs (HSub.hSub (PublicGame.average SG.FTV.stages SG.FTV.draws k z σ i) (g z i))) ε)
+      (forall (π : PublicGame.Rule SG.FTV.S SG.FTV.A i),
+      PublicGame.Allowed i π → LE.le
+        (PublicGame.average SG.FTV.stages SG.FTV.draws k z (Function.update σ i π) i)
+        (HAdd.hAdd (g z i) ε)))) :=
+  _
+
+theorem PublicGame.weights :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Probability._hyg.361 : Fintype I]
+    [inst._@.GameTheory.Specification.Probability._hyg.364 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Probability._hyg.367 : Fintype S]
+    [inst._@.GameTheory.Specification.Probability._hyg.370 : (forall (i : I), Fintype (A i))]
+    {q : S → PublicGame.Actions A → S → Real} {σ : PublicGame.Strategies S A},
+  PublicGame.Transitions q → (forall (j : I), PublicGame.Allowed j (σ j)) → (forall (z : S) (k : Nat),
+  Eq (Finset.sum Finset.univ (fun («ω» : PublicGame.Play S A k) => PublicGame.weight q σ z «ω»))
+    (OfNat.ofNat 1)) :=
+  _
+
+theorem PublicGame.value :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Bridge._hyg.1196 : Fintype I]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1199 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1202 : Fintype S]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1205 : (forall (i : I), Fintype (A i))] (G : SG.Game S A)
+    (k : Nat) (z : S) (τ : SG.Behavior S A) (i : I),
+  Eq (PublicGame.average (SG.Game.r G) (PublicGame.draw G) k z (PublicGame.unpack τ) i)
+    (SG.Game.gamma G k z τ i) :=
+  _
+
+theorem PublicGame.reply_value :
+  forall {I S : Type 0} {A : I → Type 0} [inst._@.GameTheory.Specification.Bridge._hyg.1281 : Fintype I]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1284 : DecidableEq I]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1287 : Fintype S]
+    [inst._@.GameTheory.Specification.Bridge._hyg.1290 : (forall (i : I), Fintype (A i))] (G : SG.Game S A)
+    (k : Nat) (z : S) (τ : SG.Behavior S A) (i : I) (π : SG.Reply S A i),
+  Eq
+    (PublicGame.average (SG.Game.r G) (PublicGame.draw G) k z
+      (Function.update (PublicGame.unpack τ) i (PublicGame.unpackRule π)) i)
+    (SG.Game.gamma G k z (SG.deviate τ i π) i) :=
+  _
+
+theorem SG.Game.full_continuation :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Paper.Alternative._hyg.299 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Paper.Alternative._hyg.308 : Fintype I]
+    [inst._@.GameTheory.Paper.Alternative._hyg.311 : DecidableEq I]
+    [inst._@.GameTheory.Paper.Alternative._hyg.314 : Fintype S]
+    [inst._@.GameTheory.Paper.Alternative._hyg.322 : (forall (i : I), Nonempty (A i))] (G : SG.Game S A),
+  SG.Game.Continuation G :=
+  _
+
+theorem SG.Plan.best_iff :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Paper.Best._hyg.885 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Paper.Best._hyg.894 : Fintype I]
+    [inst._@.GameTheory.Paper.Best._hyg.897 : DecidableEq I]
+    [inst._@.GameTheory.Paper.Best._hyg.900 : Fintype S]
+    [inst._@.GameTheory.Paper.Best._hyg.909 : (forall (i : I), Nonempty (A i))] (G : SG.Game S A) (i : I)
+    (f : S → Real) (P : SG.Plan S A) (s : S) (w : Real),
+  Iff (LE.le (SG.Plan.best G i f P s) w)
+    (forall (π : SG.Reply S A i), LE.le (SG.Plan.response G P s i π f) w) :=
+  _
+
+theorem SG.Game.finite_alternative :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Paper.Alternative._hyg.392 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Paper.Alternative._hyg.401 : Fintype I]
+    [inst._@.GameTheory.Paper.Alternative._hyg.404 : DecidableEq I]
+    [inst._@.GameTheory.Paper.Alternative._hyg.407 : Fintype S]
+    [inst._@.GameTheory.Paper.Alternative._hyg.415 : (forall (i : I), Nonempty (A i))] (G : SG.Game S A),
+  SG.Game.Normal G → (forall (T : Set S),
+  SG.Game.AbsorbingOn G T → And (SG.Game.Terminals G T (SG.Game.level G))
+    (Or (SG.Game.FiniteLive G T (SG.Game.level G)) (SG.Game.FiniteExits G T (SG.Game.level G)))) :=
+  _
+
+theorem SG.Game.finite_live :
+  forall {I S : Type 0} {A : I → Type 0}
+    [inst._@.GameTheory.Paper.Alternative._hyg.456 : (forall (i : I), Fintype (A i))]
+    [inst._@.GameTheory.Paper.Alternative._hyg.465 : Fintype I]
+    [inst._@.GameTheory.Paper.Alternative._hyg.468 : DecidableEq I]
+    [inst._@.GameTheory.Paper.Alternative._hyg.471 : Fintype S]
+    [inst._@.GameTheory.Paper.Alternative._hyg.479 : (forall (i : I), Nonempty (A i))]
+    [inst._@.GameTheory.Paper.Alternative._hyg.488 : Nonempty S] (G : SG.Game S A),
+  SG.Game.Normal G → SG.Game.FiniteLive G EmptyCollection.emptyCollection (SG.Game.level G) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 45982 declarations with no errors

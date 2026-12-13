@@ -1,0 +1,24 @@
+\section{A consistency check with no stationary solution}\label{sec:ftv}
+
+Here we work in the original units of the three-player game of Flesch, Thuijsman and Vrieze \cite{FTV}. We include the computations to relate their obstruction to the uniform quantifiers. Use cyclic indices $1,2,3$. Each player can continue or quit. All continuing gives zero and repeats the live state. Otherwise the game absorbs. If only $i$ quits, the rewards in the order $i,i+1,i+2$ are $(1,3,0)$. If exactly $i,i+1$ quit, they are $(1,0,1)$ in that order. If all quit the rewards are zero. Take zero for the stage of the transition, which affects averages by at most $3/k$.
+
+\paragraph{Why a stationary approximation fails.}
+Write $p_i$ for the stationary quit probabilities and $D=1-\prod_i(1-p_i)$. If $D=0$ a player gains one in the limit by quitting. Otherwise put $a=p_{i-1}$, $b=p_{i+1}$ and $h=a+b-ab$. Quitting immediately gives expected permanent reward $Q_i=1-a$. Always continuing gives $C_i=a(3-2b)/h$ if $h>0$. With
+\[
+        B_i=a(3-2b)-hQ_i=2a-b+a^2(1-b),
+\]
+the honest limiting average is
+\[
+       U_i=Q_i+(1-p_i)B_i/D .
+\]
+This follows by conditioning on the first nonempty set of quitters. If $h>0$ then $C_i-U_i=p_i B_i/(hD)$.
+
+Suppose stationary profiles satisfied the uniform inequalities with errors tending to zero. Taking $k\to\infty$ at each profile, the positive gains in the preceding comparisons tend to zero. Pass to a subsequence with $D>0$ and convergent quit probabilities. If $\lim D>0$, put $z_i=\lim p_i$. Whenever $z_i>0$ one must have $\lim B_i\le0$, since a positive limit implies $\lim h>0$ and a strictly positive gain by continuing. Whenever $z_i=0$ one must have $\lim B_i\ge0$ by quitting.
+
+If instead $D\to0$, put $P=\sum_i p_i$. Then $D/P\to1$ by expanding the product. Pass to a limit $z$ of $(p_i/P)_i$. Since $U_i-Q_i\to 2z_{i-1}-z_{i+1}$, this last expression must be nonnegative. If positive then $z_i<1$ and $h/P\to1-z_i>0$, so the continuing comparison forces $z_i=0$.
+
+In either case $z$ is nonnegative and nonzero. A positive $z_i$ forces $z_{i+1}\ge2z_{i-1}$. If two adjacent entries are positive then all are, and summing these inequalities is impossible. Thus exactly one entry $z_i$ is positive. At $i-1$ we then have $\lim B_{i-1}=-z_i<0$ in the first case, and $2z_{i-2}-z_i<0$ in the second. Both are contradictions.
+
+\paragraph{Direct uniform play.}
+Designate players $1,2,3$ in cyclic order while live. Only the designated player may quit, with probability $1/2$. At a phase with designated player $i$, the expected terminal vector in cyclic order starting at $i$ is $(1,2,1)$. Indeed the vector equals half of $(1,3,0)$ plus half of the next phase's vector $(1,1,2)$ in that same order, and the probability of survival through $k$ honest stages is $2^{-k}$. For $i$ both actions give one using the indicated continuation. Each other player gets the indicated value by continuing and at most one by quitting, including simultaneous quits. Iterating these one-step inequalities bounds the expected terminal reward realized up to any cutoff by the phase value under every behavior deviation, since a residual live value is nonnegative. All finite-horizon average rewards are bounded by the same vector in expectation, as the live rewards are zero and the permanent rewards nonnegative. Honest expected averages converge to the indicated value by bounded convergence. This verifies the uniform solution starting at $(1,2,1)$ without using stationary play.
+

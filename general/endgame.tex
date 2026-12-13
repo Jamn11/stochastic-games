@@ -1,0 +1,50 @@
+\section{The last group of states}\label{sec:terminalgroup}
+
+Use Theorem~\ref{thm:track} with the initial data on $L$ and end level above all costs on all smaller boxes. The final nonempty $D$ has $C_s=C_D$ for every $s\in D$, since the open components are now the full boxes. Thus $m$ is constant on $D$ and all players are low. There is one label per state from the initial selection, with the indicated changes of representative. Write $x_s$ for the final product at each ordinary state. In particular
+\begin{equation}\label{eq:lowfinal}
+       V_{si}(b,x_{s,-i})\le0\quad(i\in N,\ b\in A_i),
+       \qquad x_s\text{ stays in }D.
+\end{equation}
+
+The set $D$ communicates at $m$. At ordinary states, products giving its graph arrows can be taken arbitrarily close to the representatives as in the communication argument. For each class of $\mathcal P$ use its lists at the desired accuracy. At a marked class the selected departure law goes only to states of $D$, with the same $m$. At the witnessing state of the class, insert the chosen unilateral substitution with small probability. This stays in $D$ and gives \eqref{eq:mcomm} for any prescribed accuracy by continuity and the marking condition. The arrows from the other members of the class can be realized as paths via this witnessing state. Thus the lists give strong connectivity.
+
+Being a union of maximal classes, $D$ must therefore be a single $B\in\mathcal P$. It cannot be marked, since a marked law has to leave its own class. In particular all its states are ordinary. Furthermore, for all $s\in B$ and $i\in N$,
+\begin{equation}\label{eq:strictexit}
+      V_{si}(b,x_{s,-i})<0\quad\text{if }p_B(b,x_{s,-i})>0.
+\end{equation}
+Indeed an equality in \eqref{eq:lowfinal} at such an exit would give a departure with conditional mean $m_i(B)$ for the exiting player and at least $m_j(B)$ for each other player $j$ by \eqref{eq:lowguard}, since the internal levels are constant. This would have marked $B$.
+
+We need an invariant distribution $\pi^*$ of the limiting products $x_s$ on $B$ such that
+\begin{equation}\label{eq:live}
+          v_i^*=\sum_{s\in B}\pi_s^*\ri^i(s,x_s)\ge m_i(B)
+                   \qquad(i\in N).
+\end{equation}
+We prove this separately according to whether a meeting was passed in the initial use of the continuation argument.
+
+\subsection{If a meeting was passed}\label{sec:aftermerge}
+
+By (v) the final component at each $s\in B$ is rectangular with at most one controller. Each final $x_s$ is a limit of a selection in Section~\ref{sec:choose} for some domain $H_s$ containing $B$. Write $x_s^\lambda$ for the products of that selection along the final common subsequence. By \eqref{eq:strictexit} every player satisfies \eqref{eq:eligible} for the selection at this state. Thus Proposition~\ref{prop:select} implies that eventually every supported action of $x_s^\lambda$ is individually staying in $B$ against $x_{s,-i}$. All such actions must be in the inside factors of the final component by adjacency. By rectangularity $x_s^\lambda$ stays in $B$, and all its noncontrollers use their unique inside action. We have $H_i(x_s^\lambda)=V_{si}(x_s^\lambda)=0$, the first using the comparison of that selection since the transition stays in $H_s$, the second using constancy of $m$ in $B$. Hence \eqref{eq:Dsel} gives
+\[
+                         D_{si}^{\alpha}(x_s^\lambda)\ge0
+\]
+for the discount of that selection.
+
+\begin{lemma}[One discount for each player]\label{lm:synchronize}
+Along the final subsequence there are discounts $\alpha_i=\alpha_i(\lambda)\in[\lambda^2,\lambda]$ such that, eventually,
+\[
+       D_{si}^{\alpha_i}(x_s^\lambda)\ge0
+                            \qquad\text{for all }s\in B,\ i\in N .
+\]
+\end{lemma}
+\begin{proof}
+Fix $i$, and let $\mathcal T_i\subset B$ be the states where $i$ is the controller of the final component. Where $i$ has no inside choice, every alternative has strictly negative limiting $V_{si}$ by \eqref{eq:strictexit}. Against the converging rivals, for any small discount tending to zero the maximum discounted advantage must be attained by the prescribed unique inside action, so the same inequality holds for that discount.
+
+The final representatives on $\mathcal T_i$ are all from the global selection, or all are from local selections. To see this, follow the initial continuation through its meetings, tracking only those final states. At each such meeting the component at every state in $\mathcal T_i$ has $i$ as controller. Indeed from that meeting onwards the represented pure component at a state can only shrink. Removing states removes vertices of the graph of pure profiles. The representatives used for a replacement are in the same component before removal. Thus the current component contains the final one. It has at most one nonsingleton factor by Lemma~\ref{lm:saddle}, and that factor must belong to $i$. At the meeting, the decision of which side supplies the representative at these states is the same, since the rule uses the smaller minimum of coordinate $i$ over the same two sets $\UC^0$ and $\UC^1$. Thus either the entire tracked list is kept or the entire list is replaced by representatives from recursive uses, where all selections are local. Restrictions that are not meetings never replace the products. This proves the assertion. A common parameter is therefore available, either $\lambda_i^B$ of the original global selection or $\lambda$ for the local selections. In the former case we take exactly the number computed from the original global candidate at this index. We do not recompute it after any replacements at other states. If $\mathcal T_i$ is empty use $\lambda$. Finiteness of $B$ and $N$ allows a common tail of the sequence.
+\end{proof}
+
+Let $\pi^\lambda$ be any invariant probability of $x^\lambda$ on $B$. For each player average the inequalities of Lemma~\ref{lm:synchronize} at the common $\alpha_i$ with $\pi^\lambda$. Invariance cancels the net transition term, so after division by $\alpha_i$ we obtain
+\[
+             \sum_s\pi_s^\lambda\ri^i(s,x_s^\lambda)
+                          \ge \sum_s\pi_s^\lambda u_{\alpha_i}(s).
+\]
+Take any limiting distribution along a subsequence. It is invariant for $x$ by continuity and gives \eqref{eq:live} for every player.

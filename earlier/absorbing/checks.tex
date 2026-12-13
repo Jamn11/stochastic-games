@@ -1,0 +1,49 @@
+\section{Scope and consistency checks}
+\subsection{A family where stationary profiles fail}\label{sec:example}
+
+The mixed-component case of Corollary~\ref{cor:abs} includes games with no arbitrarily accurate stationary equilibria. Here is a family for every odd $n\ge5$ with an explicit solution. Use indices modulo $n$. For this example use the original reward units in $[0,4]$.
+
+There is one live state, yielding zero. Each player has two continue actions and three attempt actions, called ordinary, red and blue. Let $Q$ be the set of players attempting. The two kinds of safe profiles are
+\begin{itemize}
+\item all players continue, and
+\item all players attempt, players $3,\dots,n$ use red, and players $1,2$ use red or blue with at most one blue.
+\end{itemize}
+All other profiles absorb with probability $\theta=1/2$ and stay live otherwise. At absorption player $i$ receives the permanent reward
+\[
+ 2+\mathbf 1_{\{i\notin Q\}}
+       \big(2\mathbf 1_{\{i-1\in Q\}}-\mathbf 1_{\{i+1\in Q\}}\big).
+\]
+Use one terminal state for each possible reward vector. The first component is a product. The second has three vertices and lacks one corner of a square. They cannot be adjacent since all coordinates change from continue to attempt. Thus the hypotheses hold.
+
+\paragraph{No stationary approximation.}
+For a stationary profile let $p_i$ be its total probability of an attempt. Write $d$ for the probability of a profile with positive absorption rate,
+$h_i=1-\prod_{j\ne i}(1-p_j)$ and $D_i=2p_{i-1}-p_{i+1}$. Always making ordinary attempts assures reward 2 in the limit. If $d=0$ the honest limit is zero. For $d>0$, conditioning on absorption gives the honest limit
+\[
+ U_i=2+\frac{(1-p_i)D_i}{d}.
+\]
+Indeed the bonus is zero on both kinds of safe profiles and the factor $\theta$ cancels. Always continuing gives $2+D_i/h_i$ if $h_i>0$. Suppose there is a sequence with vanishing positive regret in the limit against these two deviations. Pass to a subsequence with $d>0$ and convergent attempt probabilities and $d$. Denote limits by bars.
+
+If $\bar d>0$, every $i$ with $\bar D_i>0$ must satisfy $\bar d=(1-\bar p_i)\bar h_i$ by the continuing deviation and $d\ge(1-p_i)h_i$. If also $\bar p_i>0$, every rival must have limiting attempt probability one. In fact $d-(1-p_i)h_i\ge p_i(1-p_j)$ for each rival $j$, by considering an attempt by $i$ and continuation by $j$. But then there is a rival $l$ with $\bar p_l=\bar p_{l-1}=1$, so $\bar D_l\ge1$ and the same equality gives $\bar d=0$. It follows that
+\[
+ \bar p_i>0\ \Longrightarrow\ \bar D_i\le0,\qquad
+ \bar p_i=0\ \Longrightarrow\ \bar D_i\ge0,
+\]
+the second implication by the ordinary-attempt deviation.
+
+If $\bar d=0$, the same inequality $d\ge p_i(1-p_j)$ shows that the limiting probabilities are all one or all zero. In the all-one case $D_i,h_i\to1$, so the continuing deviation forces $(1-p_i)/d\to1$ for all $i$. Yet $d\ge\sum_i(1-p_i)\prod_{j\ne i}p_j$ by the disjoint events of exactly one continuer. Dividing by $d$ gives a contradiction. In the all-zero case pass to a limit $b$ of $(p_i/\sum_jp_j)_i$. Here $d/\sum_jp_j\to1$, by counting profiles with exactly one attempt for a lower bound and using the union bound for an upper bound. Thus $U_i\to2+2b_{i-1}-b_{i+1}$. This difference from 2 must be nonnegative. If it is positive, then $b_i<1$ and $h_i/\sum_jp_j\to1-b_i$. The continuing deviation forces $b_i=0$.
+
+Consequently in either remaining case there is a nonzero nonnegative vector $b$ (use $\bar p$ when $\bar d>0$) with
+\[
+ b_i>0\ \Longrightarrow\ 2b_{i-1}\le b_{i+1},\qquad
+ b_i=0\ \Longrightarrow\ 2b_{i-1}\ge b_{i+1}.
+\]
+Two adjacent positive entries would propagate positivity around the cycle, after which summing the first inequalities is impossible. So if $b_i>0$ then $b_{i-1}=0$ and the second inequality at $i-1$ forces $b_{i-2}>0$. Since $n$ is odd this again forces all entries positive. This contradiction rules out the sequence. In particular a stationary family satisfying the uniform definition would contradict these limiting comparisons.
+
+\paragraph{An explicit uniform solution.}
+Rotate the designated player forward by one each stage, starting at player 1. Only the designated player makes ordinary attempts, with probability $(1-u)/\theta$, where $u=2^{-1/(n-2)}$. This probability belongs to $(0,1)$. All other choices are a fixed continue action. After a nonprescribed action on a surviving move, everyone continues forever. Against such a fallback any one player gets at most 2 in expected terminal reward.
+
+At a given live phase let $d_-,d_+\in\{0,\ldots,n-1\}$ count stages until the designations of $i-1,i+1$, counting the current stage as distance zero. Honest absorption has probability $1-u$ each stage. Summing the geometric series gives the value of $i$ at the phase as
+\[
+ V_i=2+\frac{1-u}{1-u^n}\big(2u^{d_-}-u^{d_+}\big).
+\]
+Since $d_--d_+$ equals $n-2$ or $-2$, this is at least 2. It equals 2 both at $i$'s own phase and at the immediately following phase. A designated player is therefore indifferent between her prescribed actions, including after a failed attempt. Any nonprescribed attempt, whether simultaneous or alone, gives 2 on absorption and at most 2 on failure. A nonprescribed continue action has the same immediate law as the prescribed one and on survival switches to a value at most 2. Thus each one-step comparison with the indicated next value bounds all actions. Iterate to any cutoff, valuing fallback by its cap. Since all credits are nonnegative, discarding the surviving credit and then letting the cutoff increase bounds every behavior deviation's terminal expectation by $V_i$. Honest values are attained, and honest survival for $k$ stages has probability $u^k$. The same profile works for every uniform tolerance by the average-payoff argument of Section~\ref{sec:join}. This example illustrates the stationary-strategy obstruction in the question with a family of mixed-component games.

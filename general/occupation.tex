@@ -1,0 +1,44 @@
+\subsection{If no meeting was passed}\label{sec:occup}
+
+Here $x_s$ in $B$ is unchanged from the global selection. Some actions with individually zero departure rate may jointly lead outside $B$. We must estimate the rate at which the approximating profiles leave, since even a vanishing rate could affect long-run payoffs.
+
+Write $\pi=\pi_B^\lambda(x^\lambda)$ and $a_i=a_i^B(x^\lambda)$ at the current index in the converging subsequence. Define
+\[
+ P=\sum_{s\in B}\pi_s p_B(x^\lambda_s),\qquad
+ P_F=\sum_{s\in B}\pi_s p_s(x^\lambda_s),
+ \qquad \zeta_t=\sum_{s\in B}\pi_s q(t\mid s,x^\lambda_s)\quad(t\notin B).
+\]
+Thus $P=\sum_{t\notin B}\zeta_t$ includes both true absorption and transfers to live states outside $B$. Use $m_i(t)=R_i(t)$ for $t\in F$.
+
+For every $i$, \eqref{eq:strictexit} implies \eqref{eq:eligible} for the global selection. In it $H_i-V_{si}=d p_s$ for $i\in I$, so \eqref{eq:Dsel}, weakening the factor $(1-\sigma)$ to $1$ on this nonnegative term, gives the following inequality, with $\alpha=\lambda_i^B(x^\lambda)$:
+\begin{equation}\label{eq:balance}
+ \sum_{t\notin B}\zeta_t\big(m_i(t)-m_i(B)\big)
+   +\one_{\{i\in I\}}dP_F+\alpha(a_i-m_i(B))
+                         \ \ge\ -o(P+\lambda).
+\end{equation}
+To verify it, average \eqref{eq:Dsel} with $\pi$. Let $Q_B$ be the live transition matrix restricted to $B$ at $x^\lambda$, and $e$ the uniform row vector on $B$. The restart identity is
+\[
+     \pi=(1-\lambda)\pi Q_B+(\lambda+(1-\lambda)P)e .
+\]
+It gives $\|\pi Q_B-\pi\|_1=O(P+\lambda)$, where $\|\cdot\|_1$ denotes the sum of absolute values. Consequently replacing $u_\alpha$ by the constant $m_i(B)$ in the net internal transition term and the current-state subtraction makes an error $O((P+\lambda)\Delta)$. On outside transitions the error is $O(P\Delta)$, and the discount-weighted live subtraction costs $O(\lambda\Delta)$. Dropping $1-\alpha$ in the remaining exit term costs $O(\lambda P)$. This proves \eqref{eq:balance}.
+
+\begin{lemma}[Rate of departure]\label{lm:rare}
+We have $P=o(\lambda)$.
+\end{lemma}
+\begin{proof}
+Suppose along a subsequence $P\ge c_0\lambda$ for a constant $c_0>0$. Take limits of all $\zeta_t/P$, giving a probability distribution $\nu$ outside $B$. By \eqref{eq:discountchoice} the live term in \eqref{eq:balance} is bounded above by $\lambda^2$. For $i\in I$, $m_i$ is constant throughout $L$ and $m_i(B)-d=u_i$. Therefore if $\nu(F)>0$, the mean terminal reward $R$ conditional on $F$ under $\nu$ has $R_i\ge u_i$ for $i\in I$. But this mean is a convex combination of limits of conditional absorption rewards under $x^\lambda_s$ at the states $s\in B$. To see this, normalize the weights $\pi_s p_s(x_s^\lambda)$ by $P_F$ and extract subsequences for the finitely many positive limiting weights. By Section~\ref{sec:expand} these limits combine binding and joint exits at $x_s$. By Lemma~\ref{lm:dir} each has strictly negative scalar product of its difference from $u$ with $\omega$. The same holds for their combination, contradicting the gradient signs. Hence $\nu(F)=0$. Using \eqref{eq:balance} for all players gives
+\begin{equation}\label{eq:lex}
+                    \sum_{t\notin B}\nu_t m_i(t)\ge m_i(B)
+                              \qquad(i\in N).
+\end{equation}
+
+We now show that $\nu$ could not have left $B$. At each $s\in B$ group the profiles under $x_s^\lambda$ by the actions outside the limiting supports as in Section~\ref{sec:expand}, this time counting all departures from $B$. Divide the group departure masses, including the factor $\pi_s$, by $P$ and pass to limits. Only minimal groups can have positive weight, by the same ratio argument within each state, since the factor $\pi_s$ is common. In detail, even if $\pi_s$ tends to zero, the mass of a nonminimal group is bounded by $o(1)$ times that of a contributing proper subset before dividing either mass by $P$. Thus $\nu$ is a mixture of the laws conditional on departure from $B$ under profiles $(b_J,x_{s,-J})$ where every proper subset of the substitutions stays in $B$. In a positive-weight term, all successors outside $B$ of every supported tuple of this product lie in $\supp\nu$. This holds because the conditional law of the other coordinates converges to the product on their limiting supports, each tuple having strictly positive conditional probability.
+
+Follow the actual sequence of reductions from $L$ to $B$ in the initial use, where no meeting was passed. At its start $\supp\nu\subset L$. At a restriction from $D$ to a set $H$ maximizing a coordinate $m_j$, suppose $\supp\nu\subset D$. Since $B\subset H$, \eqref{eq:lex} forces $\supp\nu\subset H$. At a restriction of a domain $D$ to a bottom component containing $B$, suppose $\supp\nu\subset D$. For each positive-weight term from $s\in B$, augment the individual supports of $x_s$ by the corresponding actions $b_J$. Every pure tuple in the augmented product stays in $D$. Proper subsets of substitutions stay in $B$ and on full substitution the only destinations outside $B$ belong to $\supp\nu$. Thus all arrows to the supported outside destinations are arrows of $\mathcal G_D$. None can leave the bottom component containing $s$. This proves containment of the support in that component, also for the initial bottom-component choice. Induction over the reductions gives $\supp\nu\subset B$, a contradiction.
+\end{proof}
+
+If some $a_i$ were bounded below $m_i(B)$ by a fixed positive amount along a subsequence, $\alpha$ there would be $\lambda$. Lemma~\ref{lm:rare} would make \eqref{eq:balance} impossible. Thus $\liminf a_i\ge m_i(B)$ for every player. Take a subsequential limit $\pi^*$ of the $\pi$'s. By the restart identity it is invariant for the stochastic matrix on $B$ of the limiting profile $x$, and gives \eqref{eq:live} by continuity. This establishes the inequality with one common distribution, which need not be supported on just one irreducible class.
+
+\paragraph{End of the proof of Theorem~\ref{thm:alt}.}
+The final $B$, products $x_s$ and distribution $\pi^*$ just obtained give \ref{alt:stay}. Indeed \eqref{eq:lowfinal} gives $P_{si}(x_s)\le m_i(B)$ and \eqref{eq:live} gives $m_i(B)\le v_i^*$. The communicating lists of $B\in\mathcal P$ satisfy \eqref{eq:AL} by \eqref{eq:mcomm}. Their accuracy is arbitrary, independent of the fixed $\eta$ of the contradiction argument. This contradicts the assumed failure of both alternatives and completes the induction.\hfill$\square$
+

@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,enumitem}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{144663}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,pdftitle={Uniform equilibrium in nonnegative recursive games}]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt,leftmargin=1.8em}
+\setlength{\emergencystretch}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\newcommand{\de}{\delta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rh}{\rho}
+\newcommand{\al}{\alpha}
+\newcommand{\La}{\Lambda}
+\title{\vspace{-1.8em}\color{navy}Uniform equilibrium in nonnegative recursive games\\[3pt]\large Absorbing games and recurrent nonabsorbing play}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.8em}
+\begin{abstract}
+\noindent\textbf{Outcome (c).} We prove existence of a uniform equilibrium payoff for every finite nonnegative recursive absorbing game, with any number of players. This includes positive recursive quitting games with a single all-continue profile and arbitrary rewards for simultaneous exits. We allow several nonterminal states if all deterministic stationary choices of nonabsorbing profiles are irreducible on these states. There is no need for a public randomization device or any multiplicity of safe actions. The proof counts fixed points as components of sublevel sets of a smooth function join. This function would exist if sufficiently long approximate sequences of equilibrium moves were impossible. All incentive bounds are against arbitrary behavior deviations. We do not settle the question for general finite stochastic games.
+\end{abstract}
+
+\section{Game and result}
+
+Let $N=\{1,\ldots,n\}$ be a finite set of players with nonempty finite action sets $A_i$, and $A_{\rm act}=\prod_i A_i$. The finite state set $S$ consists of a nonempty set $L$ of live states and a set of terminal states. A terminal state $b$ repeats forever with constant reward $R(b)\in[0,1]^N$. Live rewards are zero. The transition kernel is $q(\cdot\mid s,a)$ for $s\in S$, $a\in A_{\rm act}$. Current actions are independent conditional on the public history, and all states and actions are observed. A behavior strategy specifies a distribution over actions at each finite history, including the current state. With initial state $s$ and a profile of such strategies $\sigma$, write
+\[
+ \gamma_k(s,\sigma)=\E_{s,\sigma}\Big[\frac1k\sum_{t=1}^k r_{\rm stage}(z_t,a_t)\Big]
+\]
+for the expected average of the stage rewards at states $z_t$ and action profiles $a_t$.
+
+All vector inequalities are coordinatewise and $\norm{\cdot}$ denotes the largest coordinate magnitude. We use $\Delta(D)$ for the probability simplex on a finite set $D$, $\supp$ for support, $\one$ for the all-ones vector, and subscripts $-J$ or $-i$ to omit players in $J$ or player $i$. We use superscripts and subscripts for payoff coordinates as convenient. Let
+\[
+ p_s(a)=\sum_{b\notin L}q(b\mid s,a),\qquad
+ g_s(a)=\sum_{b\notin L}q(b\mid s,a)R(b),\qquad s\in L.
+\]
+Extend these functions and $q$ by expectation under independent mixed actions. Write $r_s(a)=g_s(a)/p_s(a)$ only when the denominator is positive. Thus $r_s$ is a conditional mean, including at mixed actions. A pure action profile at $s$ is \emph{safe} if $p_s(a)=0$.
+
+\begin{theorem}\label{th:main}
+Suppose each live state has a safe profile and every deterministic stationary choice of one safe profile at each live state induces an irreducible Markov chain on $L$. Then a uniform equilibrium payoff exists. Explicitly, there is a vector $G=(G_s^i)_{s\in S,i\in N}$ such that for every $\eps>0$ a single behavior profile $\sigma$ and integer $K$ satisfy
+\[
+ |\gamma_k^i(s,\sigma)-G_s^i|\le\eps,\qquad
+ \gamma_k^i(s,\sigma'_i,\sigma_{-i})\le G_s^i+\eps
+\]
+for all initial states $s$, players $i$, behavior deviations $\sigma'_i$ and $k\ge K$.
+\end{theorem}
+
+\begin{corollary}\label{cor:abs}
+Every finite nonnegative recursive game with one live state has a uniform equilibrium payoff. Multiple exit actions and probabilistic absorption are allowed.
+\end{corollary}
+\begin{proof}
+When safe profiles exist apply Theorem~\ref{th:main}. Otherwise $p$ is bounded below by a positive constant. Choose a fixed point on the product of mixed action simplices where each player best responds to the others for the payoff $g_i(a)+(1-p(a))u_i$, with $u=g(x)/p(x)$ evaluated at the candidate $x$. Such a point exists by Kakutani's theorem since $u$ is continuous and the best-response sets have closed graph and nonempty compact convex values. Under $x$ the continuation value is $u$. Against a unilateral deviation, one step of play with continuation $u_i$ yields at most $u_i$. Iterating and using the geometric bound on survival gives the terminal-reward inequalities. Expected duration is uniformly bounded even under deviations, so the average-payoff errors tend uniformly to zero.
+\end{proof}
+
+\paragraph{Proof overview.}
+A move works backwards from a proposed continuation payoff to an earlier payoff. One type uses a Nash equilibrium of play until a return to a reference state. Another type implements a small probability of a single exit. We seek a finite sequence of such moves with large total absorption mass and small total discrepancies between consecutive payoffs. If no such sequence exists, a discounted supremum over finite lists produces a function decreasing along all moves. After smoothing, a fixed point index argument forces certain sublevel components to stay inside a region of strict incentives to continue. A path to the boundary of that region gives a contradiction. Finally we implement the sequence in reverse order and check the uniform bounds.
+
+\paragraph{Relation to earlier work.}
+The safe components and exits follow Solan and Vieille \cite{SV}, who prove the one-live-state result when every component is nonrectangular. Corollary~\ref{cor:abs} in particular addresses their first open question in Section~5. The case of ordinary quitting games requires a way to handle an isolated all-continue profile. Relevant earlier approaches include the equilibrium correspondence studied by Simon \cite{Simon}, complementarity methods \cite{SS} and jointly controlled lotteries \cite{SSS}. Our argument uses the index of the part of the fixed point set whose \emph{outputs} are in a specified component. It allows a nontrivial move to land strictly inside a region of incentives to continue. All profiles constructed below use ordinary independent behavior strategies.
+
+\section{Safe play and exits}\label{sec:exits}
+
+Fix a live state $o$ as the initial state and the state at which blocks will start and finish. We use terminal rewards for the proof, paying $R(b)$ on eventual entry into $b$ and zero on never reaching any terminal state. Write $\Gamma$ for this expected reward. Section~\ref{sec:join} returns to physical averages.
+
+An approximation permits us to assume every permanent reward lies in $[2r,1-2r]$ for some $0<r<1/4$. Indeed replace each $R(b)$ by $(1-4r)R(b)+2r\one$. For any horizon, play and deviation the change in average reward is at most $2r$. Given uniform equilibrium payoffs of the modified games, take a converging subsequence as $r\downarrow0$ and use the triangle inequality in both equilibrium conditions. We thus work under this interior bound until the final step.
+
+At each $s$ make a graph on the safe profiles by joining two that differ in just one player's action. A component $B_s$ is \emph{rectangular} if $B_s=\prod_i B_{si}$ where $B_{si}$ is its projection to $A_i$. A \emph{selection} $B$ chooses one component at each live state. It is rectangular if every chosen component is rectangular.
+
+Write $\calX=\prod_{s\in L,i\in N}\Delta(A_i)$ for the compact space of stationary profiles, $x_s$ for the mixed profile at $s$, and $X\subset\calX$ for those with $p_s(x_s)=0$ at every $s$. For $x\in X$ the product of supports at $s$ is a connected set of safe profiles, so it lies in a unique $B_s$. Let $X_B$ be the set with selection $B$. The sets $X_B$ are disjoint, compact and path connected. Indeed, shrink each mixed profile to a pure profile in its support along a segment of mixed actions, then use edges in the pure graphs, mixing the one changing coordinate on each edge. For rectangular $B$, $X_B=\prod_{s,i}\Delta(B_{si})$.
+
+Every $x\in X$ gives an irreducible chain by the irreducibility hypothesis, since its transition graph contains that of any deterministic choice from its supports. We will also use a stronger hitting property. Under \emph{arbitrary} choices of actions, the time to absorption or a visit to any specified live state has a uniform geometric tail in blocks of bounded length. To prove this, start with that state and all terminal states, then successively adjoin any state from which every pure action profile has some probability of entering the current set. If some states remain when this stops, one can choose safe profiles keeping that nonempty proper subset of $L$ closed, contrary to the irreducibility hypothesis. With $d=|L|$ and $c$ the smallest positive transition probability, the chance of moving to a lower layer at each step until reaching the starting set within $d$ steps is at least $c^d$. Iterate conditional on the past. A first return after at least one move has the same bound with one additional step.
+
+For $x\in X$, an \emph{exit} $e=(s,J,a_J)$ has $\varnothing\ne J\subseteq N$ and
+\[
+ p_s(a_J,x_{s,-J})>0,\qquad
+ p_s(a_D,x_{s,-D})=0 \quad (D\subsetneq J).
+\]
+Its reward is $R_e(x)=r_s(a_J,x_{s,-J})$. It is unilateral for $|J|=1$ and joint otherwise. Every $a_j$, $j\in J$, is outside the support of $x_{sj}$ by minimality. Put
+\[
+ \rho_i(x)=\max\big(\{R_e^i(x): e\text{ unilateral by }i\}\cup\{0\}\big).
+\]
+A unilateral exit by $i$ attaining this maximum is called best. If for some $x$ there are no unilateral exits by anyone, perpetual play of $x$ gives a uniform equilibrium from every live initial state. Hence assume that every $x\in X$ has at least one unilateral exit.
+
+Two facts about these thresholds will be useful.
+\begin{itemize}
+\item If the others play $x_{-i}$ forever, every deviation by $i$ earns terminal expectation at most $\rho_i(x)$, from every live state. At each stage the conditional expected terminal reward times the probability of absorption is bounded by that probability times $\rho_i(x)$. Sum over the possible absorption dates.
+\item In a rectangular selection, exactly the actions outside $B_{si}$ are unilateral exits for $i$ at $s$, and there are no joint exits. Indeed a safe profile differing in one coordinate from a member would be in the same component. Thus the unilateral rates for outside actions are bounded away from zero uniformly on $X_B$, and the thresholds are continuous there.
+\end{itemize}
+
+Say $y\in[0,1]^N$ is \emph{feasible at $x$} if $y\ge\rho(x)$ coordinatewise. A \emph{binding exit} at $x$ for $y$ is a best unilateral exit by some $i$ with $y_i=\rho_i(x)$, provided $y$ is feasible at $x$. Equality to zero for a player with no exit does not count.
+
+\begin{lemma}\label{lm:component}
+Suppose $y$ has no binding exit anywhere in $X$. In a rectangular selection $y$ is feasible either everywhere or nowhere. In a nonrectangular selection where $y$ is feasible somewhere, it is feasible at a point with a joint exit.
+\end{lemma}
+\begin{proof}
+Feasibility is closed in $X$, because it is exactly the list of weak inequalities
+$g_s^i(a_i,x_{s,-i})\le p_s(a_i,x_{s,-i})y_i$ for every $s,i,a_i$.
+At a feasible point without a joint exit it is also relatively open. Indeed, if a unilateral action with rate zero became absorbing along a sequence converging to the point, pass to a subsequence with a fixed pure tuple of rivals in their supports that gives positive absorption with that action. Take a minimal subset of the coordinates of this absorbing pure profile that gives positive absorption when the remaining coordinates use the limiting mixtures. Rivals alone give zero, since the limiting supports are contained in the supports along the sequence eventually, and those profiles are safe. The deviator alone also gives zero. Thus there would be a joint exit. The positive unilateral rates stay positive, and the corresponding inequalities are strict by the absence of binding exits. This proves relative openness there.
+
+A nonrectangular component contains a pure profile with a joint exit. Otherwise, at each pure vertex $a$ all combinations of actions individually safe against $a$ would be safe, by taking a minimal failing combination. These products lie in the component by connectedness. Along any edge from $a$ to $b$ each individually safe action at $a$ would then still be individually safe at $b$. Reversing the edge gives equality of the lists. Constancy along paths would make the component a product. Choose such a vertex in one nonrectangular factor and complete the selection in the others. The conclusion now follows from connectedness in both cases, since a nonempty feasible set containing no joint-exit point is both open and closed in $X_B$.
+\end{proof}
+
+\section{Equilibria on excursions}\label{sec:round}
+
+An \emph{excursion} starts at $o$ and lasts until absorption or the first return to $o$ after at least one step. For $x\in\calX$ write $P(x)$ for the probability of absorption on an excursion and $F(x)$ for the expected terminal reward times the indicator of such absorption. These are continuous, by the uniform tail bound in Section~\ref{sec:exits} applied to finite truncations. For $P(x)>0$ write $D(x)=F(x)/P(x)$. The following facts will be used.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $P(x)=0$ exactly on $X$. If it vanishes, every state reachable from $o$ before a return, including $o$, uses a safe mixed profile and can transition only inside this reachable set. Choosing a pure supported profile in these states and completing by arbitrary safe profiles elsewhere contradicts irreducibility unless the set is all of $L$.
+\item For each $s$ let $m_s(x)$ be the expected number of visits to $s$ before the excursion ends, counting the initial and excluding the returning visit. These are continuous by the same tail bound and strictly positive on $X$, since a simple path from $o$ to $s$ has positive probability there. Conditioning on visits gives
+\[
+ P(x)=\sum_s m_s(x)p_s(x_s),\qquad F(x)=\sum_s m_s(x)g_s(x_s).
+\]
+\item For a proposed return value $u\in[0,1]^N$ let $V_s(x,u)$ be the reward from using $x$ until absorption or hitting $o$, with $V_o(x,u)=u$ for immediate arrival. These values are continuous. As $x$ tends to $X$, $\max_s\norm{V_s(x,u)-u}=O(P(x))$ uniformly in $u$. Indeed (ii) bounds all single-stage absorption rates by a constant times $P(x)$ near $X$, and the expected time to hit $o$ or absorb is uniformly bounded.
+\end{enumerate}
+Define the comparison for action $c$ of player $i$ at $s$ by
+\[
+ H_{si}(c;x,u)=g_s^i(c,x_{s,-i})+
+ \sum_{t\in L}q(t\mid s,c,x_{s,-i})V_t^i(x,u).
+\]
+Define $T_y:\calX\to\calX$ by projecting, for each $(s,i)$, the vector
+$x_{si}+H_{si}(\cdot\thinspace;x,y)$ onto $\Delta(A_i)$ in Euclidean distance. This map is continuous in $x,y$. Projection of $w$ onto a simplex has coordinates $(w_c-\theta)_+=\max\{w_c-\theta,0\}$ with $\theta$ chosen so the sum is one. Indeed for this candidate $p$, $(w-p)\cdot(z-p)\le0$ for every simplex point $z$ by the defining threshold, proving minimal distance by expanding squares. The threshold depends continuously on $w$ since a sup-norm change at most $d$ moves it by at most $d$.
+
+Thus $T_y(x)=x$ precisely when each supported action maximizes the comparison at its state. There is a fixed point by Brouwer's theorem. For a fixed point, the expected reward on one excursion with credit $y$ upon return is
+\[
+                           F(x)+(1-P(x))y .
+\]
+Every unilateral behavior deviation gets at most its coordinate of this vector. Indeed continuation values satisfy the one-step equalities under $x$ and inequalities against every deviating action, including at the initial departure where the value is the displayed vector. Iterate to the end of the excursion using boundedness and the uniform tail bound. In particular for $x\in X$ the fixed point condition is precisely $y\ge\rho(x)$, since all live successor values are then $y$ and supported actions give $y_i$.
+
+\input{descent}
+\input{potentialpart}
+\input{trials}
+\input{join}
+\input{signed}
+\section{Examples and scope}\label{sec:scope}
+\input{example}
+\input{index}
+\begin{thebibliography}{9}
+\bibitem{AGHSS} N. Alon, B. Gunby, X. He, E. Shmaya and E. Solan.
+\href{https://doi.org/10.1214/24-AAP2077}{Identifying the deviator}.
+\emph{Annals of Applied Probability} 34 (2024), 4694--4708.
+\bibitem{Simon} R. S. Simon.
+\href{https://doi.org/10.1287/moor.1110.0524}{A topological approach to quitting games}.
+\emph{Mathematics of Operations Research} 37 (2012), 180--195.
+\bibitem{SV} E. Solan and N. Vieille.
+\href{https://arxiv.org/abs/2512.04306}{Undiscounted equilibrium in positive recursive absorbing games with non-rectangular absorption structure}.
+arXiv:2512.04306, 2025. See especially Sections 3--5.
+\bibitem{SS} E. Solan and O. N. Solan.
+\href{https://doi.org/10.1287/moor.2019.0996}{Quitting games and linear complementarity problems}.
+\emph{Mathematics of Operations Research} 45 (2020), 434--454.
+\bibitem{SSS} E. Solan, O. N. Solan and R. Solan.
+\href{https://doi.org/10.1016/j.geb.2018.11.008}{Jointly controlled lotteries with biased coins}.
+\emph{Games and Economic Behavior} 119 (2020), 383--391.
+\end{thebibliography}
+\end{document}

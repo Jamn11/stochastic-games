@@ -1,0 +1,16 @@
+\section{Implementation against all behavior deviations}
+
+The cost of a finite chain is its probability of reaching the leaf plus the sum of its gap sizes weighted by the probabilities of reaching them, under the prescribed stages. This follows directly from the cost rules. Choose a chain of cost below $d^2$ with initial promise $v$, by Proposition~\ref{prop:zero}. Execute its prescribed products until absorption or the first stage after which the \emph{prescribed} survival probability from the start is at most $d$. Such a stage exists since the prescribed probability of reaching the leaf is below $d^2$. Call actual survival through this many stages a failure, with credit $m=(m_i)_i$ on that event. All executed gaps are before this stopping stage and have total size below $d$ because their prescribed weights exceed $d$.
+
+At prescribed stages put $p_l=p(x^l)$ for the profile $x^l$ in stage $l$, and let $T$ be the chosen stage count. Then
+\[
+              \sum_{l=1}^{T}p_l\le 1+\log(1/d).
+\]
+Indeed the product of $1-p_l$ before stage $T$ is greater than $d$ and at most the exponential of minus the preceding sum. For honest play, expected credit (permanent reward at absorption or $m$ at failure) differs from $v$ by at most $2d$ coordinatewise. The stage identities telescope, the gaps cost at most $d$, and the final replacement costs at most one with probability at most $d$.
+
+Against any behavior deviation of $i$, the expected credit is at most
+\[
+                    v_i+2d+\tau(2+\log(1/d)).
+\]
+Indeed at each live stage condition on the observed history and the deviator's current action $b$. Use \eqref{eq:allow} with $y$ the next promise. The bounds telescope in expectation until stopping. The cumulative $p_l$ term costs at most the displayed sum times $\tau$. The conditional absorption probabilities $p(b,x^l_{-i})$ sum in expectation over reached stages to at most one, since the terminations are disjoint. The gaps cost at most $d$, and on survival at the end, replacing the final $y_i$ by $m_i$ costs at most $d$ by $y\in C$. This estimate uses no bound on survival under a deviation.
+

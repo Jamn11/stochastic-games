@@ -1,0 +1,53 @@
+\section{Communication and possible mergers}\label{sec:comm}
+
+We describe the finite lists we shall retain as sublevels grow. The domain $D\subset L$ is a nonempty union of classes of $\mathcal P$. At each ordinary $s\in D$ retain a nonempty list of products staying in $D$, called representatives. They belong to distinct components of the profiles staying in $D$. At a marked state retain just its fixed transition, which must stay in $D$. A retained entry, including a fixed transition, is called a label.
+
+\paragraph{The graph.}
+Include all arrows between states of a common class of $\mathcal P$. Include the positive transitions of each marked state. For each ordinary representative $x$ at $s$ include the following arrows. Take nonempty subsets $A'_i\subset A_i$ containing $\supp x_i$ such that every profile of $\prod_i A'_i$ stays in $D$. Include each possible transition from any profile of that product. In particular every one-player change staying in $D$ provides arrows. We denote the graph by $\mathcal G_D$, leaving the lists understood.
+
+A bottom component of a finite directed graph is a strongly connected component with no outgoing arrow to another component. There is always one by considering the finite acyclic graph of components. If $D'$ is a bottom component of $\mathcal G_D$, it is a union of classes of $\mathcal P$. All representatives and marked transitions at $s\in D'$ stay in $D'$, and all arrows from these states are retained in $\mathcal G_{D'}$, since every product providing an arrow could reach only $D'$. In particular this restriction makes no new unilateral exits.
+
+\paragraph{A region of common costs.}
+When $\mathcal G_D$ is strongly connected, consider the following convex subset of $C_D$:
+\begin{equation}\label{eq:weakcap}
+ m_i(s)+V_{si}(b,x_{-i})\le y_i+d
+      \quad\text{at every ordinary representative, for every $i,b$}.
+\end{equation}
+It contains every point feasible at all the representatives for any choices of prices in the smaller boxes. All $W_s$, $s\in D$, are equal on a neighborhood of this set. To prove it, take a point $y$ in the set. Each product of action sets used for arrows at an ordinary state can be used with full support arbitrarily close to its representative. Use the communication argument of Section~\ref{sec:mark} for those products and the lists of \eqref{eq:mcomm} with $\xi=\eta/8$, using also the marked inequality of Lemma~\ref{lm:marked} at the same common promise. For the marked inequality at nearby $y'$ slightly outside a smaller box, its proof still applies. The mean and all live credits equal $y'$, so the larger boxes have room for the shifts and unsupported comparisons have slack. Thus every arrow propagates a maximum, giving equality. Write $W$ for the common function.
+
+\begin{lemma}[Curvature from random outcomes]\label{lm:hess}
+At any point $y$ of \eqref{eq:weakcap}, the following Hessian bounds hold.
+\begin{enumerate}
+\item If a marked transition has two or more distinct destinations, the Hessian of $W$ is bounded below by $\beta$ times the identity.
+\item Suppose an ordinary product $x$ staying in $D$, whether retained or not, satisfies the inequalities \eqref{eq:weakcap} at its state. If a pure profile in its support has more than one possible successor, or two different players have at least two supported actions each, the same full Hessian bound holds.
+\item Suppose such an $x$ has two distinct actions of $i$ individually staying in $D$ against $x_{-i}$. Then the bound holds on the subspace of directions of zero $i$-coordinate.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In each case one can assign the next live credit $y+Z v$ for any sufficiently small vector $v$ of the specified type. Here $Z$ is a real scalar of mean zero with positive variance. For a marked law, take a nonconstant centered indicator of a destination. The proof of Lemma~\ref{lm:marked} applies to these nearby credits even just outside the smaller boxes, since that proof only uses room for the shifts and the lower bound on the mean.
+
+For the second case, with random successor take zero off the specified pure profile, and on it use a centered nonconstant indicator of a successor, centered conditionally on that profile. With two mixing players take a product of centered nonconstant indicators of their respective actions. In either case, conditional on any one supported action, $Z$ still has mean zero. For the last case add a small positive weight to both indicated actions in $x_i$ so they are both used. This still stays in $D$ and by continuity the unsupported actions retain slack in the one-step bound. Use a centered nonconstant indicator of $i$'s action. The credit of $i$ remains unchanged and all other players see conditional mean zero increments. Thus the supported scores can be zero in each one-step application. The credit variation and common smoothing shifts are allowed for all sufficiently small $v$.
+
+As all successor costs agree near $y$, the smoothed inequality in each case gives
+\[
+       W(y)\le\E W(y+Zv)-\tfrac\beta2\E[Z^2]|v|^2 .
+\]
+Expanding along lines gives the asserted bounds.
+\end{proof}
+
+Call a point of $C_s$ constrained stationary if the partial derivatives of $W_s$ vanish in the free coordinates, are nonnegative on lower bounds and nonpositive on upper bounds. These are the first-order necessary conditions for a constrained minimum. By genericity, the signs on fixed coordinates at such a point are strict. If the Hessian is positive definite in the free directions, the point is a strict local minimum relative to $C_s$. Indeed, first restrict to the face and use Taylor expansion, then move the fixed coordinates inward, where their signed derivatives keep the same strict signs locally.
+
+\begin{lemma}[At a meeting point]\label{lm:saddle}
+Suppose $p$ is in \eqref{eq:weakcap}, the boxes $C_s$ for $s\in D$ agree locally there, and $p$ is constrained stationary for the retained functions on their boxes and approached by points of $C_D$ of strictly lower common cost. Use any common exterior prices $z_t\in\operatorname{int} C_t$ with $W_t(z_t)<W(p)$ for $t\notin D$, $t\in L$. Then every component at an ordinary state having a feasible product is rectangular with at most one controller. Every profile of that component is feasible with strict exit inequalities, and each of its pure profiles has a deterministic successor. The marked transitions are also deterministic.
+\end{lemma}
+\begin{proof}
+If a binding or joint exit occurs at a feasible product, Lemma~\ref{lm:dir} and the signs of the gradient give some player $j$ with $p_j=m_j(s)-d$ and $R_e^j<p_j$. This player must have two individually available actions staying in $D$. Indeed, if involved in the exit, it must be joint, and the exit action and the original action supply the two choices. Otherwise, if only one such action exists, every other action of $j$ has strictly negative $V_{sj}$ by feasibility and \eqref{eq:dominate}. The sole staying action must give zero, since $m_j(s)$ is maximal in $D$. Perturb the rivals by independent small substitutions as in Lemma~\ref{lm:dir}. Only the sole staying action can give nonnegative $V_{sj}$ for small perturbations. Thus its expected reward with credits $p$ in $D$ and the stated prices outside is at least $p_j$ by \eqref{eq:V} and \eqref{eq:dominate}. It leaves $D$ with positive probability only on the full substitution, giving $R_e^j\ge p_j$, a contradiction. With two choices, Lemma~\ref{lm:hess} gives positive definiteness on the free coordinates, also impossible.
+
+For clarity the exclusion of a binding exit works already when the prices used for different unilateral exits are different, provided they are interior and cheaper. In that case use feasibility with each action's own prices to deduce the strict $V_{sj}$ inequalities and use the departing rival's price list on its substitution.
+
+Feasibility is closed on the products staying in $D$ by the continuous inequalities after clearing denominators. It is relatively open at a point with no binding or joint exit. Indeed every individually positive departure rate has strict inequality, and if a zero rate became positive at nearby products, take fixed rival actions from the nearby supports witnessing departure with the changed action. Taking a minimal subset of substitutions from this tuple against the original mixtures gives a joint exit. Subsets of the rival actions alone stay in $D$ since the limiting supports are contained in the nearby ones eventually. Thus the given component is feasible throughout by connectedness.
+
+In the absence of joint exits in a pure component, at each vertex all combinations of individually staying actions must stay in $D$, by taking a minimal failing set otherwise. They lie in the component. Along an edge each of these individual action lists is then included in the list at the next vertex. Reverse the edge to get equality. The lists are constant on the component and their product is precisely the component. The existence of two nonsingleton factors would now contradict Lemma~\ref{lm:hess} using full support, and likewise any random successor contradicts that lemma. The same argument applies to marked transitions.
+\end{proof}
+
+We will also use this lemma with a smaller retained set $E\subset D$ at the same point $p$ when the costs already agree on a neighborhood for $D$. In its proof, the Hessian arguments only require this agreement for the destinations under consideration and the cap at the tested profile. The latter follows from feasibility. In particular the exclusion of a binding exit with interior cheaper prices applies at a feasible profile staying in $E$, with $p$ used on $E$ and cheaper prices everywhere outside $E$.

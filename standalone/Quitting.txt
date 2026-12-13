@@ -1,0 +1,23 @@
+SG.Absorbing.uniform_single_safe {I B : Type} {A : I → Type} [Fintype B] [Fintype I] [DecidableEq I]
+  [(i : I) → Fintype (A i)] [Nonempty I] (G : SG.Absorbing B A) (safe : G.SingleSafe) : G.game.HasUniform
+'SG.Absorbing.uniform_single_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+SG.Quitting.uniform {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (r R : (I → Bool) → I → ℝ) :
+  (SG.Quitting.model r R).game.HasUniform
+'SG.Quitting.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PublicGame.same_payoff {I S : Type} {A : I → Type} [Fintype I] [DecidableEq I] [Fintype S] [(i : I) → Fintype (A i)]
+  (G : SG.Game S A) (g : S → I → ℝ) : PublicGame.UniformPayoff G.r (PublicGame.draw G) g ↔ G.Uniform g
+'PublicGame.same_payoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PublicGame.OneLive.uniform {I B : Type} {A : I → Type} [Fintype B] [Fintype I] [DecidableEq I] [Nonempty I]
+  [(i : I) → Fintype (A i)] (r : PublicGame.Actions A → I → ℝ) (R : B → I → ℝ) (p : PublicGame.Actions A → B → ℝ)
+  (h₀ : ∀ (a : PublicGame.Actions A) (b : B), 0 ≤ p a b) (h₁ : ∀ (a : PublicGame.Actions A), ∑ b, p a b ≤ 1)
+  (hs : ∃ c, ∀ (a : PublicGame.Actions A), ∑ b, p a b = 0 ↔ a = c) :
+  ∃ v, PublicGame.UniformPayoff (PublicGame.OneLive.reward r R) (PublicGame.OneLive.q p) fun s => s.elim v R
+'PublicGame.OneLive.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PublicGame.Quitting.uniform {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (r R : (I → Bool) → I → ℝ) :
+  ∃ g, PublicGame.UniformPayoff (PublicGame.Quitting.reward r R) PublicGame.Quitting.q g
+'PublicGame.Quitting.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+PublicGame.Quitting.immediate {I : Type} [Fintype I] [DecidableEq I] [Nonempty I] (c : I → ℝ) (R : (I → Bool) → I → ℝ) :
+  ∃ g,
+    PublicGame.UniformPayoff (PublicGame.Quitting.reward (fun a => if a = fun x => false then c else R a) R)
+      PublicGame.Quitting.q g
+'PublicGame.Quitting.immediate' depends on axioms: [propext, Classical.choice, Quot.sound]
